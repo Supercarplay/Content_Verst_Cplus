@@ -22,6 +22,9 @@ namespace Project {
 			"User Id=CVuser;"
 			"Password=wpM2JV@Kk-;"
 			"Encrypt=False;";
+	private:
+		String^ localDir = System::IO::Path::Combine(Application::StartupPath, "FilePost");
+		String^ serverDir = "\\\\192.168.0.179\\SharedPostFiles";
 	private: System::Windows::Forms::Label^ Name_new_post;
 	private: System::Windows::Forms::TextBox^ Textbox_Name_new_post;
 	private: System::Windows::Forms::Label^ About_new_post;
@@ -138,8 +141,7 @@ namespace Project {
 		String^ selectedFileForEditPost;
 		String^ HistoryFileNewPost;
 		String^ HistoryFileEditPost;
-		String^ localDir = System::IO::Path::Combine(Application::StartupPath, "FilePost");
-		String^ serverDir = "\\\\192.168.0.179\\SharedPostFiles";
+		
 	private:
 		bool isEditingFromArchive = false;
 	private:

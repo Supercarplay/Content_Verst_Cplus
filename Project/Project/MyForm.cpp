@@ -356,6 +356,7 @@ System::Void Project::MyForm::Table_post_CellContentClick(System::Object^ sender
 		Object^ scencensObj = row->Cells["Scencens_post"]->Value;
 		Object^ mediaObj = row->Cells["ViewMedia_post"]->Value;
 		Object^ FileObj = row->Cells["Files_post"]->Value;
+		HistoryFileEditPost = Convert::ToString(FileObj);
 
 		if (dateObj != nullptr && dateObj != DBNull::Value) {
 			DateTime postDateTime = safe_cast<DateTime>(dateObj);
@@ -392,6 +393,7 @@ System::Void Project::MyForm::Table_post_CellContentClick(System::Object^ sender
 		}
 		if (Edit_post->Visible == true) {
 			Edit_post->Visible = false;
+			
 		}
 		else { Edit_post->Visible = true; }
 
@@ -635,17 +637,17 @@ System::Void Project::MyForm::BtnAddFiles_Click(System::Object^ sender, System::
 System::Void Project::MyForm::BtnEditFile_Click(System::Object^ sender, System::EventArgs^ e) {
 	if (openFileDialog->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
 		try {
-			DateTime selectedDate = Swith_date_new_post->Value;
-			String^ DopName = selectedDate.ToString("yyyyMMdd");
+			DateTime selectedDateEdit = dateTimePicker_Editpost->Value;
+			String^ DopName = selectedDateEdit.ToString("yyyyMMdd");
 			String^ src = openFileDialog->FileName;
 			String^ fileName = System::IO::Path::GetFileName(src);
 			String^ filePostDir = System::IO::Path::Combine(Application::StartupPath, "FilePost");
 			String^ dest = System::IO::Path::Combine(filePostDir, DopName + "_" + fileName);
 			String^ destServer = System::IO::Path::Combine(serverDir, DopName + "_" + fileName);
-			HistoryFileEditPost = selectedFileForEditPost;
+			
 			try {
 				String^ DeleteFile = System::IO::Path::Combine(filePostDir, DopName + "_" + HistoryFileEditPost);
-				String^ DeleteFileServer = System::IO::Path::Combine(destServer, DopName + "_" + HistoryFileEditPost);
+				String^ DeleteFileServer = System::IO::Path::Combine(serverDir, DopName + "_" + HistoryFileEditPost);
 				if (System::IO::File::Exists(DeleteFile) && System::IO::File::Exists(DeleteFileServer)) {
 					System::IO::File::Delete(DeleteFile);
 					System::IO::File::Delete(DeleteFileServer);
@@ -653,10 +655,12 @@ System::Void Project::MyForm::BtnEditFile_Click(System::Object^ sender, System::
 			}
 			catch (Exception^ ex) {}
 			System::IO::File::Copy(src, dest, true);
+			System::IO::File::Copy(src, destServer, true);
 			selectedFileForEditPost = fileName;
 			linkEditFile->Text = fileName;
 			linkEditFile->Visible = true;
 			BtnAddFiles->Text = L"Изменить файл";
+			HistoryFileEditPost = selectedFileForEditPost;
 			
 		}
 		catch (Exception^ ex) {
