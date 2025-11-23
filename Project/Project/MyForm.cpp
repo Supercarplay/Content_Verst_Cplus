@@ -318,7 +318,7 @@ System::Void Project::MyForm::Table_post_CellContentClick(System::Object^ sender
 		if (fileObj != nullptr && fileObj != DBNull::Value) {
 			String^ relativePath = safe_cast<String^>(fileObj);
 			String^ filePostDir = System::IO::Path::Combine(Application::StartupPath, "FilePost");
-			String^ fullPath = System::IO::Path::Combine(filePostDir, DopName + "_" + relativePath);
+			String^ fullPath = System::IO::Path::Combine(filePostDir, relativePath);
 
 			if (System::IO::File::Exists(fullPath)) {
 				try {
@@ -447,7 +447,7 @@ System::Void Project::MyForm::Archive_Table_CellContentClick(System::Object^ sen
 		if (fileObj != nullptr && fileObj != DBNull::Value) {
 			String^ relativePath = safe_cast<String^>(fileObj);
 			String^ filePostDir = System::IO::Path::Combine(Application::StartupPath, "FilePost");
-			String^ fullPath = System::IO::Path::Combine(filePostDir, DopName + "_" + relativePath);
+			String^ fullPath = System::IO::Path::Combine(filePostDir, relativePath);
 			if (System::IO::File::Exists(fullPath)) {
 				try {
 					System::Diagnostics::Process::Start(fullPath);
