@@ -121,7 +121,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="MyForm.cpp" />
+    <ClCompile Include="OtherFunction.cpp" />
     <ClCompile Include="Program.cpp" />
+    <ClCompile Include="SyncFiles.cpp" />
     <ClCompile Include="Visible_text.cpp" />
   </ItemGroup>
   <ItemGroup>
