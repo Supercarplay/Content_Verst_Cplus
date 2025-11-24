@@ -121,6 +121,8 @@ namespace Project {
 		String^ HistoryFileNewPost;
 		String^ HistoryFileEditPost;
 		bool isEditingFromArchive = false;
+		String^ fileName;
+		String^ src;
 	private:
 		System::Boolean IsAdminUser();
 		System::Void MyForm_Load(System::Object^ sender, System::EventArgs^ e);

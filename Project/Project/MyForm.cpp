@@ -249,14 +249,12 @@ System::Void Project::MyForm::Save_button_Click(System::Object^ sender, System::
 		//	Файловая система
 		try {
 			String^ DopName = selectedDate.ToString("yyyyMMdd");
-			String^ src = openFileDialog->FileName;
-			String^ fileName = System::IO::Path::GetFileName(src);
 			String^ filePostDir = System::IO::Path::Combine(Application::StartupPath, "FilePost");
 			String^ dest = System::IO::Path::Combine(filePostDir, DopName + "_" + fileName);
 			String^ destServer = System::IO::Path::Combine(serverDir, DopName + "_" + fileName);
 			System::IO::File::Copy(src, dest, true);
 			System::IO::File::Copy(src, destServer, true);
-			selectedFileForEditPost = DopName + "_" + fileName;
+			selectedFileForNewPost = DopName + "_" + fileName;
 		}
 		catch (Exception^ ex) {
 
@@ -291,20 +289,7 @@ System::Void Project::MyForm::Save_button_Click(System::Object^ sender, System::
 		cmd->Parameters->AddWithValue("@Files", filesValue);
 
 		int rowsAffected = cmd->ExecuteNonQuery();
-		try {
-			String^ DopName = selectedDate.ToString("yyyyMMdd");
-			String^ src = openFileDialog->FileName;
-			String^ fileName = System::IO::Path::GetFileName(src);
-			String^ filePostDir = System::IO::Path::Combine(Application::StartupPath, "FilePost");
-			String^ dest = System::IO::Path::Combine(filePostDir, DopName + "_" + fileName);
-			String^ destServer = System::IO::Path::Combine(serverDir, DopName + "_" + fileName);
-			System::IO::File::Copy(src, dest, true);
-			System::IO::File::Copy(src, destServer, true);
-			selectedFileForNewPost = DopName + "_" + fileName;
-		}
-		catch (Exception^ ex) {
-
-		}
+		
 		MyForm_Load(sender, e);
 
 		Panel_New_post->Visible = false;
@@ -320,6 +305,8 @@ System::Void Project::MyForm::Save_button_Click(System::Object^ sender, System::
 	catch (Exception^ ex) {
 		MessageBox::Show("Ошибка сохранения:\n" + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
 	}
+	src = nullptr;
+	fileName = nullptr;
 	selectedFileForNewPost = nullptr;
 	linkFile->Visible = false;
 	BtnAddFiles->Text = L"Добавить файл";
@@ -400,7 +387,7 @@ System::Void Project::MyForm::Table_post_CellContentClick(System::Object^ sender
 		Continuity_Edit_post->Text = (scencensObj != nullptr && scencensObj != DBNull::Value) ? safe_cast<String^>(scencensObj) : "";
 		linkEditFile->Text = (FileObj != nullptr && FileObj != DBNull::Value) ? safe_cast<String^>(FileObj) : "";
 
-		View_media_Edit->SelectedIndex = -1;
+		View_media_Edit->SelectedIndex = 0;
 		if (mediaObj != nullptr && mediaObj != DBNull::Value) {
 			String^ mediaStr = safe_cast<String^>(mediaObj);
 			for (int i = 0; i < View_media_Edit->Items->Count; i++) {
@@ -529,7 +516,7 @@ System::Void Project::MyForm::Archive_Table_CellContentClick(System::Object^ sen
 		Continuity_Edit_post->Text = (scencensObj != nullptr && scencensObj != DBNull::Value) ? safe_cast<String^>(scencensObj) : "";
 		linkEditFile->Text = (fileObj != nullptr && fileObj != DBNull::Value) ? safe_cast<String^>(fileObj) : "";
 
-		View_media_Edit->SelectedIndex = -1;
+		View_media_Edit->SelectedIndex = 0;
 		if (mediaObj != nullptr && mediaObj != DBNull::Value) {
 			String^ mediaStr = safe_cast<String^>(mediaObj);
 			for (int i = 0; i < View_media_Edit->Items->Count; i++) {
@@ -551,7 +538,6 @@ System::Void Project::MyForm::Archive_Table_CellContentClick(System::Object^ sen
 			linkEditFile->Visible = false;
 			selectedFileForEditPost = nullptr;
 		}
-
 		Edit_post->Visible = true;
 		Table_post->Enabled = false;
 		Archive_Table->Enabled = false;
@@ -597,8 +583,6 @@ System::Void Project::MyForm::Save_editbutton_Click(System::Object^ sender, Syst
 		//	Файловая система
 		try {
 			String^ DopName = selectedDate.ToString("yyyyMMdd");
-			String^ src = openFileDialog->FileName;
-			String^ fileName = System::IO::Path::GetFileName(src);
 			String^ filePostDir = System::IO::Path::Combine(Application::StartupPath, "FilePost");
 			String^ dest = System::IO::Path::Combine(filePostDir, DopName + "_" + fileName);
 			String^ destServer = System::IO::Path::Combine(serverDir, DopName + "_" + fileName);
@@ -619,7 +603,7 @@ System::Void Project::MyForm::Save_editbutton_Click(System::Object^ sender, Syst
 			}
 		}
 		catch (Exception^ ex) {
-
+			MessageBox::Show("Ошибка сохранения:\n" + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
 		}
 
 		DateTime combinedDateTime = selectedDate.Date + selectedTime.TimeOfDay;
@@ -665,6 +649,8 @@ System::Void Project::MyForm::Save_editbutton_Click(System::Object^ sender, Syst
 	catch (Exception^ ex) {
 		MessageBox::Show("Ошибка обновления:\n" + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
 	}
+	src = nullptr;
+	fileName = nullptr;
 	selectedFileForEditPost = nullptr;
 	linkEditFile->Visible = false;
 	BtnEditFile->Text = L"Добавить файл";
@@ -673,10 +659,12 @@ System::Void Project::MyForm::Save_editbutton_Click(System::Object^ sender, Syst
 //	Добавление файлов
 //
 System::Void Project::MyForm::BtnAddFiles_Click(System::Object^ sender, System::EventArgs^ e) {
+	src = nullptr;
+	selectedFileForNewPost = nullptr;
 	if (openFileDialog->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
 		try {
-			String^ src = openFileDialog->FileName;
-			String^ fileName = System::IO::Path::GetFileName(src);
+			src = openFileDialog->FileName;
+			fileName = System::IO::Path::GetFileName(src);
 			linkFile->Text = fileName;
 			linkFile->Visible = true;
 			BtnAddFiles->Text = L"Изменить файл";
@@ -687,11 +675,12 @@ System::Void Project::MyForm::BtnAddFiles_Click(System::Object^ sender, System::
 	}
 }
 System::Void Project::MyForm::BtnEditFile_Click(System::Object^ sender, System::EventArgs^ e) {
+	src = nullptr;
+	selectedFileForEditPost = nullptr;
 	if (openFileDialog->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
 		try {
-			String^ src = openFileDialog->FileName;
-			String^ fileName = System::IO::Path::GetFileName(src);
-			selectedFileForEditPost = fileName;
+			src = openFileDialog->FileName;
+			fileName = System::IO::Path::GetFileName(src);
 			linkEditFile->Text = fileName;
 			linkEditFile->Visible = true;
 			BtnAddFiles->Text = L"Изменить файл";

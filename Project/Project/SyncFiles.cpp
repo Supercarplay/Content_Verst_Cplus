@@ -16,16 +16,26 @@ System::Void Project::MyForm::SyncDirectories(String^ localDir, String^ serverDi
         SqlCommand^ cmd = gcnew SqlCommand(query, DBconnection);
         cmd->Parameters->AddWithValue("@UserID", currentUserId);
 
-        SqlDataReader^ reader = cmd->ExecuteReader();
+        SqlDataReader^ reader = nullptr;
         System::Collections::Generic::List<String^>^ allowedFiles = gcnew System::Collections::Generic::List<String^>();
 
-        while (reader->Read()) {
-            String^ fileName = safe_cast<String^>(reader["Files"]);
-            if (!String::IsNullOrEmpty(fileName)) {
-                allowedFiles->Add(fileName);
+        try {
+            reader = cmd->ExecuteReader();
+            while (reader->Read()) {
+                String^ fileName = nullptr;
+                if (!reader->IsDBNull(reader->GetOrdinal("Files"))) {
+                    fileName = reader["Files"]->ToString();
+                }
+                if (!String::IsNullOrEmpty(fileName)) {
+                    allowedFiles->Add(fileName);
+                }
             }
         }
-        reader->Close();
+        finally {
+            if (reader != nullptr && !reader->IsClosed) {
+                reader->Close();
+            }
+        }
 
         // Получение список файлов
         array<String^>^ localFiles = System::IO::Directory::GetFiles(localDir);
