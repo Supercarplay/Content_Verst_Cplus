@@ -94,45 +94,24 @@ namespace Project {
 	private: System::Windows::Forms::GroupBox^ Authorization;
 	private: System::Windows::Forms::Label^ label8;
 	private: System::Windows::Forms::TextBox^ Authorization_Login;
-
-
 	private: System::Windows::Forms::Button^ BTNAuthorization;
 	private: System::Windows::Forms::TextBox^ Authorization_Password;
-
-
-
-
-
-
-
 	private: System::Windows::Forms::LinkLabel^ Btn_new_user;
 	private: System::Windows::Forms::GroupBox^ Registr_group;
-
 	private: System::Windows::Forms::TextBox^ registr_password_repeat;
 	private: System::Windows::Forms::Button^ Btn_registr;
-
-
 	private: System::Windows::Forms::TextBox^ registr_password;
 	private: System::Windows::Forms::TextBox^ registr_Login;
-
-
-
-
 	private: System::Windows::Forms::Label^ label10;
 	private: System::Windows::Forms::Button^ btn_Show_repeat_Password;
 	private: System::Windows::Forms::Button^ btn_Show_Password;
 	private: System::Windows::Forms::Button^ Add_bot_settings;
-
-
 	private: System::Windows::Forms::LinkLabel^ SignUp;
-
-
-
-
-
-
-
-
+	private: System::Windows::Forms::GroupBox^ Buy_Window;
+	private: System::Windows::Forms::Label^ label11;
+	private: System::Windows::Forms::Label^ Hello_User;
+	private: System::Windows::Forms::Button^ BtnClose_buy_wind;
+	private: System::Windows::Forms::Button^ BTN_Buy;
 	private:
 		SqlConnection^ DBconnection;
 		int currentEditPostID;
@@ -141,19 +120,6 @@ namespace Project {
 		String^ selectedFileForEditPost;
 		String^ HistoryFileNewPost;
 		String^ HistoryFileEditPost;
-private: System::Windows::Forms::GroupBox^ Buy_Window;
-
-
-
-private: System::Windows::Forms::Label^ label11;
-private: System::Windows::Forms::Label^ Hello_User;
-
-private: System::Windows::Forms::Button^ BtnClose_buy_wind;
-private: System::Windows::Forms::Button^ BTN_Buy;
-
-
-
-	private:
 		bool isEditingFromArchive = false;
 	private:
 		System::Boolean IsAdminUser();
