@@ -193,7 +193,8 @@ private: System::Windows::Forms::Button^ BTN_Buy;
 		System::Void btn_Show_Password_MouseLeave(System::Object^ sender, System::EventArgs^ e);
 		System::Void MyForm_Resize(System::Object^ sender, System::EventArgs^ e);
 		System::Void Add_bot_settings_Click(System::Object^ sender, System::EventArgs^ e);
-
+		System::Void BtnClose_buy_wind_Click(System::Object^ sender, System::EventArgs^ e);
+		System::Void BTN_Buy_Click(System::Object^ sender, System::EventArgs^ e);
 		//Таймер обновления БД
 		System::Windows::Forms::Timer^ refreshTimer;
 		System::Void OnRefreshTimerTick(System::Object^ sender, System::EventArgs^ e);
@@ -1201,13 +1202,6 @@ private: System::Windows::Forms::Button^ BTN_Buy;
 			this->Buy_Window->PerformLayout();
 			this->ResumeLayout(false);
 			this->PerformLayout();
-
 		}
-	private: System::Void BtnClose_buy_wind_Click(System::Object^ sender, System::EventArgs^ e) {
-		Buy_Window->Visible = false;
-	}
-	private: System::Void BTN_Buy_Click(System::Object^ sender, System::EventArgs^ e) {
-		System::Diagnostics::Process::Start("https://vk.com/shcherbakovdmitrii");
-	}
-};
+	};
 }
