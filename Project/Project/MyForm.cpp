@@ -223,7 +223,6 @@ System::Void Project::MyForm::button1_Click(System::Object^ sender, System::Even
 
 System::Void Project::MyForm::Save_button_Click(System::Object^ sender, System::EventArgs^ e) {
 	try {
-
 		String^ insertQuery = "INSERT INTO TablePost ([Users_ID], [Date_post], [name_post], [About_post], [Text_post], [Scencens_post], [ViewMedia_post], [Files]) "
 			"VALUES (@Users_ID, @Date_post, @name_post, @About_post, @Text_post, @Scencens_post, @ViewMedia_post, @Files)";
 
@@ -236,6 +235,22 @@ System::Void Project::MyForm::Save_button_Click(System::Object^ sender, System::
 		}
 		DateTime selectedDate = Swith_date_new_post->Value;
 		DateTime selectedTime = TimePicker_new_post->Value;
+
+		try {
+			String^ DopName = selectedDate.ToString("yyyyMMdd");
+			String^ src = openFileDialog->FileName;
+			String^ fileName = System::IO::Path::GetFileName(src);
+			String^ filePostDir = System::IO::Path::Combine(Application::StartupPath, "FilePost");
+			String^ dest = System::IO::Path::Combine(filePostDir, DopName + "_" + fileName);
+			String^ destServer = System::IO::Path::Combine(serverDir, DopName + "_" + fileName);
+			System::IO::File::Copy(src, dest, true);
+			System::IO::File::Copy(src, destServer, true);
+			selectedFileForEditPost = DopName + "_" + fileName;
+		}
+		catch (Exception^ ex) {
+
+		}
+
 		DateTime combinedDateTime = selectedDate.Date + selectedTime.TimeOfDay;
 		cmd->Parameters->AddWithValue("@Date_post", combinedDateTime);
 		cmd->Parameters->AddWithValue("@name_post", Textbox_Name_new_post->Text);
@@ -515,6 +530,7 @@ System::Void Project::MyForm::Archive_Table_CellContentClick(System::Object^ sen
 			linkEditFile->Text = fileName;
 			linkEditFile->Visible = true;
 			selectedFileForEditPost = fileName;
+			HistoryFileEditPost = selectedFileForEditPost;
 		}
 		else {
 			linkEditFile->Visible = false;
@@ -554,9 +570,39 @@ System::Void Project::MyForm::Save_editbutton_Click(System::Object^ sender, Syst
 				"WHERE [ID] = @ID";
 		}
 
+
+
 		SqlCommand^ cmd = gcnew SqlCommand(updateQuery, DBconnection);
 		DateTime selectedDate = dateTimePicker_Editpost->Value;
 		DateTime selectedTime = TimePicker_Editpost->Value;
+
+		try {
+			String^ DopName = selectedDate.ToString("yyyyMMdd");
+			String^ src = openFileDialog->FileName;
+			String^ fileName = System::IO::Path::GetFileName(src);
+			String^ filePostDir = System::IO::Path::Combine(Application::StartupPath, "FilePost");
+			String^ dest = System::IO::Path::Combine(filePostDir, DopName + "_" + fileName);
+			String^ destServer = System::IO::Path::Combine(serverDir, DopName + "_" + fileName);
+			System::IO::File::Copy(src, dest, true);
+			System::IO::File::Copy(src, destServer, true);
+			selectedFileForEditPost = DopName + "_" + fileName;
+			//	Попытка удалить старый файл
+			try {
+				String^ DeleteFile = System::IO::Path::Combine(filePostDir, HistoryFileEditPost);
+				String^ DeleteFileServer = System::IO::Path::Combine(serverDir, HistoryFileEditPost);
+				if (System::IO::File::Exists(DeleteFile) && System::IO::File::Exists(DeleteFileServer)) {
+					System::IO::File::Delete(DeleteFile);
+					System::IO::File::Delete(DeleteFileServer);
+				}
+			}
+			catch (Exception^ ex) {
+				MessageBox::Show("Ошибка: " + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
+			}
+		}
+		catch (Exception^ ex) {
+
+		}
+
 		DateTime combinedDateTime = selectedDate.Date + selectedTime.TimeOfDay;
 		cmd->Parameters->AddWithValue("@Date_post", combinedDateTime);
 		cmd->Parameters->AddWithValue("@name_post", Name_Edit_post->Text);
@@ -586,32 +632,7 @@ System::Void Project::MyForm::Save_editbutton_Click(System::Object^ sender, Syst
 		if (rowsAffected <= 0) {
 			MessageBox::Show("Не найден пост для обновления.", "Предупреждение", MessageBoxButtons::OK, MessageBoxIcon::Warning);
 		}
-		try {
-			String^ DopName = selectedDate.ToString("yyyyMMdd");
-			String^ src = openFileDialog->FileName;
-			String^ fileName = System::IO::Path::GetFileName(src);
-			String^ filePostDir = System::IO::Path::Combine(Application::StartupPath, "FilePost");
-			String^ dest = System::IO::Path::Combine(filePostDir, DopName + "_" + fileName);
-			String^ destServer = System::IO::Path::Combine(serverDir, DopName + "_" + fileName);
-			System::IO::File::Copy(src, dest, true);
-			System::IO::File::Copy(src, destServer, true);
-			selectedFileForNewPost = DopName+"_"+fileName;
-			//	Попытка удалить старый файл
-			try {
-				String^ DeleteFile = System::IO::Path::Combine(filePostDir, HistoryFileNewPost);
-				String^ DeleteFileServer = System::IO::Path::Combine(destServer, HistoryFileNewPost);
-				if (System::IO::File::Exists(DeleteFile) && System::IO::File::Exists(DeleteFileServer)) {
-					System::IO::File::Delete(DeleteFile);
-					System::IO::File::Delete(DeleteFileServer);
-				}
-			}
-			catch (Exception^ ex) {
-				MessageBox::Show("Ошибка: " + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
-			}
-		}
-		catch (Exception^ ex) {
-
-		}
+		
 		isEditingFromArchive = false;
 		MyForm_Load(this, gcnew System::EventArgs());
 		Edit_post->Visible = false;
