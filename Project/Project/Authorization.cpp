@@ -15,18 +15,34 @@ System::Void Project::MyForm::BTNAuthorization_Click(System::Object^ sender, Sys
 		return;
 	}
 	try {
-		String^ query = "SELECT [ID] FROM Login WHERE [Name_Users] = @Login AND [Password_Users] = @Password";
+		String^ query = "SELECT [ID], [has_purchased] FROM Login WHERE [Name_Users] = @Login AND [Password_Users] = @Password";
 		SqlCommand^ cmd = gcnew SqlCommand(query, DBconnection);
 		cmd->Parameters->AddWithValue("@Login", login);
 		cmd->Parameters->AddWithValue("@Password", password);
-		Object^ result = cmd->ExecuteScalar();
-		if (result != nullptr && result != DBNull::Value) {
-			currentUserId = safe_cast<int>(result);
+		SqlDataReader^ reader = cmd->ExecuteReader();
+		if (reader->Read()) {
+			currentUserId = safe_cast<int>(reader["ID"]);
+			bool hasPurchased = Convert::ToBoolean(reader["has_purchased"]);
+			reader->Close();
+
 			Authorization->Visible = false;
 			pictureBox2->Visible = false;
+			Buy_Window->Visible = false;
 			MyForm_Load(this, gcnew System::EventArgs());
+
+			if (!hasPurchased) {
+				Buy_Window->Visible = true;
+				Hello_User->Text = "Здравствуйте, " + login + "!";
+				Btnsettings->Enabled = false;
+				Btnsettings->Visible = false;
+				BtnArchive->Enabled = false;
+				button_New_post->Enabled = false;
+				Table_post->Enabled = false;
+
+			}
 		}
 		else {
+			reader->Close();
 			MessageBox::Show("Неверный логин или пароль.", "Ошибка авторизации", MessageBoxButtons::OK, MessageBoxIcon::Error);
 		}
 	}
@@ -69,7 +85,7 @@ System::Void Project::MyForm::Btn_registr_Click(System::Object^ sender, System::
 			MessageBox::Show("Пользователь с таким логином уже существует.", "Ошибка регистрации", MessageBoxButtons::OK, MessageBoxIcon::Warning);
 			return;
 		}
-		String^ insertQuery = "INSERT INTO Login ([Name_Users], [Password_Users]) VALUES (@Name_Users, @Password_Users)";
+		String^ insertQuery = "INSERT INTO Login ([Name_Users], [Password_Users], [has_purchased]) VALUES (@Name_Users, @Password_Users, 0)";
 		SqlCommand^ insertCmd = gcnew SqlCommand(insertQuery, DBconnection);
 		insertCmd->Parameters->AddWithValue("@Name_Users", login);
 		insertCmd->Parameters->AddWithValue("@Password_Users", password);
@@ -91,9 +107,16 @@ System::Void Project::MyForm::Btn_registr_Click(System::Object^ sender, System::
 	}
 }
 
+
+
+
 System::Void Project::MyForm::BtnClose_buy_wind_Click(System::Object^ sender, System::EventArgs^ e) {
 	Buy_Window->Visible = false;
+	Btnsettings->Enabled = true;
+	BtnArchive->Enabled = true;
+	button_New_post->Enabled = true;
+	Table_post->Enabled = true;
 }
 System::Void Project::MyForm::BTN_Buy_Click(System::Object^ sender, System::EventArgs^ e) {
-	System::Diagnostics::Process::Start("https://vk.com/");
+	System::Diagnostics::Process::Start("https://vk.com/shcherbakovdmitrii");
 }

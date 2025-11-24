@@ -178,10 +178,15 @@ System::Void Project::MyForm::MyForm_FormClosing(System::Object^ sender, System:
 System::Void Project::MyForm::BtnArchive_Click(System::Object^ sender, System::EventArgs^ e) {
 	if (Archive_Table->Visible == false) {
 		Archive_Table->Visible = true;
+		Table_post->Visible = false;
+		button_New_post->Visible = false;
 		BtnArchive->Text = "Закрыть";
+		
 	}
 	else {
 		Archive_Table->Visible = false;
+		Table_post->Visible = true;
+		button_New_post->Visible = true;
 		BtnArchive->Text = "Архив";
 	}
 }
@@ -211,6 +216,9 @@ System::Void Project::MyForm::button1_Click(System::Object^ sender, System::Even
 	if (Panel_New_post->Visible == false) {
 		Panel_New_post->Visible = true;
 		button_New_post->Text = L"Закрыть окно";
+		Table_post->Enabled = false;
+		BtnArchive->Enabled = false;
+		Btnsettings->Enabled = false;
 	}
 	else {
 		Panel_New_post->Visible = false;
@@ -218,6 +226,9 @@ System::Void Project::MyForm::button1_Click(System::Object^ sender, System::Even
 		linkFile->Text = L"Ссылка на файл";
 		selectedFileForNewPost = nullptr;
 		BtnAddFiles->Text = L"Добавить файл";
+		Table_post->Enabled = true;
+		BtnArchive->Enabled = true;
+		Btnsettings->Enabled = true;
 	}
 }
 
@@ -304,7 +315,7 @@ System::Void Project::MyForm::Save_button_Click(System::Object^ sender, System::
 		textBox_Text_New_post->Clear();
 		textBox_Continuity_new_post->Clear();
 		Swith_view_media->SelectedIndex = 0;
-
+		
 	}
 	catch (Exception^ ex) {
 		MessageBox::Show("Ошибка сохранения:\n" + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
@@ -312,6 +323,9 @@ System::Void Project::MyForm::Save_button_Click(System::Object^ sender, System::
 	selectedFileForNewPost = nullptr;
 	linkFile->Visible = false;
 	BtnAddFiles->Text = L"Добавить файл";
+	Table_post->Enabled = true;
+	BtnArchive->Enabled = true;
+	Btnsettings->Enabled = true;
 }
 //
 // Структура взаимодействия с кнопками удаление и редактирования и просмотр файла
@@ -408,12 +422,13 @@ System::Void Project::MyForm::Table_post_CellContentClick(System::Object^ sender
 			linkEditFile->Visible = false;
 			selectedFileForEditPost = nullptr;
 		}
-		if (Edit_post->Visible == true) {
-			Edit_post->Visible = false;
-			
+		if (Edit_post->Visible == false) {
+			Edit_post->Visible = true;
+			Table_post->Enabled = false;
+			BtnArchive->Enabled = false;
+			Btnsettings->Enabled = false;
+			button_New_post->Enabled = false;
 		}
-		else { Edit_post->Visible = true; }
-
 	}
 	else if (e->ColumnIndex == deleteColIndex) {
 		String^ postName = safe_cast<String^>(Table_post->Rows[e->RowIndex]->Cells["name_post"]->Value);
@@ -538,6 +553,10 @@ System::Void Project::MyForm::Archive_Table_CellContentClick(System::Object^ sen
 		}
 
 		Edit_post->Visible = true;
+		Table_post->Enabled = false;
+		Archive_Table->Enabled = false;
+		BtnArchive->Enabled = false;
+		Btnsettings->Enabled = false;
 	}
 }
 //
@@ -637,6 +656,11 @@ System::Void Project::MyForm::Save_editbutton_Click(System::Object^ sender, Syst
 		MyForm_Load(this, gcnew System::EventArgs());
 		Edit_post->Visible = false;
 		currentEditPostID = 0;
+		Table_post->Enabled = true;
+		Archive_Table->Enabled = true;
+		BtnArchive->Enabled = true;
+		Btnsettings->Enabled = true;
+		button_New_post->Enabled = true;
 	}
 	catch (Exception^ ex) {
 		MessageBox::Show("Ошибка обновления:\n" + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
@@ -684,10 +708,16 @@ System::Void Project::MyForm::BtnEditFile_Click(System::Object^ sender, System::
 System::Void Project::MyForm::Btnsettings_Click(System::Object^ sender, System::EventArgs^ e) {
 	if (SettingsGroup->Visible == false) {
 		SettingsGroup->Visible = true;
+		Table_post->Enabled = false;
+		Archive_Table->Enabled = false;
+		button_New_post->Enabled = false;
 		LoadGroupID();
 	}
 	else {
 		SettingsGroup->Visible = false;
+		Table_post->Enabled = true;
+		Archive_Table->Enabled = true;
+		button_New_post->Enabled = true;
 	}
 }
 System::Void Project::MyForm::BtnSaveSettings_Click(System::Object^ sender, System::EventArgs^ e) {
@@ -706,6 +736,9 @@ System::Void Project::MyForm::BtnSaveSettings_Click(System::Object^ sender, Syst
 			MessageBox::Show("Не удалось обновить настройки.", "Предупреждение", MessageBoxButtons::OK, MessageBoxIcon::Warning);
 		}
 		SettingsGroup->Visible = false;
+		Table_post->Enabled = true;
+		Archive_Table->Enabled = true;
+		button_New_post->Enabled = true;
 	}
 	catch (Exception^ ex) {
 		MessageBox::Show("Ошибка сохранения настроек:\n" + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);

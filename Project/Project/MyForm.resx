@@ -11177,38 +11177,38 @@ Content Verst
   <data name="&gt;&gt;label11.ZOrder" xml:space="preserve">
     <value>2</value>
   </data>
-  <data name="label9.AutoSize" type="System.Boolean, mscorlib">
+  <data name="Hello_User.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <data name="label9.Location" type="System.Drawing.Point, System.Drawing">
+  <data name="Hello_User.Location" type="System.Drawing.Point, System.Drawing">
     <value>81, 22</value>
   </data>
-  <data name="label9.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="Hello_User.Size" type="System.Drawing.Size, System.Drawing">
     <value>141, 19</value>
   </data>
-  <data name="label9.TabIndex" type="System.Int32, mscorlib">
+  <data name="Hello_User.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
   </data>
-  <data name="label9.Text" xml:space="preserve">
+  <data name="Hello_User.Text" xml:space="preserve">
     <value>Здравствуйте, User!</value>
   </data>
-  <data name="&gt;&gt;label9.Name" xml:space="preserve">
-    <value>label9</value>
+  <data name="&gt;&gt;Hello_User.Name" xml:space="preserve">
+    <value>Hello_User</value>
   </data>
-  <data name="&gt;&gt;label9.Type" xml:space="preserve">
+  <data name="&gt;&gt;Hello_User.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;label9.Parent" xml:space="preserve">
+  <data name="&gt;&gt;Hello_User.Parent" xml:space="preserve">
     <value>Buy_Window</value>
   </data>
-  <data name="&gt;&gt;label9.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;Hello_User.ZOrder" xml:space="preserve">
     <value>3</value>
   </data>
   <data name="Buy_Window.Font" type="System.Drawing.Font, System.Drawing">
     <value>Times New Roman, 12pt</value>
   </data>
   <data name="Buy_Window.Location" type="System.Drawing.Point, System.Drawing">
-    <value>5, 10</value>
+    <value>344, 175</value>
   </data>
   <data name="Buy_Window.Size" type="System.Drawing.Size, System.Drawing">
     <value>304, 174</value>
