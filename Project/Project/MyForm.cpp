@@ -215,21 +215,9 @@ System::Void Project::MyForm::button1_Click(System::Object^ sender, System::Even
 	else {
 		Panel_New_post->Visible = false;
 		button_New_post->Text = L"Добавить пост";
-		try {
-			DateTime selectedDate = Swith_date_new_post->Value;
-			String^ DopName = selectedDate.ToString("yyyyMMdd");
-			String^ filePostDir = System::IO::Path::Combine(Application::StartupPath, "FilePost");
-			String^ DeleteFile = System::IO::Path::Combine(filePostDir, DopName + "_" + HistoryFileNewPost);
-			String^ DeleteFileServer = System::IO::Path::Combine(serverDir, DopName + "_" + HistoryFileNewPost);
-			if (System::IO::File::Exists(DeleteFile) && System::IO::File::Exists(DeleteFileServer)) {
-				System::IO::File::Delete(DeleteFile);
-				System::IO::File::Delete(DeleteFileServer);
-			}
-			linkFile->Text = L"Ссылка на файл";
-			selectedFileForNewPost=nullptr;
-			BtnAddFiles->Text = L"Добавить файл";
-		}
-		catch (Exception^ ex) {}
+		linkFile->Text = L"Ссылка на файл";
+		selectedFileForNewPost = nullptr;
+		BtnAddFiles->Text = L"Добавить файл";
 	}
 }
 
@@ -277,7 +265,20 @@ System::Void Project::MyForm::Save_button_Click(System::Object^ sender, System::
 		cmd->Parameters->AddWithValue("@Files", filesValue);
 
 		int rowsAffected = cmd->ExecuteNonQuery();
+		try {
+			String^ DopName = selectedDate.ToString("yyyyMMdd");
+			String^ src = openFileDialog->FileName;
+			String^ fileName = System::IO::Path::GetFileName(src);
+			String^ filePostDir = System::IO::Path::Combine(Application::StartupPath, "FilePost");
+			String^ dest = System::IO::Path::Combine(filePostDir, DopName + "_" + fileName);
+			String^ destServer = System::IO::Path::Combine(serverDir, DopName + "_" + fileName);
+			System::IO::File::Copy(src, dest, true);
+			System::IO::File::Copy(src, destServer, true);
+			selectedFileForNewPost = DopName + "_" + fileName;
+		}
+		catch (Exception^ ex) {
 
+		}
 		MyForm_Load(sender, e);
 
 		Panel_New_post->Visible = false;
@@ -385,6 +386,7 @@ System::Void Project::MyForm::Table_post_CellContentClick(System::Object^ sender
 			linkEditFile->Text = fileName;
 			linkEditFile->Visible = true;
 			selectedFileForEditPost = fileName;
+			HistoryFileEditPost = selectedFileForEditPost;
 		}
 		else {
 			linkEditFile->Text = "";
@@ -584,7 +586,32 @@ System::Void Project::MyForm::Save_editbutton_Click(System::Object^ sender, Syst
 		if (rowsAffected <= 0) {
 			MessageBox::Show("Не найден пост для обновления.", "Предупреждение", MessageBoxButtons::OK, MessageBoxIcon::Warning);
 		}
+		try {
+			String^ DopName = selectedDate.ToString("yyyyMMdd");
+			String^ src = openFileDialog->FileName;
+			String^ fileName = System::IO::Path::GetFileName(src);
+			String^ filePostDir = System::IO::Path::Combine(Application::StartupPath, "FilePost");
+			String^ dest = System::IO::Path::Combine(filePostDir, DopName + "_" + fileName);
+			String^ destServer = System::IO::Path::Combine(serverDir, DopName + "_" + fileName);
+			System::IO::File::Copy(src, dest, true);
+			System::IO::File::Copy(src, destServer, true);
+			selectedFileForNewPost = DopName+"_"+fileName;
+			//	Попытка удалить старый файл
+			try {
+				String^ DeleteFile = System::IO::Path::Combine(filePostDir, HistoryFileNewPost);
+				String^ DeleteFileServer = System::IO::Path::Combine(destServer, HistoryFileNewPost);
+				if (System::IO::File::Exists(DeleteFile) && System::IO::File::Exists(DeleteFileServer)) {
+					System::IO::File::Delete(DeleteFile);
+					System::IO::File::Delete(DeleteFileServer);
+				}
+			}
+			catch (Exception^ ex) {
+				MessageBox::Show("Ошибка: " + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
+			}
+		}
+		catch (Exception^ ex) {
 
+		}
 		isEditingFromArchive = false;
 		MyForm_Load(this, gcnew System::EventArgs());
 		Edit_post->Visible = false;
@@ -603,31 +630,11 @@ System::Void Project::MyForm::Save_editbutton_Click(System::Object^ sender, Syst
 System::Void Project::MyForm::BtnAddFiles_Click(System::Object^ sender, System::EventArgs^ e) {
 	if (openFileDialog->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
 		try {
-			DateTime selectedDate = Swith_date_new_post->Value;
-			String^ DopName = selectedDate.ToString("yyyyMMdd");
 			String^ src = openFileDialog->FileName;
 			String^ fileName = System::IO::Path::GetFileName(src);
-			String^ filePostDir = System::IO::Path::Combine(Application::StartupPath, "FilePost");
-			String^ dest = System::IO::Path::Combine(filePostDir, DopName+"_"+fileName);
-			String^ destServer = System::IO::Path::Combine(serverDir, DopName + "_" + fileName);
-			System::IO::File::Copy(src, dest, true);
-			System::IO::File::Copy(src, destServer, true);
-			selectedFileForNewPost = fileName;
-			//	Попытка удалить уже имеющися файл
-			try{
-				String^ DeleteFile = System::IO::Path::Combine(filePostDir, DopName+"_"+HistoryFileNewPost);
-				String^ DeleteFileServer = System::IO::Path::Combine(destServer, DopName + "_" + HistoryFileNewPost);
-				if (System::IO::File::Exists(DeleteFile) && System::IO::File::Exists(DeleteFileServer)) {
-					System::IO::File::Delete(DeleteFile);
-					System::IO::File::Delete(DeleteFileServer);
-				}
-			}catch (Exception^ ex){
-				MessageBox::Show("Ошибка: " + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
-			}
 			linkFile->Text = fileName;
 			linkFile->Visible = true;
 			BtnAddFiles->Text = L"Изменить файл";
-			HistoryFileNewPost = selectedFileForNewPost;
 		}
 		catch (Exception^ ex) {
 			MessageBox::Show("Ошибка: " + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
@@ -637,30 +644,12 @@ System::Void Project::MyForm::BtnAddFiles_Click(System::Object^ sender, System::
 System::Void Project::MyForm::BtnEditFile_Click(System::Object^ sender, System::EventArgs^ e) {
 	if (openFileDialog->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
 		try {
-			DateTime selectedDateEdit = dateTimePicker_Editpost->Value;
-			String^ DopName = selectedDateEdit.ToString("yyyyMMdd");
 			String^ src = openFileDialog->FileName;
 			String^ fileName = System::IO::Path::GetFileName(src);
-			String^ filePostDir = System::IO::Path::Combine(Application::StartupPath, "FilePost");
-			String^ dest = System::IO::Path::Combine(filePostDir, DopName + "_" + fileName);
-			String^ destServer = System::IO::Path::Combine(serverDir, DopName + "_" + fileName);
-			
-			try {
-				String^ DeleteFile = System::IO::Path::Combine(filePostDir, DopName + "_" + HistoryFileEditPost);
-				String^ DeleteFileServer = System::IO::Path::Combine(serverDir, DopName + "_" + HistoryFileEditPost);
-				if (System::IO::File::Exists(DeleteFile) && System::IO::File::Exists(DeleteFileServer)) {
-					System::IO::File::Delete(DeleteFile);
-					System::IO::File::Delete(DeleteFileServer);
-				}
-			}
-			catch (Exception^ ex) {}
-			System::IO::File::Copy(src, dest, true);
-			System::IO::File::Copy(src, destServer, true);
 			selectedFileForEditPost = fileName;
 			linkEditFile->Text = fileName;
 			linkEditFile->Visible = true;
 			BtnAddFiles->Text = L"Изменить файл";
-			HistoryFileEditPost = selectedFileForEditPost;
 			
 		}
 		catch (Exception^ ex) {
@@ -791,15 +780,4 @@ System::Void Project::MyForm::Btn_registr_Click(System::Object^ sender, System::
 		MessageBox::Show("Ошибка при регистрации:\n" + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
 	}
 
-}
-
-System::Void Project::MyForm::OnRefreshTimerTick(System::Object ^ sender, System::EventArgs ^ e) {
-	try {
-		bool exists = System::IO::Directory::Exists(serverDir);
-	}
-	catch (Exception^ ex) {
-		MessageBox::Show("Ошибка доступа: " + ex->Message);
-	}
-	SyncDirectories(localDir, serverDir);
-	MyForm_Load(sender, e);
 }

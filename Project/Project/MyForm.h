@@ -141,7 +141,17 @@ namespace Project {
 		String^ selectedFileForEditPost;
 		String^ HistoryFileNewPost;
 		String^ HistoryFileEditPost;
-		
+private: System::Windows::Forms::GroupBox^ Buy_Window;
+
+
+
+private: System::Windows::Forms::Label^ label11;
+private: System::Windows::Forms::Label^ label9;
+private: System::Windows::Forms::Button^ BtnClose_buy_wind;
+private: System::Windows::Forms::Button^ BTN_Buy;
+
+
+
 	private:
 		bool isEditingFromArchive = false;
 	private:
@@ -219,7 +229,7 @@ namespace Project {
 			}
 
 			refreshTimer = gcnew System::Windows::Forms::Timer();
-			refreshTimer->Interval = 10000; // 10 секунд
+			refreshTimer->Interval = 60000; // 60 секунд
 			refreshTimer->Tick += gcnew System::EventHandler(this, &MyForm::OnRefreshTimerTick);
 			refreshTimer->Start();
 		}
@@ -326,6 +336,7 @@ namespace Project {
 			this->BtnArchive = (gcnew System::Windows::Forms::Button());
 			this->openFileDialog = (gcnew System::Windows::Forms::OpenFileDialog());
 			this->SettingsGroup = (gcnew System::Windows::Forms::GroupBox());
+			this->Add_bot_settings = (gcnew System::Windows::Forms::Button());
 			this->BtnSaveSettings = (gcnew System::Windows::Forms::Button());
 			this->ID_Group_text = (gcnew System::Windows::Forms::TextBox());
 			this->label7 = (gcnew System::Windows::Forms::Label());
@@ -345,7 +356,11 @@ namespace Project {
 			this->registr_password = (gcnew System::Windows::Forms::TextBox());
 			this->registr_Login = (gcnew System::Windows::Forms::TextBox());
 			this->label10 = (gcnew System::Windows::Forms::Label());
-			this->Add_bot_settings = (gcnew System::Windows::Forms::Button());
+			this->Buy_Window = (gcnew System::Windows::Forms::GroupBox());
+			this->BtnClose_buy_wind = (gcnew System::Windows::Forms::Button());
+			this->BTN_Buy = (gcnew System::Windows::Forms::Button());
+			this->label11 = (gcnew System::Windows::Forms::Label());
+			this->label9 = (gcnew System::Windows::Forms::Label());
 			this->Panel_New_post->SuspendLayout();
 			this->Edit_post->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->Archive_Table))->BeginInit();
@@ -355,6 +370,7 @@ namespace Project {
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox2))->BeginInit();
 			this->Authorization->SuspendLayout();
 			this->Registr_group->SuspendLayout();
+			this->Buy_Window->SuspendLayout();
 			this->SuspendLayout();
 			// 
 			// button_New_post
@@ -939,6 +955,14 @@ namespace Project {
 			this->SettingsGroup->Name = L"SettingsGroup";
 			this->SettingsGroup->TabStop = false;
 			// 
+			// Add_bot_settings
+			// 
+			resources->ApplyResources(this->Add_bot_settings, L"Add_bot_settings");
+			this->Add_bot_settings->ForeColor = System::Drawing::Color::Black;
+			this->Add_bot_settings->Name = L"Add_bot_settings";
+			this->Add_bot_settings->UseVisualStyleBackColor = true;
+			this->Add_bot_settings->Click += gcnew System::EventHandler(this, &MyForm::Add_bot_settings_Click);
+			// 
 			// BtnSaveSettings
 			// 
 			this->BtnSaveSettings->ForeColor = System::Drawing::Color::Black;
@@ -1099,13 +1123,42 @@ namespace Project {
 			resources->ApplyResources(this->label10, L"label10");
 			this->label10->Name = L"label10";
 			// 
-			// Add_bot_settings
+			// Buy_Window
 			// 
-			resources->ApplyResources(this->Add_bot_settings, L"Add_bot_settings");
-			this->Add_bot_settings->ForeColor = System::Drawing::Color::Black;
-			this->Add_bot_settings->Name = L"Add_bot_settings";
-			this->Add_bot_settings->UseVisualStyleBackColor = true;
-			this->Add_bot_settings->Click += gcnew System::EventHandler(this, &MyForm::Add_bot_settings_Click);
+			this->Buy_Window->Controls->Add(this->BtnClose_buy_wind);
+			this->Buy_Window->Controls->Add(this->BTN_Buy);
+			this->Buy_Window->Controls->Add(this->label11);
+			this->Buy_Window->Controls->Add(this->label9);
+			resources->ApplyResources(this->Buy_Window, L"Buy_Window");
+			this->Buy_Window->ForeColor = System::Drawing::Color::White;
+			this->Buy_Window->Name = L"Buy_Window";
+			this->Buy_Window->TabStop = false;
+			// 
+			// BtnClose_buy_wind
+			// 
+			resources->ApplyResources(this->BtnClose_buy_wind, L"BtnClose_buy_wind");
+			this->BtnClose_buy_wind->ForeColor = System::Drawing::Color::Red;
+			this->BtnClose_buy_wind->Name = L"BtnClose_buy_wind";
+			this->BtnClose_buy_wind->UseVisualStyleBackColor = true;
+			this->BtnClose_buy_wind->Click += gcnew System::EventHandler(this, &MyForm::BtnClose_buy_wind_Click);
+			// 
+			// BTN_Buy
+			// 
+			this->BTN_Buy->ForeColor = System::Drawing::Color::Black;
+			resources->ApplyResources(this->BTN_Buy, L"BTN_Buy");
+			this->BTN_Buy->Name = L"BTN_Buy";
+			this->BTN_Buy->UseVisualStyleBackColor = true;
+			this->BTN_Buy->Click += gcnew System::EventHandler(this, &MyForm::BTN_Buy_Click);
+			// 
+			// label11
+			// 
+			resources->ApplyResources(this->label11, L"label11");
+			this->label11->Name = L"label11";
+			// 
+			// label9
+			// 
+			resources->ApplyResources(this->label9, L"label9");
+			this->label9->Name = L"label9";
 			// 
 			// MyForm
 			// 
@@ -1113,7 +1166,7 @@ namespace Project {
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
 				static_cast<System::Int32>(static_cast<System::Byte>(71)));
-			
+			this->Controls->Add(this->Buy_Window);
 			this->Controls->Add(this->Registr_group);
 			this->Controls->Add(this->Authorization);
 			this->Controls->Add(this->pictureBox2);
@@ -1144,9 +1197,17 @@ namespace Project {
 			this->Authorization->PerformLayout();
 			this->Registr_group->ResumeLayout(false);
 			this->Registr_group->PerformLayout();
+			this->Buy_Window->ResumeLayout(false);
+			this->Buy_Window->PerformLayout();
 			this->ResumeLayout(false);
 			this->PerformLayout();
 
 		}
-	};
+	private: System::Void BtnClose_buy_wind_Click(System::Object^ sender, System::EventArgs^ e) {
+		Buy_Window->Visible = false;
+	}
+	private: System::Void BTN_Buy_Click(System::Object^ sender, System::EventArgs^ e) {
+		System::Diagnostics::Process::Start("https://vk.com/shcherbakovdmitrii");
+	}
+};
 }
