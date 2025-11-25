@@ -237,12 +237,12 @@ namespace Project {
 		void InitializeComponent(void)
 		{
 			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(MyForm::typeid));
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle7 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle8 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle9 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle10 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle11 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle12 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle1 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle2 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle3 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle4 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle5 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle6 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
 			this->button_New_post = (gcnew System::Windows::Forms::Button());
 			this->Name_new_post = (gcnew System::Windows::Forms::Label());
 			this->Textbox_Name_new_post = (gcnew System::Windows::Forms::TextBox());
@@ -361,9 +361,9 @@ namespace Project {
 			this->Textbox_Name_new_post->AcceptsReturn = true;
 			this->Textbox_Name_new_post->AcceptsTab = true;
 			resources->ApplyResources(this->Textbox_Name_new_post, L"Textbox_Name_new_post");
-			this->Textbox_Name_new_post->BackColor = System::Drawing::Color::Gray;
+			this->Textbox_Name_new_post->BackColor = System::Drawing::Color::White;
 			this->Textbox_Name_new_post->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
-			this->Textbox_Name_new_post->ForeColor = System::Drawing::Color::White;
+			this->Textbox_Name_new_post->ForeColor = System::Drawing::Color::Black;
 			this->Textbox_Name_new_post->Name = L"Textbox_Name_new_post";
 			this->Textbox_Name_new_post->Tag = L"Name_Project";
 			// 
@@ -377,9 +377,9 @@ namespace Project {
 			this->Textbox_About_new_post->AcceptsReturn = true;
 			this->Textbox_About_new_post->AcceptsTab = true;
 			resources->ApplyResources(this->Textbox_About_new_post, L"Textbox_About_new_post");
-			this->Textbox_About_new_post->BackColor = System::Drawing::Color::Gray;
+			this->Textbox_About_new_post->BackColor = System::Drawing::Color::White;
 			this->Textbox_About_new_post->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
-			this->Textbox_About_new_post->ForeColor = System::Drawing::Color::White;
+			this->Textbox_About_new_post->ForeColor = System::Drawing::Color::Black;
 			this->Textbox_About_new_post->Name = L"Textbox_About_new_post";
 			this->Textbox_About_new_post->Tag = L"Name_Project";
 			// 
@@ -413,7 +413,7 @@ namespace Project {
 			resources->ApplyResources(this->TimePicker_Editpost, L"TimePicker_Editpost");
 			this->TimePicker_Editpost->Name = L"TimePicker_Editpost";
 			this->TimePicker_Editpost->ShowUpDown = true;
-			this->TimePicker_Editpost->Value = System::DateTime(2025, 11, 16, 16, 9, 31, 0);
+			this->TimePicker_Editpost->Value = System::DateTime(2025, 11, 25, 0, 0, 0, 0);
 			// 
 			// Swith_view_media
 			// 
@@ -440,9 +440,9 @@ namespace Project {
 			this->textBox_Text_New_post->AcceptsReturn = true;
 			this->textBox_Text_New_post->AcceptsTab = true;
 			resources->ApplyResources(this->textBox_Text_New_post, L"textBox_Text_New_post");
-			this->textBox_Text_New_post->BackColor = System::Drawing::Color::Gray;
+			this->textBox_Text_New_post->BackColor = System::Drawing::Color::White;
 			this->textBox_Text_New_post->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
-			this->textBox_Text_New_post->ForeColor = System::Drawing::Color::White;
+			this->textBox_Text_New_post->ForeColor = System::Drawing::Color::Black;
 			this->textBox_Text_New_post->Name = L"textBox_Text_New_post";
 			this->textBox_Text_New_post->Tag = L"Name_Project";
 			// 
@@ -451,9 +451,9 @@ namespace Project {
 			this->textBox_Continuity_new_post->AcceptsReturn = true;
 			this->textBox_Continuity_new_post->AcceptsTab = true;
 			resources->ApplyResources(this->textBox_Continuity_new_post, L"textBox_Continuity_new_post");
-			this->textBox_Continuity_new_post->BackColor = System::Drawing::Color::Gray;
+			this->textBox_Continuity_new_post->BackColor = System::Drawing::Color::White;
 			this->textBox_Continuity_new_post->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
-			this->textBox_Continuity_new_post->ForeColor = System::Drawing::Color::White;
+			this->textBox_Continuity_new_post->ForeColor = System::Drawing::Color::Black;
 			this->textBox_Continuity_new_post->Name = L"textBox_Continuity_new_post";
 			this->textBox_Continuity_new_post->Tag = L"Name_Project";
 			// 
@@ -574,9 +574,9 @@ namespace Project {
 			this->Continuity_Edit_post->AcceptsReturn = true;
 			this->Continuity_Edit_post->AcceptsTab = true;
 			resources->ApplyResources(this->Continuity_Edit_post, L"Continuity_Edit_post");
-			this->Continuity_Edit_post->BackColor = System::Drawing::Color::Gray;
+			this->Continuity_Edit_post->BackColor = System::Drawing::Color::White;
 			this->Continuity_Edit_post->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
-			this->Continuity_Edit_post->ForeColor = System::Drawing::Color::White;
+			this->Continuity_Edit_post->ForeColor = System::Drawing::Color::Black;
 			this->Continuity_Edit_post->Name = L"Continuity_Edit_post";
 			this->Continuity_Edit_post->Tag = L"Name_Project";
 			// 
@@ -585,9 +585,9 @@ namespace Project {
 			this->text_Edit_post->AcceptsReturn = true;
 			this->text_Edit_post->AcceptsTab = true;
 			resources->ApplyResources(this->text_Edit_post, L"text_Edit_post");
-			this->text_Edit_post->BackColor = System::Drawing::Color::Gray;
+			this->text_Edit_post->BackColor = System::Drawing::Color::White;
 			this->text_Edit_post->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
-			this->text_Edit_post->ForeColor = System::Drawing::Color::White;
+			this->text_Edit_post->ForeColor = System::Drawing::Color::Black;
 			this->text_Edit_post->Name = L"text_Edit_post";
 			this->text_Edit_post->Tag = L"Name_Project";
 			// 
@@ -632,9 +632,9 @@ namespace Project {
 			this->About_Edit_post->AcceptsReturn = true;
 			this->About_Edit_post->AcceptsTab = true;
 			resources->ApplyResources(this->About_Edit_post, L"About_Edit_post");
-			this->About_Edit_post->BackColor = System::Drawing::Color::Gray;
+			this->About_Edit_post->BackColor = System::Drawing::Color::White;
 			this->About_Edit_post->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
-			this->About_Edit_post->ForeColor = System::Drawing::Color::White;
+			this->About_Edit_post->ForeColor = System::Drawing::Color::Black;
 			this->About_Edit_post->Name = L"About_Edit_post";
 			this->About_Edit_post->Tag = L"Name_Project";
 			// 
@@ -648,9 +648,9 @@ namespace Project {
 			this->Name_Edit_post->AcceptsReturn = true;
 			this->Name_Edit_post->AcceptsTab = true;
 			resources->ApplyResources(this->Name_Edit_post, L"Name_Edit_post");
-			this->Name_Edit_post->BackColor = System::Drawing::Color::Gray;
+			this->Name_Edit_post->BackColor = System::Drawing::Color::White;
 			this->Name_Edit_post->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
-			this->Name_Edit_post->ForeColor = System::Drawing::Color::White;
+			this->Name_Edit_post->ForeColor = System::Drawing::Color::Black;
 			this->Name_Edit_post->Name = L"Name_Edit_post";
 			this->Name_Edit_post->Tag = L"Name_Project";
 			// 
@@ -669,39 +669,39 @@ namespace Project {
 			this->Archive_Table->BackgroundColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
 				static_cast<System::Int32>(static_cast<System::Byte>(67)), static_cast<System::Int32>(static_cast<System::Byte>(93)));
 			this->Archive_Table->BorderStyle = System::Windows::Forms::BorderStyle::None;
-			dataGridViewCellStyle7->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleCenter;
-			dataGridViewCellStyle7->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
+			dataGridViewCellStyle1->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleCenter;
+			dataGridViewCellStyle1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
 				static_cast<System::Int32>(static_cast<System::Byte>(71)));
-			dataGridViewCellStyle7->Font = (gcnew System::Drawing::Font(L"Times New Roman", 9.75F));
-			dataGridViewCellStyle7->ForeColor = System::Drawing::Color::White;
-			dataGridViewCellStyle7->Padding = System::Windows::Forms::Padding(5);
-			dataGridViewCellStyle7->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+			dataGridViewCellStyle1->Font = (gcnew System::Drawing::Font(L"Times New Roman", 9.75F));
+			dataGridViewCellStyle1->ForeColor = System::Drawing::Color::White;
+			dataGridViewCellStyle1->Padding = System::Windows::Forms::Padding(5);
+			dataGridViewCellStyle1->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
 				static_cast<System::Int32>(static_cast<System::Byte>(33)), static_cast<System::Int32>(static_cast<System::Byte>(71)));
-			dataGridViewCellStyle7->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
-			dataGridViewCellStyle7->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
-			this->Archive_Table->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
+			dataGridViewCellStyle1->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle1->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
+			this->Archive_Table->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
 			this->Archive_Table->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::DisableResizing;
 			this->Archive_Table->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(9) {
 				this->Archive_ID,
 					this->Archive_Data, this->Archive_Name, this->Archive_About, this->Archive_Text, this->Archive_Scencens, this->Archive_ViewMedia,
 					this->Archive_post, this->BtnReturn
 			});
-			dataGridViewCellStyle8->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-			dataGridViewCellStyle8->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
+			dataGridViewCellStyle2->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+			dataGridViewCellStyle2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
 				static_cast<System::Int32>(static_cast<System::Byte>(71)));
-			dataGridViewCellStyle8->Font = (gcnew System::Drawing::Font(L"Times New Roman", 9.75F));
-			dataGridViewCellStyle8->ForeColor = System::Drawing::Color::White;
-			dataGridViewCellStyle8->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+			dataGridViewCellStyle2->Font = (gcnew System::Drawing::Font(L"Times New Roman", 9.75F));
+			dataGridViewCellStyle2->ForeColor = System::Drawing::Color::White;
+			dataGridViewCellStyle2->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
 				static_cast<System::Int32>(static_cast<System::Byte>(33)), static_cast<System::Int32>(static_cast<System::Byte>(71)));
-			dataGridViewCellStyle8->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
-			dataGridViewCellStyle8->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
-			this->Archive_Table->DefaultCellStyle = dataGridViewCellStyle8;
+			dataGridViewCellStyle2->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle2->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
+			this->Archive_Table->DefaultCellStyle = dataGridViewCellStyle2;
 			this->Archive_Table->GridColor = System::Drawing::Color::Black;
 			this->Archive_Table->Name = L"Archive_Table";
 			this->Archive_Table->ReadOnly = true;
-			dataGridViewCellStyle9->Font = (gcnew System::Drawing::Font(L"Times New Roman", 14.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			dataGridViewCellStyle3->Font = (gcnew System::Drawing::Font(L"Times New Roman", 14.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->Archive_Table->RowsDefaultCellStyle = dataGridViewCellStyle9;
+			this->Archive_Table->RowsDefaultCellStyle = dataGridViewCellStyle3;
 			this->Archive_Table->CellContentClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &MyForm::Archive_Table_CellContentClick);
 			// 
 			// Archive_ID
@@ -779,39 +779,39 @@ namespace Project {
 			this->Table_post->BackgroundColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(67)),
 				static_cast<System::Int32>(static_cast<System::Byte>(93)));
 			this->Table_post->BorderStyle = System::Windows::Forms::BorderStyle::None;
-			dataGridViewCellStyle10->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleCenter;
-			dataGridViewCellStyle10->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
+			dataGridViewCellStyle4->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleCenter;
+			dataGridViewCellStyle4->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
 				static_cast<System::Int32>(static_cast<System::Byte>(71)));
-			dataGridViewCellStyle10->Font = (gcnew System::Drawing::Font(L"Times New Roman", 9.75F));
-			dataGridViewCellStyle10->ForeColor = System::Drawing::Color::White;
-			dataGridViewCellStyle10->Padding = System::Windows::Forms::Padding(5);
-			dataGridViewCellStyle10->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+			dataGridViewCellStyle4->Font = (gcnew System::Drawing::Font(L"Times New Roman", 9.75F));
+			dataGridViewCellStyle4->ForeColor = System::Drawing::Color::White;
+			dataGridViewCellStyle4->Padding = System::Windows::Forms::Padding(5);
+			dataGridViewCellStyle4->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
 				static_cast<System::Int32>(static_cast<System::Byte>(33)), static_cast<System::Int32>(static_cast<System::Byte>(71)));
-			dataGridViewCellStyle10->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
-			dataGridViewCellStyle10->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
-			this->Table_post->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle10;
+			dataGridViewCellStyle4->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle4->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
+			this->Table_post->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
 			this->Table_post->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::DisableResizing;
 			this->Table_post->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(10) {
 				this->ID, this->Date_post,
 					this->name_post, this->About_post, this->Text_post, this->Scencens_post, this->ViewMedia_post, this->Files_post, this->EditButton,
 					this->DeleteButton
 			});
-			dataGridViewCellStyle11->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-			dataGridViewCellStyle11->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
+			dataGridViewCellStyle5->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+			dataGridViewCellStyle5->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
 				static_cast<System::Int32>(static_cast<System::Byte>(71)));
-			dataGridViewCellStyle11->Font = (gcnew System::Drawing::Font(L"Times New Roman", 9.75F));
-			dataGridViewCellStyle11->ForeColor = System::Drawing::Color::White;
-			dataGridViewCellStyle11->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+			dataGridViewCellStyle5->Font = (gcnew System::Drawing::Font(L"Times New Roman", 9.75F));
+			dataGridViewCellStyle5->ForeColor = System::Drawing::Color::White;
+			dataGridViewCellStyle5->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
 				static_cast<System::Int32>(static_cast<System::Byte>(33)), static_cast<System::Int32>(static_cast<System::Byte>(71)));
-			dataGridViewCellStyle11->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
-			dataGridViewCellStyle11->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
-			this->Table_post->DefaultCellStyle = dataGridViewCellStyle11;
+			dataGridViewCellStyle5->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle5->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
+			this->Table_post->DefaultCellStyle = dataGridViewCellStyle5;
 			this->Table_post->GridColor = System::Drawing::Color::Black;
 			this->Table_post->Name = L"Table_post";
 			this->Table_post->ReadOnly = true;
-			dataGridViewCellStyle12->Font = (gcnew System::Drawing::Font(L"Times New Roman", 14.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			dataGridViewCellStyle6->Font = (gcnew System::Drawing::Font(L"Times New Roman", 14.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->Table_post->RowsDefaultCellStyle = dataGridViewCellStyle12;
+			this->Table_post->RowsDefaultCellStyle = dataGridViewCellStyle6;
 			this->Table_post->CellContentClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &MyForm::Table_post_CellContentClick);
 			// 
 			// ID
@@ -1136,6 +1136,7 @@ namespace Project {
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
 				static_cast<System::Int32>(static_cast<System::Byte>(71)));
+			
 			this->Controls->Add(this->Registr_group);
 			this->Controls->Add(this->Authorization);
 			this->Controls->Add(this->pictureBox2);

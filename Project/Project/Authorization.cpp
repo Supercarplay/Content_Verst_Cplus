@@ -39,7 +39,9 @@ System::Void Project::MyForm::BTNAuthorization_Click(System::Object^ sender, Sys
 				BtnArchive->Enabled = false;
 				button_New_post->Enabled = false;
 				Table_post->Enabled = false;
-
+				Archive_Table->Enabled = false;
+				BtnArchive->Enabled = false;
+				BtnArchive->Visible = false;
 			}
 		}
 		else {

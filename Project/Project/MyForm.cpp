@@ -427,16 +427,14 @@ System::Void Project::MyForm::Table_post_CellContentClick(System::Object^ sender
 		);
 		if (res == System::Windows::Forms::DialogResult::Yes) {
 			try {
-				String^ fileName = Convert::ToString(Table_post->Rows[e->RowIndex]->Cells["Files_post"]->Value);
-				String^ filePostDir = System::IO::Path::Combine(Application::StartupPath, "FilePost");
-				String^ dest = System::IO::Path::Combine(filePostDir, fileName);
-
+				String^ fileNameDelete = Convert::ToString(Table_post->Rows[e->RowIndex]->Cells["Files_post"]->Value);
+				String^ destServer = System::IO::Path::Combine(serverDir, fileNameDelete);
 				String^ deleteQuery = "DELETE FROM TablePost WHERE [ID] = @ID";
 				SqlCommand^ cmd = gcnew SqlCommand(deleteQuery, DBconnection);
 				int idToDelete = Convert::ToInt32(Table_post->Rows[e->RowIndex]->Cells["ID"]->Value);
 				cmd->Parameters->AddWithValue("@ID", idToDelete);
-				if (System::IO::File::Exists(dest)) {
-					System::IO::File::Delete(dest);
+				if (System::IO::File::Exists(destServer)) {
+					System::IO::File::Delete(destServer);
 				}
 				cmd->ExecuteNonQuery();
 				MyForm_Load(this, gcnew System::EventArgs());
@@ -457,7 +455,7 @@ System::Void Project::MyForm::Archive_Table_CellContentClick(System::Object^ sen
 	if (e->ColumnIndex == Archive_Table->Columns["Archive_ViewMedia"]->Index) {
 		DataGridViewRow^ row = Archive_Table->Rows[e->RowIndex];
 		Object^ fileObj = row->Cells["Archive_post"]->Value;
-		Object^ dateObj = row->Cells["Date_post"]->Value;
+		Object^ dateObj = row->Cells["Archive_Data"]->Value;
 		String^ DopName;
 		if (dateObj != nullptr && dateObj != DBNull::Value) {
 			DateTime postDate = safe_cast<DateTime>(dateObj);
@@ -598,13 +596,9 @@ System::Void Project::MyForm::Save_editbutton_Click(System::Object^ sender, Syst
 					System::IO::File::Delete(DeleteFileServer);
 				}
 			}
-			catch (Exception^ ex) {
-				MessageBox::Show("Ошибка: " + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
-			}
+			catch (Exception^ ex) {}
 		}
-		catch (Exception^ ex) {
-			MessageBox::Show("Ошибка сохранения:\n" + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
-		}
+		catch (Exception^ ex) {}
 
 		DateTime combinedDateTime = selectedDate.Date + selectedTime.TimeOfDay;
 		cmd->Parameters->AddWithValue("@Date_post", combinedDateTime);

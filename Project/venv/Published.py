@@ -10,11 +10,8 @@ from pathlib import Path
 from telegram.ext import Application, CommandHandler
 
 SCRIPT_DIR = Path(__file__).resolve()
-PROJECT_DIR = SCRIPT_DIR.parent.parent
-MEDIA_ROOT = PROJECT_DIR / "x64" / "Debug" / "FilePost"
 
 print(f"📁 Скрипт: {SCRIPT_DIR}")
-print(f"📂 Проект: {PROJECT_DIR}")
 print(f"📤 Папка медиафайлов: {MEDIA_ROOT}")
 
 env_path = SCRIPT_DIR.parent / "Data.env"
