@@ -675,8 +675,6 @@ System::Void Project::MyForm::BtnAddFiles_Click(System::Object^ sender, System::
 	}
 }
 System::Void Project::MyForm::BtnEditFile_Click(System::Object^ sender, System::EventArgs^ e) {
-	src = nullptr;
-	selectedFileForEditPost = nullptr;
 	if (openFileDialog->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
 		try {
 			src = openFileDialog->FileName;
