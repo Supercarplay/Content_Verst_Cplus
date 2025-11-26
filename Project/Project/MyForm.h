@@ -170,6 +170,9 @@ namespace Project {
 		System::Windows::Forms::Timer^ refreshTimer;
 		System::Void OnRefreshTimerTick(System::Object^ sender, System::EventArgs^ e);
 		System::Void SyncDirectories(String^ localDir, String^ serverDir);
+		//Удаление файлов
+		System::Void DeleteFile_Click(System::Object^ sender, System::EventArgs^ e);
+		System::Void DeleteEditFiles_Click(System::Object^ sender, System::EventArgs^ e);
 	public:
 		MyForm(void)
 		{
@@ -1195,21 +1198,5 @@ namespace Project {
 			this->PerformLayout();
 
 		}
-	private: System::Void DeleteFile_Click(System::Object^ sender, System::EventArgs^ e) {
-		linkFile->Text = "Ссылка на файл";
-		DeleteFile->Visible = false;
-		DeleteFile->Enabled = false;
-		src = nullptr;
-		fileName = nullptr;
-		selectedFileForNewPost = nullptr;
-	}
-	private: System::Void DeleteEditFiles_Click(System::Object^ sender, System::EventArgs^ e) {
-		linkEditFile->Text = "Ссылка на файл";
-		DeleteEditFiles->Visible = false;
-		DeleteEditFiles->Enabled = false;
-		src = nullptr;
-		fileName = nullptr;
-		selectedFileForEditPost = nullptr;
-	}
-};
+	};
 }

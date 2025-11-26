@@ -742,3 +742,21 @@ System::Void Project::MyForm::BtnSaveSettings_Click(System::Object^ sender, Syst
 System::Void Project::MyForm::Add_bot_settings_Click(System::Object^ sender, System::EventArgs^ e) {
 	System::Diagnostics::Process::Start("https://t.me/");
 }
+
+
+System::Void Project::MyForm::DeleteFile_Click(System::Object^ sender, System::EventArgs^ e) {
+	linkFile->Text = "Ссылка на файл";
+	DeleteFile->Visible = false;
+	DeleteFile->Enabled = false;
+	src = nullptr;
+	fileName = nullptr;
+	selectedFileForNewPost = nullptr;
+}
+System::Void Project::MyForm::DeleteEditFiles_Click(System::Object^ sender, System::EventArgs^ e) {
+		linkEditFile->Text = "Ссылка на файл";
+		DeleteEditFiles->Visible = false;
+		DeleteEditFiles->Enabled = false;
+		src = nullptr;
+		fileName = nullptr;
+		selectedFileForEditPost = nullptr;
+	}
