@@ -7,9 +7,9 @@ using namespace System;
 System::Void Project::MyForm::MyForm_Load(System::Object^ sender, System::EventArgs^ e) {
 	Table_post->AutoGenerateColumns = false;
 	Date_post->AutoSizeMode = DataGridViewAutoSizeColumnMode::None;
-	Date_post->Width = 100;
+	Date_post->Width = 75;
 	ViewMedia_post->AutoSizeMode = DataGridViewAutoSizeColumnMode::None;
-	ViewMedia_post->Width = 100;
+	ViewMedia_post->Width = 60;
 
 	EditButton->AutoSizeMode = DataGridViewAutoSizeColumnMode::None;
 	EditButton->Width = 50;

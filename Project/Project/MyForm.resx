@@ -427,7 +427,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;TimePicker_Editpost.ZOrder" xml:space="preserve">
-    <value>12</value>
+    <value>13</value>
   </data>
   <data name="Swith_view_media.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -708,6 +708,66 @@
   <data name="Panel_New_post.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
+  <data name="&gt;&gt;DeleteFile.Name" xml:space="preserve">
+    <value>DeleteFile</value>
+  </data>
+  <data name="&gt;&gt;DeleteFile.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;DeleteFile.Parent" xml:space="preserve">
+    <value>Panel_New_post</value>
+  </data>
+  <data name="&gt;&gt;DeleteFile.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;linkFile.Name" xml:space="preserve">
+    <value>linkFile</value>
+  </data>
+  <data name="&gt;&gt;linkFile.Type" xml:space="preserve">
+    <value>System.Windows.Forms.LinkLabel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;linkFile.Parent" xml:space="preserve">
+    <value>Panel_New_post</value>
+  </data>
+  <data name="&gt;&gt;linkFile.ZOrder" xml:space="preserve">
+    <value>17</value>
+  </data>
+  <data name="&gt;&gt;BtnAddFiles.Name" xml:space="preserve">
+    <value>BtnAddFiles</value>
+  </data>
+  <data name="&gt;&gt;BtnAddFiles.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;BtnAddFiles.Parent" xml:space="preserve">
+    <value>Panel_New_post</value>
+  </data>
+  <data name="&gt;&gt;BtnAddFiles.ZOrder" xml:space="preserve">
+    <value>18</value>
+  </data>
+  <data name="Panel_New_post.Location" type="System.Drawing.Point, System.Drawing">
+    <value>22, 67</value>
+  </data>
+  <data name="Panel_New_post.Size" type="System.Drawing.Size, System.Drawing">
+    <value>982, 415</value>
+  </data>
+  <data name="Panel_New_post.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="Panel_New_post.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;Panel_New_post.Name" xml:space="preserve">
+    <value>Panel_New_post</value>
+  </data>
+  <data name="&gt;&gt;Panel_New_post.Type" xml:space="preserve">
+    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Panel_New_post.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;Panel_New_post.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
   <data name="DeleteFile.Enabled" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
@@ -801,32 +861,266 @@
   <data name="&gt;&gt;BtnAddFiles.ZOrder" xml:space="preserve">
     <value>18</value>
   </data>
-  <data name="Panel_New_post.Location" type="System.Drawing.Point, System.Drawing">
-    <value>22, 67</value>
-  </data>
-  <data name="Panel_New_post.Size" type="System.Drawing.Size, System.Drawing">
-    <value>982, 415</value>
-  </data>
-  <data name="Panel_New_post.TabIndex" type="System.Int32, mscorlib">
-    <value>1</value>
-  </data>
-  <data name="Panel_New_post.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="&gt;&gt;Panel_New_post.Name" xml:space="preserve">
-    <value>Panel_New_post</value>
-  </data>
-  <data name="&gt;&gt;Panel_New_post.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;Panel_New_post.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;Panel_New_post.ZOrder" xml:space="preserve">
-    <value>6</value>
-  </data>
   <data name="Edit_post.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
+  </data>
+  <data name="&gt;&gt;ReturnArchive.Name" xml:space="preserve">
+    <value>ReturnArchive</value>
+  </data>
+  <data name="&gt;&gt;ReturnArchive.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;ReturnArchive.Parent" xml:space="preserve">
+    <value>Edit_post</value>
+  </data>
+  <data name="&gt;&gt;ReturnArchive.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;DeleteEditFiles.Name" xml:space="preserve">
+    <value>DeleteEditFiles</value>
+  </data>
+  <data name="&gt;&gt;DeleteEditFiles.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;DeleteEditFiles.Parent" xml:space="preserve">
+    <value>Edit_post</value>
+  </data>
+  <data name="&gt;&gt;DeleteEditFiles.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;linkEditFile.Name" xml:space="preserve">
+    <value>linkEditFile</value>
+  </data>
+  <data name="&gt;&gt;linkEditFile.Type" xml:space="preserve">
+    <value>System.Windows.Forms.LinkLabel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;linkEditFile.Parent" xml:space="preserve">
+    <value>Edit_post</value>
+  </data>
+  <data name="&gt;&gt;linkEditFile.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;BtnEditFile.Name" xml:space="preserve">
+    <value>BtnEditFile</value>
+  </data>
+  <data name="&gt;&gt;BtnEditFile.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;BtnEditFile.Parent" xml:space="preserve">
+    <value>Edit_post</value>
+  </data>
+  <data name="&gt;&gt;BtnEditFile.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;Save_editbutton.Name" xml:space="preserve">
+    <value>Save_editbutton</value>
+  </data>
+  <data name="&gt;&gt;Save_editbutton.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Save_editbutton.Parent" xml:space="preserve">
+    <value>Edit_post</value>
+  </data>
+  <data name="&gt;&gt;Save_editbutton.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="&gt;&gt;Continuity_Edit_post.Name" xml:space="preserve">
+    <value>Continuity_Edit_post</value>
+  </data>
+  <data name="&gt;&gt;Continuity_Edit_post.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Continuity_Edit_post.Parent" xml:space="preserve">
+    <value>Edit_post</value>
+  </data>
+  <data name="&gt;&gt;Continuity_Edit_post.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="&gt;&gt;text_Edit_post.Name" xml:space="preserve">
+    <value>text_Edit_post</value>
+  </data>
+  <data name="&gt;&gt;text_Edit_post.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;text_Edit_post.Parent" xml:space="preserve">
+    <value>Edit_post</value>
+  </data>
+  <data name="&gt;&gt;text_Edit_post.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="&gt;&gt;label1.Name" xml:space="preserve">
+    <value>label1</value>
+  </data>
+  <data name="&gt;&gt;label1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label1.Parent" xml:space="preserve">
+    <value>Edit_post</value>
+  </data>
+  <data name="&gt;&gt;label1.ZOrder" xml:space="preserve">
+    <value>7</value>
+  </data>
+  <data name="&gt;&gt;label2.Name" xml:space="preserve">
+    <value>label2</value>
+  </data>
+  <data name="&gt;&gt;label2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label2.Parent" xml:space="preserve">
+    <value>Edit_post</value>
+  </data>
+  <data name="&gt;&gt;label2.ZOrder" xml:space="preserve">
+    <value>8</value>
+  </data>
+  <data name="&gt;&gt;View_media_Edit.Name" xml:space="preserve">
+    <value>View_media_Edit</value>
+  </data>
+  <data name="&gt;&gt;View_media_Edit.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;View_media_Edit.Parent" xml:space="preserve">
+    <value>Edit_post</value>
+  </data>
+  <data name="&gt;&gt;View_media_Edit.ZOrder" xml:space="preserve">
+    <value>9</value>
+  </data>
+  <data name="&gt;&gt;label3.Name" xml:space="preserve">
+    <value>label3</value>
+  </data>
+  <data name="&gt;&gt;label3.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label3.Parent" xml:space="preserve">
+    <value>Edit_post</value>
+  </data>
+  <data name="&gt;&gt;label3.ZOrder" xml:space="preserve">
+    <value>10</value>
+  </data>
+  <data name="&gt;&gt;dateTimePicker_Editpost.Name" xml:space="preserve">
+    <value>dateTimePicker_Editpost</value>
+  </data>
+  <data name="&gt;&gt;dateTimePicker_Editpost.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DateTimePicker, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;dateTimePicker_Editpost.Parent" xml:space="preserve">
+    <value>Edit_post</value>
+  </data>
+  <data name="&gt;&gt;dateTimePicker_Editpost.ZOrder" xml:space="preserve">
+    <value>11</value>
+  </data>
+  <data name="&gt;&gt;label4.Name" xml:space="preserve">
+    <value>label4</value>
+  </data>
+  <data name="&gt;&gt;label4.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label4.Parent" xml:space="preserve">
+    <value>Edit_post</value>
+  </data>
+  <data name="&gt;&gt;label4.ZOrder" xml:space="preserve">
+    <value>12</value>
+  </data>
+  <data name="&gt;&gt;About_Edit_post.Name" xml:space="preserve">
+    <value>About_Edit_post</value>
+  </data>
+  <data name="&gt;&gt;About_Edit_post.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;About_Edit_post.Parent" xml:space="preserve">
+    <value>Edit_post</value>
+  </data>
+  <data name="&gt;&gt;About_Edit_post.ZOrder" xml:space="preserve">
+    <value>14</value>
+  </data>
+  <data name="&gt;&gt;label5.Name" xml:space="preserve">
+    <value>label5</value>
+  </data>
+  <data name="&gt;&gt;label5.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label5.Parent" xml:space="preserve">
+    <value>Edit_post</value>
+  </data>
+  <data name="&gt;&gt;label5.ZOrder" xml:space="preserve">
+    <value>15</value>
+  </data>
+  <data name="&gt;&gt;Name_Edit_post.Name" xml:space="preserve">
+    <value>Name_Edit_post</value>
+  </data>
+  <data name="&gt;&gt;Name_Edit_post.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Name_Edit_post.Parent" xml:space="preserve">
+    <value>Edit_post</value>
+  </data>
+  <data name="&gt;&gt;Name_Edit_post.ZOrder" xml:space="preserve">
+    <value>16</value>
+  </data>
+  <data name="&gt;&gt;label6.Name" xml:space="preserve">
+    <value>label6</value>
+  </data>
+  <data name="&gt;&gt;label6.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label6.Parent" xml:space="preserve">
+    <value>Edit_post</value>
+  </data>
+  <data name="&gt;&gt;label6.ZOrder" xml:space="preserve">
+    <value>17</value>
+  </data>
+  <data name="Edit_post.Location" type="System.Drawing.Point, System.Drawing">
+    <value>22, 66</value>
+  </data>
+  <data name="Edit_post.Size" type="System.Drawing.Size, System.Drawing">
+    <value>982, 410</value>
+  </data>
+  <data name="Edit_post.TabIndex" type="System.Int32, mscorlib">
+    <value>15</value>
+  </data>
+  <data name="Edit_post.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;Edit_post.Name" xml:space="preserve">
+    <value>Edit_post</value>
+  </data>
+  <data name="&gt;&gt;Edit_post.Type" xml:space="preserve">
+    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Edit_post.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;Edit_post.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="ReturnArchive.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="ReturnArchive.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Times New Roman, 14pt</value>
+  </data>
+  <data name="ReturnArchive.Location" type="System.Drawing.Point, System.Drawing">
+    <value>375, 15</value>
+  </data>
+  <data name="ReturnArchive.Size" type="System.Drawing.Size, System.Drawing">
+    <value>199, 21</value>
+  </data>
+  <data name="ReturnArchive.TabIndex" type="System.Int32, mscorlib">
+    <value>26</value>
+  </data>
+  <data name="ReturnArchive.Text" xml:space="preserve">
+    <value>Возвращение из архива</value>
+  </data>
+  <data name="&gt;&gt;ReturnArchive.Name" xml:space="preserve">
+    <value>ReturnArchive</value>
+  </data>
+  <data name="&gt;&gt;ReturnArchive.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;ReturnArchive.Parent" xml:space="preserve">
+    <value>Edit_post</value>
+  </data>
+  <data name="&gt;&gt;ReturnArchive.ZOrder" xml:space="preserve">
+    <value>0</value>
   </data>
   <data name="DeleteEditFiles.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
@@ -853,7 +1147,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;DeleteEditFiles.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>1</value>
   </data>
   <data name="linkEditFile.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -889,7 +1183,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;linkEditFile.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>2</value>
   </data>
   <data name="BtnEditFile.Font" type="System.Drawing.Font, System.Drawing">
     <value>Times New Roman, 12pt</value>
@@ -919,7 +1213,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;BtnEditFile.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>3</value>
   </data>
   <data name="Save_editbutton.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -952,7 +1246,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;Save_editbutton.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>4</value>
   </data>
   <data name="Continuity_Edit_post.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -982,7 +1276,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;Continuity_Edit_post.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>5</value>
   </data>
   <data name="text_Edit_post.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -1012,7 +1306,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;text_Edit_post.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>6</value>
   </data>
   <data name="label1.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -1048,7 +1342,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;label1.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>7</value>
   </data>
   <data name="label2.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -1084,7 +1378,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;label2.ZOrder" xml:space="preserve">
-    <value>7</value>
+    <value>8</value>
   </data>
   <data name="View_media_Edit.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -1123,7 +1417,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;View_media_Edit.ZOrder" xml:space="preserve">
-    <value>8</value>
+    <value>9</value>
   </data>
   <data name="label3.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -1159,7 +1453,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;label3.ZOrder" xml:space="preserve">
-    <value>9</value>
+    <value>10</value>
   </data>
   <data name="dateTimePicker_Editpost.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -1186,7 +1480,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;dateTimePicker_Editpost.ZOrder" xml:space="preserve">
-    <value>10</value>
+    <value>11</value>
   </data>
   <data name="label4.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -1222,7 +1516,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;label4.ZOrder" xml:space="preserve">
-    <value>11</value>
+    <value>12</value>
   </data>
   <data name="About_Edit_post.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -1252,7 +1546,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;About_Edit_post.ZOrder" xml:space="preserve">
-    <value>13</value>
+    <value>14</value>
   </data>
   <data name="label5.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -1288,7 +1582,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;label5.ZOrder" xml:space="preserve">
-    <value>14</value>
+    <value>15</value>
   </data>
   <data name="Name_Edit_post.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -1318,7 +1612,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;Name_Edit_post.ZOrder" xml:space="preserve">
-    <value>15</value>
+    <value>16</value>
   </data>
   <data name="label6.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -1354,31 +1648,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;label6.ZOrder" xml:space="preserve">
-    <value>16</value>
-  </data>
-  <data name="Edit_post.Location" type="System.Drawing.Point, System.Drawing">
-    <value>22, 66</value>
-  </data>
-  <data name="Edit_post.Size" type="System.Drawing.Size, System.Drawing">
-    <value>982, 410</value>
-  </data>
-  <data name="Edit_post.TabIndex" type="System.Int32, mscorlib">
-    <value>15</value>
-  </data>
-  <data name="Edit_post.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="&gt;&gt;Edit_post.Name" xml:space="preserve">
-    <value>Edit_post</value>
-  </data>
-  <data name="&gt;&gt;Edit_post.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;Edit_post.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;Edit_post.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>17</value>
   </data>
   <data name="Archive_Table.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Bottom, Left, Right</value>
@@ -5907,6 +6177,81 @@
   <data name="SettingsGroup.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Right</value>
   </data>
+  <data name="&gt;&gt;Add_bot_settings.Name" xml:space="preserve">
+    <value>Add_bot_settings</value>
+  </data>
+  <data name="&gt;&gt;Add_bot_settings.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Add_bot_settings.Parent" xml:space="preserve">
+    <value>SettingsGroup</value>
+  </data>
+  <data name="&gt;&gt;Add_bot_settings.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;BtnSaveSettings.Name" xml:space="preserve">
+    <value>BtnSaveSettings</value>
+  </data>
+  <data name="&gt;&gt;BtnSaveSettings.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;BtnSaveSettings.Parent" xml:space="preserve">
+    <value>SettingsGroup</value>
+  </data>
+  <data name="&gt;&gt;BtnSaveSettings.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;ID_Group_text.Name" xml:space="preserve">
+    <value>ID_Group_text</value>
+  </data>
+  <data name="&gt;&gt;ID_Group_text.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;ID_Group_text.Parent" xml:space="preserve">
+    <value>SettingsGroup</value>
+  </data>
+  <data name="&gt;&gt;ID_Group_text.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;label7.Name" xml:space="preserve">
+    <value>label7</value>
+  </data>
+  <data name="&gt;&gt;label7.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label7.Parent" xml:space="preserve">
+    <value>SettingsGroup</value>
+  </data>
+  <data name="&gt;&gt;label7.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="SettingsGroup.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Times New Roman, 12pt</value>
+  </data>
+  <data name="SettingsGroup.Location" type="System.Drawing.Point, System.Drawing">
+    <value>734, 35</value>
+  </data>
+  <data name="SettingsGroup.Size" type="System.Drawing.Size, System.Drawing">
+    <value>232, 149</value>
+  </data>
+  <data name="SettingsGroup.TabIndex" type="System.Int32, mscorlib">
+    <value>19</value>
+  </data>
+  <data name="SettingsGroup.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;SettingsGroup.Name" xml:space="preserve">
+    <value>SettingsGroup</value>
+  </data>
+  <data name="&gt;&gt;SettingsGroup.Type" xml:space="preserve">
+    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;SettingsGroup.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;SettingsGroup.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
   <data name="Add_bot_settings.Font" type="System.Drawing.Font, System.Drawing">
     <value>Times New Roman, 9pt</value>
   </data>
@@ -6005,33 +6350,6 @@
   </data>
   <data name="&gt;&gt;label7.ZOrder" xml:space="preserve">
     <value>3</value>
-  </data>
-  <data name="SettingsGroup.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Times New Roman, 12pt</value>
-  </data>
-  <data name="SettingsGroup.Location" type="System.Drawing.Point, System.Drawing">
-    <value>734, 35</value>
-  </data>
-  <data name="SettingsGroup.Size" type="System.Drawing.Size, System.Drawing">
-    <value>232, 149</value>
-  </data>
-  <data name="SettingsGroup.TabIndex" type="System.Int32, mscorlib">
-    <value>19</value>
-  </data>
-  <data name="SettingsGroup.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="&gt;&gt;SettingsGroup.Name" xml:space="preserve">
-    <value>SettingsGroup</value>
-  </data>
-  <data name="&gt;&gt;SettingsGroup.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;SettingsGroup.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;SettingsGroup.ZOrder" xml:space="preserve">
-    <value>4</value>
   </data>
   <data name="pictureBox2.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Bottom, Left, Right</value>
@@ -10311,6 +10629,105 @@
   <data name="Authorization.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
+  <data name="&gt;&gt;btn_Show_Password.Name" xml:space="preserve">
+    <value>btn_Show_Password</value>
+  </data>
+  <data name="&gt;&gt;btn_Show_Password.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btn_Show_Password.Parent" xml:space="preserve">
+    <value>Authorization</value>
+  </data>
+  <data name="&gt;&gt;btn_Show_Password.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;Btn_new_user.Name" xml:space="preserve">
+    <value>Btn_new_user</value>
+  </data>
+  <data name="&gt;&gt;Btn_new_user.Type" xml:space="preserve">
+    <value>System.Windows.Forms.LinkLabel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Btn_new_user.Parent" xml:space="preserve">
+    <value>Authorization</value>
+  </data>
+  <data name="&gt;&gt;Btn_new_user.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;BTNAuthorization.Name" xml:space="preserve">
+    <value>BTNAuthorization</value>
+  </data>
+  <data name="&gt;&gt;BTNAuthorization.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;BTNAuthorization.Parent" xml:space="preserve">
+    <value>Authorization</value>
+  </data>
+  <data name="&gt;&gt;BTNAuthorization.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;Authorization_Password.Name" xml:space="preserve">
+    <value>Authorization_Password</value>
+  </data>
+  <data name="&gt;&gt;Authorization_Password.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Authorization_Password.Parent" xml:space="preserve">
+    <value>Authorization</value>
+  </data>
+  <data name="&gt;&gt;Authorization_Password.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;Authorization_Login.Name" xml:space="preserve">
+    <value>Authorization_Login</value>
+  </data>
+  <data name="&gt;&gt;Authorization_Login.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Authorization_Login.Parent" xml:space="preserve">
+    <value>Authorization</value>
+  </data>
+  <data name="&gt;&gt;Authorization_Login.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="&gt;&gt;label8.Name" xml:space="preserve">
+    <value>label8</value>
+  </data>
+  <data name="&gt;&gt;label8.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label8.Parent" xml:space="preserve">
+    <value>Authorization</value>
+  </data>
+  <data name="&gt;&gt;label8.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="Authorization.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Times New Roman, 12pt</value>
+  </data>
+  <data name="Authorization.Location" type="System.Drawing.Point, System.Drawing">
+    <value>304, 141</value>
+  </data>
+  <data name="Authorization.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>5, 5, 5, 5</value>
+  </data>
+  <data name="Authorization.Size" type="System.Drawing.Size, System.Drawing">
+    <value>392, 243</value>
+  </data>
+  <data name="Authorization.TabIndex" type="System.Int32, mscorlib">
+    <value>22</value>
+  </data>
+  <data name="&gt;&gt;Authorization.Name" xml:space="preserve">
+    <value>Authorization</value>
+  </data>
+  <data name="&gt;&gt;Authorization.Type" xml:space="preserve">
+    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Authorization.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;Authorization.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
   <data name="btn_Show_Password.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAYAAADE6YVjAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
@@ -10487,38 +10904,35 @@
   <data name="&gt;&gt;label8.ZOrder" xml:space="preserve">
     <value>5</value>
   </data>
-  <data name="Authorization.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Times New Roman, 12pt</value>
-  </data>
-  <data name="Authorization.Location" type="System.Drawing.Point, System.Drawing">
-    <value>304, 141</value>
-  </data>
-  <data name="Authorization.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>5, 5, 5, 5</value>
-  </data>
-  <data name="Authorization.Size" type="System.Drawing.Size, System.Drawing">
-    <value>392, 243</value>
-  </data>
-  <data name="Authorization.TabIndex" type="System.Int32, mscorlib">
-    <value>22</value>
-  </data>
-  <data name="&gt;&gt;Authorization.Name" xml:space="preserve">
-    <value>Authorization</value>
-  </data>
-  <data name="&gt;&gt;Authorization.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;Authorization.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;Authorization.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
   <data name="Registr_group.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>None</value>
   </data>
   <data name="Registr_group.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
+  </data>
+  <data name="TGUserName_registr.Location" type="System.Drawing.Point, System.Drawing">
+    <value>77, 68</value>
+  </data>
+  <data name="TGUserName_registr.Size" type="System.Drawing.Size, System.Drawing">
+    <value>234, 26</value>
+  </data>
+  <data name="TGUserName_registr.TabIndex" type="System.Int32, mscorlib">
+    <value>7</value>
+  </data>
+  <data name="TGUserName_registr.Text" xml:space="preserve">
+    <value>@Имя_Telegram_пользователя</value>
+  </data>
+  <data name="&gt;&gt;TGUserName_registr.Name" xml:space="preserve">
+    <value>TGUserName_registr</value>
+  </data>
+  <data name="&gt;&gt;TGUserName_registr.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;TGUserName_registr.Parent" xml:space="preserve">
+    <value>Registr_group</value>
+  </data>
+  <data name="&gt;&gt;TGUserName_registr.ZOrder" xml:space="preserve">
+    <value>0</value>
   </data>
   <data name="btn_Show_repeat_Password.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -10538,7 +10952,7 @@
 </value>
   </data>
   <data name="btn_Show_repeat_Password.Location" type="System.Drawing.Point, System.Drawing">
-    <value>285, 131</value>
+    <value>285, 175</value>
   </data>
   <data name="btn_Show_repeat_Password.Size" type="System.Drawing.Size, System.Drawing">
     <value>26, 26</value>
@@ -10556,13 +10970,13 @@
     <value>Registr_group</value>
   </data>
   <data name="&gt;&gt;btn_Show_repeat_Password.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>1</value>
   </data>
   <data name="SignUp.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
   <data name="SignUp.Location" type="System.Drawing.Point, System.Drawing">
-    <value>166, 212</value>
+    <value>166, 256</value>
   </data>
   <data name="SignUp.Size" type="System.Drawing.Size, System.Drawing">
     <value>52, 19</value>
@@ -10583,10 +10997,10 @@
     <value>Registr_group</value>
   </data>
   <data name="&gt;&gt;SignUp.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>2</value>
   </data>
   <data name="registr_password_repeat.Location" type="System.Drawing.Point, System.Drawing">
-    <value>77, 131</value>
+    <value>77, 175</value>
   </data>
   <data name="registr_password_repeat.Size" type="System.Drawing.Size, System.Drawing">
     <value>234, 26</value>
@@ -10607,7 +11021,7 @@
     <value>Registr_group</value>
   </data>
   <data name="&gt;&gt;registr_password_repeat.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>3</value>
   </data>
   <data name="Btn_registr.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -10616,7 +11030,7 @@
     <value>NoControl</value>
   </data>
   <data name="Btn_registr.Location" type="System.Drawing.Point, System.Drawing">
-    <value>113, 166</value>
+    <value>113, 210</value>
   </data>
   <data name="Btn_registr.Size" type="System.Drawing.Size, System.Drawing">
     <value>161, 33</value>
@@ -10637,10 +11051,10 @@
     <value>Registr_group</value>
   </data>
   <data name="&gt;&gt;Btn_registr.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>4</value>
   </data>
   <data name="registr_password.Location" type="System.Drawing.Point, System.Drawing">
-    <value>77, 96</value>
+    <value>77, 140</value>
   </data>
   <data name="registr_password.Size" type="System.Drawing.Size, System.Drawing">
     <value>234, 26</value>
@@ -10661,10 +11075,10 @@
     <value>Registr_group</value>
   </data>
   <data name="&gt;&gt;registr_password.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>5</value>
   </data>
   <data name="registr_Login.Location" type="System.Drawing.Point, System.Drawing">
-    <value>77, 60</value>
+    <value>77, 104</value>
   </data>
   <data name="registr_Login.Size" type="System.Drawing.Size, System.Drawing">
     <value>234, 26</value>
@@ -10685,7 +11099,7 @@
     <value>Registr_group</value>
   </data>
   <data name="&gt;&gt;registr_Login.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>6</value>
   </data>
   <data name="label10.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -10697,7 +11111,7 @@
     <value>NoControl</value>
   </data>
   <data name="label10.Location" type="System.Drawing.Point, System.Drawing">
-    <value>131, 18</value>
+    <value>131, 19</value>
   </data>
   <data name="label10.Size" type="System.Drawing.Size, System.Drawing">
     <value>130, 25</value>
@@ -10718,19 +11132,19 @@
     <value>Registr_group</value>
   </data>
   <data name="&gt;&gt;label10.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>7</value>
   </data>
   <data name="Registr_group.Font" type="System.Drawing.Font, System.Drawing">
     <value>Times New Roman, 12pt</value>
   </data>
   <data name="Registr_group.Location" type="System.Drawing.Point, System.Drawing">
-    <value>304, 141</value>
+    <value>304, 113</value>
   </data>
   <data name="Registr_group.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>5, 5, 5, 5</value>
   </data>
   <data name="Registr_group.Size" type="System.Drawing.Size, System.Drawing">
-    <value>392, 253</value>
+    <value>392, 304</value>
   </data>
   <data name="Registr_group.TabIndex" type="System.Int32, mscorlib">
     <value>23</value>
@@ -10752,6 +11166,78 @@
   </data>
   <data name="Buy_Window.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>None</value>
+  </data>
+  <data name="&gt;&gt;BtnClose_buy_wind.Name" xml:space="preserve">
+    <value>BtnClose_buy_wind</value>
+  </data>
+  <data name="&gt;&gt;BtnClose_buy_wind.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;BtnClose_buy_wind.Parent" xml:space="preserve">
+    <value>Buy_Window</value>
+  </data>
+  <data name="&gt;&gt;BtnClose_buy_wind.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;BTN_Buy.Name" xml:space="preserve">
+    <value>BTN_Buy</value>
+  </data>
+  <data name="&gt;&gt;BTN_Buy.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;BTN_Buy.Parent" xml:space="preserve">
+    <value>Buy_Window</value>
+  </data>
+  <data name="&gt;&gt;BTN_Buy.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;label11.Name" xml:space="preserve">
+    <value>label11</value>
+  </data>
+  <data name="&gt;&gt;label11.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label11.Parent" xml:space="preserve">
+    <value>Buy_Window</value>
+  </data>
+  <data name="&gt;&gt;label11.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;Hello_User.Name" xml:space="preserve">
+    <value>Hello_User</value>
+  </data>
+  <data name="&gt;&gt;Hello_User.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Hello_User.Parent" xml:space="preserve">
+    <value>Buy_Window</value>
+  </data>
+  <data name="&gt;&gt;Hello_User.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="Buy_Window.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Times New Roman, 12pt</value>
+  </data>
+  <data name="Buy_Window.Location" type="System.Drawing.Point, System.Drawing">
+    <value>344, 175</value>
+  </data>
+  <data name="Buy_Window.Size" type="System.Drawing.Size, System.Drawing">
+    <value>304, 174</value>
+  </data>
+  <data name="Buy_Window.TabIndex" type="System.Int32, mscorlib">
+    <value>24</value>
+  </data>
+  <data name="&gt;&gt;Buy_Window.Name" xml:space="preserve">
+    <value>Buy_Window</value>
+  </data>
+  <data name="&gt;&gt;Buy_Window.Type" xml:space="preserve">
+    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Buy_Window.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;Buy_Window.ZOrder" xml:space="preserve">
+    <value>3</value>
   </data>
   <data name="BtnClose_buy_wind.Font" type="System.Drawing.Font, System.Drawing">
     <value>Times New Roman, 9pt</value>
@@ -10863,30 +11349,6 @@ Content Verst
     <value>Buy_Window</value>
   </data>
   <data name="&gt;&gt;Hello_User.ZOrder" xml:space="preserve">
-    <value>3</value>
-  </data>
-  <data name="Buy_Window.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Times New Roman, 12pt</value>
-  </data>
-  <data name="Buy_Window.Location" type="System.Drawing.Point, System.Drawing">
-    <value>344, 175</value>
-  </data>
-  <data name="Buy_Window.Size" type="System.Drawing.Size, System.Drawing">
-    <value>304, 174</value>
-  </data>
-  <data name="Buy_Window.TabIndex" type="System.Int32, mscorlib">
-    <value>24</value>
-  </data>
-  <data name="&gt;&gt;Buy_Window.Name" xml:space="preserve">
-    <value>Buy_Window</value>
-  </data>
-  <data name="&gt;&gt;Buy_Window.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;Buy_Window.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;Buy_Window.ZOrder" xml:space="preserve">
     <value>3</value>
   </data>
   <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
@@ -11957,12 +12419,6 @@ Content Verst
   <data name="&gt;&gt;BtnReturn.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewButtonColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;openFileDialog.Name" xml:space="preserve">
-    <value>openFileDialog</value>
-  </data>
-  <data name="&gt;&gt;openFileDialog.Type" xml:space="preserve">
-    <value>System.Windows.Forms.OpenFileDialog, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="&gt;&gt;ID.Name" xml:space="preserve">
     <value>ID</value>
   </data>
@@ -12022,6 +12478,12 @@ Content Verst
   </data>
   <data name="&gt;&gt;DeleteButton.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewButtonColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;openFileDialog.Name" xml:space="preserve">
+    <value>openFileDialog</value>
+  </data>
+  <data name="&gt;&gt;openFileDialog.Type" xml:space="preserve">
+    <value>System.Windows.Forms.OpenFileDialog, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;$this.Name" xml:space="preserve">
     <value>MyForm</value>
