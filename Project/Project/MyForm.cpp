@@ -21,6 +21,11 @@ System::Void Project::MyForm::MyForm_Load(System::Object^ sender, System::EventA
 	DeleteButton->UseColumnTextForButtonValue = true;
 	DeleteButton->Text = L"✕";
 
+	int savedScrollIndex = -1;
+	if (Table_post->Rows->Count > 0) {
+		savedScrollIndex = Table_post->FirstDisplayedScrollingRowIndex;
+	}
+
 	String^ query;
 	SqlCommand^ command;
 	if (IsAdminUser()) {
@@ -59,6 +64,11 @@ System::Void Project::MyForm::MyForm_Load(System::Object^ sender, System::EventA
 	for each (DataGridViewColumn ^ col in Table_post->Columns) {
 		col->SortMode = DataGridViewColumnSortMode::NotSortable;
 	}
+
+	if (savedScrollIndex >= 0 && savedScrollIndex < Table_post->Rows->Count) {
+		Table_post->FirstDisplayedScrollingRowIndex = savedScrollIndex;
+	}
+
 	LoadArchiveData();
 }
 System::Void Project::MyForm::LoadArchiveData() {
@@ -71,6 +81,11 @@ System::Void Project::MyForm::LoadArchiveData() {
 	BtnReturn->Width = 50;
 	BtnReturn->UseColumnTextForButtonValue = true;
 	BtnReturn->Text = L"↩";
+
+	int savedScrollIndex = -1;
+	if (Archive_Table->Rows->Count > 0) {
+		savedScrollIndex = Archive_Table->FirstDisplayedScrollingRowIndex;
+	}
 
 	String^ query;
 	SqlCommand^ command;
@@ -109,6 +124,10 @@ System::Void Project::MyForm::LoadArchiveData() {
 	Archive_Table->AutoSizeRowsMode = DataGridViewAutoSizeRowsMode::AllCells;
 	for each (DataGridViewColumn ^ col in Archive_Table->Columns) {
 		col->SortMode = DataGridViewColumnSortMode::NotSortable;
+	}
+
+	if (savedScrollIndex >= 0 && savedScrollIndex < Archive_Table->Rows->Count) {
+		Archive_Table->FirstDisplayedScrollingRowIndex = savedScrollIndex;
 	}
 }
 System::Void Project::MyForm::CopyStyleToArchiveTable() {
