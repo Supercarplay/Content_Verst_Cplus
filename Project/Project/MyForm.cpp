@@ -300,7 +300,8 @@ System::Void Project::MyForm::Save_button_Click(System::Object^ sender, System::
 		textBox_Text_New_post->Clear();
 		textBox_Continuity_new_post->Clear();
 		Swith_view_media->SelectedIndex = 0;
-		
+		DeleteFile->Visible = false;
+		DeleteFile->Enabled = false;
 	}
 	catch (Exception^ ex) {
 		MessageBox::Show("Ошибка сохранения:\n" + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
@@ -403,11 +404,15 @@ System::Void Project::MyForm::Table_post_CellContentClick(System::Object^ sender
 			linkEditFile->Visible = true;
 			selectedFileForEditPost = fileName;
 			HistoryFileEditPost = selectedFileForEditPost;
+			DeleteEditFiles->Visible = true;
+			DeleteEditFiles->Enabled = true;
 		}
 		else {
 			linkEditFile->Text = "";
 			linkEditFile->Visible = false;
 			selectedFileForEditPost = nullptr;
+			DeleteEditFiles->Visible = false;
+			DeleteEditFiles->Enabled = false;
 		}
 		if (Edit_post->Visible == false) {
 			Edit_post->Visible = true;
@@ -531,10 +536,14 @@ System::Void Project::MyForm::Archive_Table_CellContentClick(System::Object^ sen
 			linkEditFile->Visible = true;
 			selectedFileForEditPost = fileName;
 			HistoryFileEditPost = selectedFileForEditPost;
+			DeleteEditFiles->Visible = true;
+			DeleteEditFiles->Enabled = true;
 		}
 		else {
 			linkEditFile->Visible = false;
 			selectedFileForEditPost = nullptr;
+			DeleteEditFiles->Visible = false;
+			DeleteEditFiles->Enabled = false;
 		}
 		Edit_post->Visible = true;
 		Table_post->Enabled = false;
@@ -639,6 +648,8 @@ System::Void Project::MyForm::Save_editbutton_Click(System::Object^ sender, Syst
 		BtnArchive->Enabled = true;
 		Btnsettings->Enabled = true;
 		button_New_post->Enabled = true;
+		DeleteEditFiles->Visible = false;
+		DeleteEditFiles->Enabled = false;
 	}
 	catch (Exception^ ex) {
 		MessageBox::Show("Ошибка обновления:\n" + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
@@ -662,6 +673,8 @@ System::Void Project::MyForm::BtnAddFiles_Click(System::Object^ sender, System::
 			linkFile->Text = fileName;
 			linkFile->Visible = true;
 			BtnAddFiles->Text = L"Изменить файл";
+			DeleteFile->Visible = true;
+			DeleteFile->Enabled = true;
 		}
 		catch (Exception^ ex) {
 			MessageBox::Show("Ошибка: " + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
@@ -676,10 +689,11 @@ System::Void Project::MyForm::BtnEditFile_Click(System::Object^ sender, System::
 			linkEditFile->Text = fileName;
 			linkEditFile->Visible = true;
 			BtnAddFiles->Text = L"Изменить файл";
-			
+			DeleteFile->Visible = true;
+			DeleteFile->Enabled = true;
 		}
 		catch (Exception^ ex) {
-			MessageBox::Show("Ошибка: " + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
+			MessageBox::Show("Ошибка добавления файла: " + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
 		}
 	}
 }

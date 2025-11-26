@@ -103,7 +103,5 @@ System::Void Project::MyForm::SyncDirectories(String^ localDir, String^ serverDi
             }
         }
     }
-    catch (Exception^ ex) {
-        MessageBox::Show("Ошибка синхронизации:\n" + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
-    }
+    catch (Exception^ ex) {}
 }

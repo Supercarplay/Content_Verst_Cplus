@@ -187,7 +187,7 @@
     <value>Panel_New_post</value>
   </data>
   <data name="&gt;&gt;Name_new_post.ZOrder" xml:space="preserve">
-    <value>15</value>
+    <value>16</value>
   </data>
   <data name="Textbox_Name_new_post.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -217,7 +217,7 @@
     <value>Panel_New_post</value>
   </data>
   <data name="&gt;&gt;Textbox_Name_new_post.ZOrder" xml:space="preserve">
-    <value>14</value>
+    <value>15</value>
   </data>
   <data name="About_new_post.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -253,7 +253,7 @@
     <value>Panel_New_post</value>
   </data>
   <data name="&gt;&gt;About_new_post.ZOrder" xml:space="preserve">
-    <value>13</value>
+    <value>14</value>
   </data>
   <data name="Textbox_About_new_post.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -283,7 +283,7 @@
     <value>Panel_New_post</value>
   </data>
   <data name="&gt;&gt;Textbox_About_new_post.ZOrder" xml:space="preserve">
-    <value>12</value>
+    <value>13</value>
   </data>
   <data name="Date_new_post.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -319,7 +319,7 @@
     <value>Panel_New_post</value>
   </data>
   <data name="&gt;&gt;Date_new_post.ZOrder" xml:space="preserve">
-    <value>9</value>
+    <value>10</value>
   </data>
   <data name="Swith_date_new_post.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -349,7 +349,7 @@
     <value>Panel_New_post</value>
   </data>
   <data name="&gt;&gt;Swith_date_new_post.ZOrder" xml:space="preserve">
-    <value>8</value>
+    <value>9</value>
   </data>
   <data name="view_media.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -385,7 +385,7 @@
     <value>Panel_New_post</value>
   </data>
   <data name="&gt;&gt;view_media.ZOrder" xml:space="preserve">
-    <value>11</value>
+    <value>12</value>
   </data>
   <data name="TimePicker_new_post.Location" type="System.Drawing.Point, System.Drawing">
     <value>161, 210</value>
@@ -406,7 +406,7 @@
     <value>Panel_New_post</value>
   </data>
   <data name="&gt;&gt;TimePicker_new_post.ZOrder" xml:space="preserve">
-    <value>10</value>
+    <value>11</value>
   </data>
   <data name="TimePicker_Editpost.Location" type="System.Drawing.Point, System.Drawing">
     <value>161, 210</value>
@@ -427,7 +427,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;TimePicker_Editpost.ZOrder" xml:space="preserve">
-    <value>11</value>
+    <value>12</value>
   </data>
   <data name="Swith_view_media.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -466,7 +466,7 @@
     <value>Panel_New_post</value>
   </data>
   <data name="&gt;&gt;Swith_view_media.ZOrder" xml:space="preserve">
-    <value>7</value>
+    <value>8</value>
   </data>
   <data name="Text_New_post.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -502,7 +502,7 @@
     <value>Panel_New_post</value>
   </data>
   <data name="&gt;&gt;Text_New_post.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>7</value>
   </data>
   <data name="Continuity_new_post.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -538,7 +538,7 @@
     <value>Panel_New_post</value>
   </data>
   <data name="&gt;&gt;Continuity_new_post.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>6</value>
   </data>
   <data name="textBox_Text_New_post.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -568,7 +568,7 @@
     <value>Panel_New_post</value>
   </data>
   <data name="&gt;&gt;textBox_Text_New_post.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>5</value>
   </data>
   <data name="textBox_Continuity_new_post.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -598,7 +598,7 @@
     <value>Panel_New_post</value>
   </data>
   <data name="&gt;&gt;textBox_Continuity_new_post.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>4</value>
   </data>
   <data name="generation_text_post.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -631,7 +631,7 @@
     <value>Panel_New_post</value>
   </data>
   <data name="&gt;&gt;generation_text_post.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>3</value>
   </data>
   <data name="Generation_Continuity_new_post.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -664,7 +664,7 @@
     <value>Panel_New_post</value>
   </data>
   <data name="&gt;&gt;Generation_Continuity_new_post.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>2</value>
   </data>
   <data name="Save_button.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -697,7 +697,7 @@
     <value>Panel_New_post</value>
   </data>
   <data name="&gt;&gt;Save_button.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>1</value>
   </data>
   <metadata name="Panel_New_post.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
@@ -708,6 +708,36 @@
   <data name="Panel_New_post.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
+  <data name="DeleteFile.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="DeleteFile.Location" type="System.Drawing.Point, System.Drawing">
+    <value>426, 311</value>
+  </data>
+  <data name="DeleteFile.Size" type="System.Drawing.Size, System.Drawing">
+    <value>20, 20</value>
+  </data>
+  <data name="DeleteFile.TabIndex" type="System.Int32, mscorlib">
+    <value>18</value>
+  </data>
+  <data name="DeleteFile.Text" xml:space="preserve">
+    <value>X</value>
+  </data>
+  <data name="DeleteFile.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;DeleteFile.Name" xml:space="preserve">
+    <value>DeleteFile</value>
+  </data>
+  <data name="&gt;&gt;DeleteFile.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;DeleteFile.Parent" xml:space="preserve">
+    <value>Panel_New_post</value>
+  </data>
+  <data name="&gt;&gt;DeleteFile.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
   <data name="linkFile.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -716,6 +746,9 @@
   </data>
   <data name="linkFile.Location" type="System.Drawing.Point, System.Drawing">
     <value>187, 310</value>
+  </data>
+  <data name="linkFile.MaximumSize" type="System.Drawing.Size, System.Drawing">
+    <value>240, 19</value>
   </data>
   <data name="linkFile.Size" type="System.Drawing.Size, System.Drawing">
     <value>117, 19</value>
@@ -736,7 +769,7 @@
     <value>Panel_New_post</value>
   </data>
   <data name="&gt;&gt;linkFile.ZOrder" xml:space="preserve">
-    <value>16</value>
+    <value>17</value>
   </data>
   <data name="BtnAddFiles.Font" type="System.Drawing.Font, System.Drawing">
     <value>Times New Roman, 12pt</value>
@@ -766,7 +799,7 @@
     <value>Panel_New_post</value>
   </data>
   <data name="&gt;&gt;BtnAddFiles.ZOrder" xml:space="preserve">
-    <value>17</value>
+    <value>18</value>
   </data>
   <data name="Panel_New_post.Location" type="System.Drawing.Point, System.Drawing">
     <value>22, 67</value>
@@ -795,6 +828,33 @@
   <data name="Edit_post.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
   </data>
+  <data name="DeleteEditFiles.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="DeleteEditFiles.Location" type="System.Drawing.Point, System.Drawing">
+    <value>426, 298</value>
+  </data>
+  <data name="DeleteEditFiles.Size" type="System.Drawing.Size, System.Drawing">
+    <value>20, 20</value>
+  </data>
+  <data name="DeleteEditFiles.TabIndex" type="System.Int32, mscorlib">
+    <value>25</value>
+  </data>
+  <data name="DeleteEditFiles.Text" xml:space="preserve">
+    <value>X</value>
+  </data>
+  <data name="&gt;&gt;DeleteEditFiles.Name" xml:space="preserve">
+    <value>DeleteEditFiles</value>
+  </data>
+  <data name="&gt;&gt;DeleteEditFiles.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;DeleteEditFiles.Parent" xml:space="preserve">
+    <value>Edit_post</value>
+  </data>
+  <data name="&gt;&gt;DeleteEditFiles.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
   <data name="linkEditFile.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -806,6 +866,9 @@
   </data>
   <data name="linkEditFile.Location" type="System.Drawing.Point, System.Drawing">
     <value>187, 297</value>
+  </data>
+  <data name="linkEditFile.MaximumSize" type="System.Drawing.Size, System.Drawing">
+    <value>240, 19</value>
   </data>
   <data name="linkEditFile.Size" type="System.Drawing.Size, System.Drawing">
     <value>117, 19</value>
@@ -826,7 +889,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;linkEditFile.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>1</value>
   </data>
   <data name="BtnEditFile.Font" type="System.Drawing.Font, System.Drawing">
     <value>Times New Roman, 12pt</value>
@@ -856,7 +919,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;BtnEditFile.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>2</value>
   </data>
   <data name="Save_editbutton.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -889,7 +952,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;Save_editbutton.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>3</value>
   </data>
   <data name="Continuity_Edit_post.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -919,7 +982,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;Continuity_Edit_post.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>4</value>
   </data>
   <data name="text_Edit_post.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -949,7 +1012,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;text_Edit_post.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>5</value>
   </data>
   <data name="label1.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -985,7 +1048,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;label1.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>6</value>
   </data>
   <data name="label2.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -1021,7 +1084,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;label2.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>7</value>
   </data>
   <data name="View_media_Edit.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -1060,7 +1123,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;View_media_Edit.ZOrder" xml:space="preserve">
-    <value>7</value>
+    <value>8</value>
   </data>
   <data name="label3.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -1096,7 +1159,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;label3.ZOrder" xml:space="preserve">
-    <value>8</value>
+    <value>9</value>
   </data>
   <data name="dateTimePicker_Editpost.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -1123,7 +1186,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;dateTimePicker_Editpost.ZOrder" xml:space="preserve">
-    <value>9</value>
+    <value>10</value>
   </data>
   <data name="label4.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -1159,7 +1222,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;label4.ZOrder" xml:space="preserve">
-    <value>10</value>
+    <value>11</value>
   </data>
   <data name="About_Edit_post.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -1189,7 +1252,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;About_Edit_post.ZOrder" xml:space="preserve">
-    <value>12</value>
+    <value>13</value>
   </data>
   <data name="label5.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -1225,7 +1288,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;label5.ZOrder" xml:space="preserve">
-    <value>13</value>
+    <value>14</value>
   </data>
   <data name="Name_Edit_post.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -1255,7 +1318,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;Name_Edit_post.ZOrder" xml:space="preserve">
-    <value>14</value>
+    <value>15</value>
   </data>
   <data name="label6.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -1291,7 +1354,7 @@
     <value>Edit_post</value>
   </data>
   <data name="&gt;&gt;label6.ZOrder" xml:space="preserve">
-    <value>15</value>
+    <value>16</value>
   </data>
   <data name="Edit_post.Location" type="System.Drawing.Point, System.Drawing">
     <value>22, 66</value>

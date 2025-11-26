@@ -4,12 +4,14 @@ using namespace Project;
 using namespace System;
 
 System::Void Project::MyForm::OnRefreshTimerTick(System::Object^ sender, System::EventArgs^ e) {
-	try {
-		bool exists = System::IO::Directory::Exists(serverDir);
+	if(pictureBox2->Visible==false){
+		try {
+			bool exists = System::IO::Directory::Exists(serverDir);
+		}
+		catch (Exception^ ex) {
+			MessageBox::Show("Сервер недоступен. Обратитесь к владельцу!");
+		}
+		SyncDirectories(localDir, serverDir);
+		MyForm_Load(sender, e);
 	}
-	catch (Exception^ ex) {
-		MessageBox::Show("Ошибка доступа: " + ex->Message);
-	}
-	SyncDirectories(localDir, serverDir);
-	MyForm_Load(sender, e);
 }
