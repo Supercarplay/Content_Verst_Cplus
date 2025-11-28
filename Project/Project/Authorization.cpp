@@ -29,6 +29,7 @@ System::Void Project::MyForm::BTNAuthorization_Click(System::Object^ sender, Sys
 			pictureBox2->Visible = false;
 			Buy_Window->Visible = false;
 			MyForm_Load(this, gcnew System::EventArgs());
+			LoadSettings();
 			SyncDirectories(localDir, serverDir);
 
 			if (!hasPurchased) {

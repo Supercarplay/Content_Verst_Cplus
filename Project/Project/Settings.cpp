@@ -2,6 +2,78 @@
 #include "MyForm.h"
 using namespace Project;
 using namespace System;
+//
+//	Подгрузка настроек
+//
+System::Void Project::MyForm::LoadSettings() {
+	if (!currentUserId.HasValue) {
+		ID_Group_text->Text = "";
+		return;
+	}
+	try {
+		String^ queryID = "SELECT [ID_Group] FROM Login WHERE [ID] = @ID";
+		SqlCommand^ cmd = gcnew SqlCommand(queryID, DBconnection);
+		cmd->Parameters->AddWithValue("@ID", currentUserId.Value);
+		Object^ result = cmd->ExecuteScalar();
+		if (result != nullptr && result != DBNull::Value) {
+			ID_Group_text->Text = safe_cast<String^>(result);
+		}
+		else {
+			ID_Group_text->Text = "";
+		}
+
+		String^ querySettings = "SELECT [Visible_Data], [Visible_Name], [Visible_About], [Visible_Text], [Visible_Scences], [Visible_Media] "
+			"FROM UserSettings WHERE [ID_Users] = @ID";
+		SqlCommand^ cmdSettings = gcnew SqlCommand(querySettings, DBconnection);
+		cmdSettings->Parameters->AddWithValue("@ID", currentUserId.Value);
+
+		SqlDataReader^ reader = cmdSettings->ExecuteReader();
+		if (reader->Read()) {
+			//Основная таблица
+			Date_post->Visible = Convert::ToBoolean(reader["Visible_Data"]);
+			name_post->Visible = Convert::ToBoolean(reader["Visible_Name"]);
+			About_post->Visible = Convert::ToBoolean(reader["Visible_About"]);
+			Text_post->Visible = Convert::ToBoolean(reader["Visible_Text"]);
+			Scencens_post->Visible = Convert::ToBoolean(reader["Visible_Scences"]);
+			ViewMedia_post->Visible = Convert::ToBoolean(reader["Visible_Media"]);
+
+			//Архив таблица
+			Archive_Data->Visible = Convert::ToBoolean(reader["Visible_Data"]);
+			Archive_Name->Visible = Convert::ToBoolean(reader["Visible_Name"]);
+			Archive_About->Visible = Convert::ToBoolean(reader["Visible_About"]);
+			Archive_Text->Visible = Convert::ToBoolean(reader["Visible_Text"]);
+			Archive_Scencens->Visible = Convert::ToBoolean(reader["Visible_Scences"]);
+			Archive_ViewMedia->Visible = Convert::ToBoolean(reader["Visible_Media"]);
+
+			CheckVisibleColums->SetItemChecked(0, Convert::ToBoolean(reader["Visible_Data"]));
+			CheckVisibleColums->SetItemChecked(1, Convert::ToBoolean(reader["Visible_Name"]));
+			CheckVisibleColums->SetItemChecked(2, Convert::ToBoolean(reader["Visible_About"]));
+			CheckVisibleColums->SetItemChecked(3, Convert::ToBoolean(reader["Visible_Text"]));
+			CheckVisibleColums->SetItemChecked(4, Convert::ToBoolean(reader["Visible_Scences"]));
+			CheckVisibleColums->SetItemChecked(5, Convert::ToBoolean(reader["Visible_Media"]));
+		}
+		else {
+			Date_post->Visible = true;
+			name_post->Visible = true;
+			About_post->Visible = true;
+			Text_post->Visible = true;
+			Scencens_post->Visible = true;
+			ViewMedia_post->Visible = true;
+
+			Archive_Data->Visible = true;
+			Archive_Name->Visible = true;
+			Archive_About->Visible = true;
+			Archive_Text->Visible = true;
+			Archive_Scencens->Visible = true;
+			Archive_ViewMedia->Visible = true;
+		}
+		reader->Close();
+	}
+	catch (Exception^ ex) {
+		MessageBox::Show("Ошибка загрузки настроек:\n" + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
+		ID_Group_text->Text = "";
+	}
+}
 
 //
 //	Настройка бота для публикаций
@@ -12,7 +84,6 @@ System::Void Project::MyForm::Btnsettings_Click(System::Object^ sender, System::
 		Table_post->Enabled = false;
 		Archive_Table->Enabled = false;
 		button_New_post->Enabled = false;
-		LoadGroupID();
 	}
 	else {
 		SettingsGroup->Visible = false;
@@ -26,20 +97,59 @@ System::Void Project::MyForm::BtnSaveSettings_Click(System::Object^ sender, Syst
 		MessageBox::Show("Вы не авторизованы.", "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
 		return;
 	}
+
 	try {
+
 		String^ newGroupID = ID_Group_text->Text->Trim();
 		String^ updateQuery = "UPDATE Login SET [ID_Group] = @ID_Group WHERE [ID] = @ID";
 		SqlCommand^ cmd = gcnew SqlCommand(updateQuery, DBconnection);
 		cmd->Parameters->AddWithValue("@ID_Group", newGroupID == "" ? DBNull::Value : safe_cast<Object^>(newGroupID));
 		cmd->Parameters->AddWithValue("@ID", currentUserId.Value);
-		int rowsAffected = cmd->ExecuteNonQuery();
-		if (rowsAffected <= 0) {
-			MessageBox::Show("Не удалось обновить настройки.", "Предупреждение", MessageBoxButtons::OK, MessageBoxIcon::Warning);
+		cmd->ExecuteNonQuery();
+
+		String^ checkQuery = "SELECT COUNT(*) FROM UserSettings WHERE [ID_Users] = @UserID";
+		SqlCommand^ checkCmd = gcnew SqlCommand(checkQuery, DBconnection);
+		checkCmd->Parameters->AddWithValue("@UserID", currentUserId.Value);
+		int count = safe_cast<int>(checkCmd->ExecuteScalar());
+
+		String^ visibilityQuery;
+		if (count > 0) {
+			// Обновляем существующую запись
+			visibilityQuery = "UPDATE UserSettings SET "
+				"[Visible_Data] = @Visible_Data, "
+				"[Visible_Name] = @Visible_Name, "
+				"[Visible_About] = @Visible_About, "
+				"[Visible_Text] = @Visible_Text, "
+				"[Visible_Scences] = @Visible_Scences, "
+				"[Visible_Media] = @Visible_Media "
+				"WHERE [ID_Users] = @UserID";
 		}
+		else {
+			// Создаём новую запись
+			visibilityQuery = "INSERT INTO UserSettings ("
+				"[ID_Users], [Visible_Data], [Visible_Name], [Visible_About], "
+				"[Visible_Text], [Visible_Scences], [Visible_Media]) "
+				"VALUES (@UserID, @Visible_Data, @Visible_Name, @Visible_About, "
+				"@Visible_Text, @Visible_Scences, @Visible_Media)";
+		}
+
+		SqlCommand^ VisibleCmd = gcnew SqlCommand(visibilityQuery, DBconnection);
+		VisibleCmd->Parameters->AddWithValue("@UserID", currentUserId.Value);
+		VisibleCmd->Parameters->AddWithValue("@Visible_Data", CheckVisibleColums->GetItemChecked(0));
+		VisibleCmd->Parameters->AddWithValue("@Visible_Name", CheckVisibleColums->GetItemChecked(1));
+		VisibleCmd->Parameters->AddWithValue("@Visible_About", CheckVisibleColums->GetItemChecked(2));
+		VisibleCmd->Parameters->AddWithValue("@Visible_Text", CheckVisibleColums->GetItemChecked(3));
+		VisibleCmd->Parameters->AddWithValue("@Visible_Scences", CheckVisibleColums->GetItemChecked(4));
+		VisibleCmd->Parameters->AddWithValue("@Visible_Media", CheckVisibleColums->GetItemChecked(5));
+
+		VisibleCmd->ExecuteNonQuery();
+
 		SettingsGroup->Visible = false;
 		Table_post->Enabled = true;
 		Archive_Table->Enabled = true;
 		button_New_post->Enabled = true;
+
+		MessageBox::Show("Настройки успешно сохранены.", "Успех", MessageBoxButtons::OK, MessageBoxIcon::Information);
 	}
 	catch (Exception^ ex) {
 		MessageBox::Show("Ошибка сохранения настроек:\n" + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
@@ -47,4 +157,24 @@ System::Void Project::MyForm::BtnSaveSettings_Click(System::Object^ sender, Syst
 }
 System::Void Project::MyForm::Add_bot_settings_Click(System::Object^ sender, System::EventArgs^ e) {
 	System::Diagnostics::Process::Start("https://t.me/");
+}
+//
+//	Настройка отображения столбцов
+//
+System::Void Project::MyForm::CheckVisibleColums_ItemCheck(System::Object^ sender, System::Windows::Forms::ItemCheckEventArgs^ e) {
+	String^ columnName = safe_cast<String^>(CheckVisibleColums->Items[e->Index]);
+	DataGridViewColumn^ col = Table_post->Columns[columnName];
+	DataGridViewColumn^ col_Archive = Archive_Table->Columns[columnName];
+	for each (DataGridViewColumn ^ c in Table_post->Columns) {
+		if (c->HeaderText == columnName) {
+			c->Visible = (e->NewValue == CheckState::Checked);
+			break;
+		}
+	}
+	for each (DataGridViewColumn ^ c in Archive_Table->Columns) {
+		if (c->HeaderText == columnName) {
+			c->Visible = (e->NewValue == CheckState::Checked);
+			break;
+		}
+	}
 }

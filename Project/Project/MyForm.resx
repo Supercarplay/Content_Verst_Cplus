@@ -1539,9 +1539,6 @@
   <data name="Scencens_post.HeaderText" xml:space="preserve">
     <value>Сценарий</value>
   </data>
-  <data name="Scencens_post.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
   <metadata name="ViewMedia_post.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
@@ -1627,7 +1624,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;Btnsettings.ZOrder" xml:space="preserve">
-    <value>8</value>
+    <value>1</value>
   </data>
   <data name="pictureBox1.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Bottom, Left, Right</value>
@@ -5929,7 +5926,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;BtnArchive.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>8</value>
   </data>
   <metadata name="openFileDialog.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>19, 17</value>
@@ -5937,11 +5934,50 @@
   <data name="SettingsGroup.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Right</value>
   </data>
+  <data name="CheckVisibleColums.Items" xml:space="preserve">
+    <value>Дата</value>
+  </data>
+  <data name="CheckVisibleColums.Items1" xml:space="preserve">
+    <value>Название</value>
+  </data>
+  <data name="CheckVisibleColums.Items2" xml:space="preserve">
+    <value>Описание</value>
+  </data>
+  <data name="CheckVisibleColums.Items3" xml:space="preserve">
+    <value>Текст</value>
+  </data>
+  <data name="CheckVisibleColums.Items4" xml:space="preserve">
+    <value>Сценарий</value>
+  </data>
+  <data name="CheckVisibleColums.Items5" xml:space="preserve">
+    <value>Медиа</value>
+  </data>
+  <data name="CheckVisibleColums.Location" type="System.Drawing.Point, System.Drawing">
+    <value>173, 44</value>
+  </data>
+  <data name="CheckVisibleColums.Size" type="System.Drawing.Size, System.Drawing">
+    <value>102, 126</value>
+  </data>
+  <data name="CheckVisibleColums.TabIndex" type="System.Int32, mscorlib">
+    <value>4</value>
+  </data>
+  <data name="&gt;&gt;CheckVisibleColums.Name" xml:space="preserve">
+    <value>CheckVisibleColums</value>
+  </data>
+  <data name="&gt;&gt;CheckVisibleColums.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckedListBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;CheckVisibleColums.Parent" xml:space="preserve">
+    <value>SettingsGroup</value>
+  </data>
+  <data name="&gt;&gt;CheckVisibleColums.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
   <data name="Add_bot_settings.Font" type="System.Drawing.Font, System.Drawing">
     <value>Times New Roman, 9pt</value>
   </data>
   <data name="Add_bot_settings.Location" type="System.Drawing.Point, System.Drawing">
-    <value>20, 81</value>
+    <value>307, 79</value>
   </data>
   <data name="Add_bot_settings.Size" type="System.Drawing.Size, System.Drawing">
     <value>194, 25</value>
@@ -5962,10 +5998,10 @@
     <value>SettingsGroup</value>
   </data>
   <data name="&gt;&gt;Add_bot_settings.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>1</value>
   </data>
   <data name="BtnSaveSettings.Location" type="System.Drawing.Point, System.Drawing">
-    <value>77, 112</value>
+    <value>364, 110</value>
   </data>
   <data name="BtnSaveSettings.Size" type="System.Drawing.Size, System.Drawing">
     <value>90, 29</value>
@@ -5986,10 +6022,10 @@
     <value>SettingsGroup</value>
   </data>
   <data name="&gt;&gt;BtnSaveSettings.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>2</value>
   </data>
   <data name="ID_Group_text.Location" type="System.Drawing.Point, System.Drawing">
-    <value>19, 46</value>
+    <value>306, 44</value>
   </data>
   <data name="ID_Group_text.Size" type="System.Drawing.Size, System.Drawing">
     <value>195, 26</value>
@@ -6007,13 +6043,13 @@
     <value>SettingsGroup</value>
   </data>
   <data name="&gt;&gt;ID_Group_text.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>3</value>
   </data>
   <data name="label7.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
   <data name="label7.Location" type="System.Drawing.Point, System.Drawing">
-    <value>14, 24</value>
+    <value>301, 22</value>
   </data>
   <data name="label7.Size" type="System.Drawing.Size, System.Drawing">
     <value>200, 19</value>
@@ -6034,16 +6070,16 @@
     <value>SettingsGroup</value>
   </data>
   <data name="&gt;&gt;label7.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>4</value>
   </data>
   <data name="SettingsGroup.Font" type="System.Drawing.Font, System.Drawing">
     <value>Times New Roman, 12pt</value>
   </data>
   <data name="SettingsGroup.Location" type="System.Drawing.Point, System.Drawing">
-    <value>734, 35</value>
+    <value>448, 35</value>
   </data>
   <data name="SettingsGroup.Size" type="System.Drawing.Size, System.Drawing">
-    <value>232, 149</value>
+    <value>518, 203</value>
   </data>
   <data name="SettingsGroup.TabIndex" type="System.Int32, mscorlib">
     <value>19</value>
@@ -6061,7 +6097,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;SettingsGroup.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>0</value>
   </data>
   <data name="pictureBox2.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Bottom, Left, Right</value>
@@ -10330,7 +10366,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;pictureBox2.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>4</value>
   </data>
   <metadata name="Authorization.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
@@ -10542,7 +10578,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;Authorization.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>3</value>
   </data>
   <data name="Registr_group.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>None</value>
@@ -10778,7 +10814,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;Registr_group.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>2</value>
   </data>
   <data name="Buy_Window.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>None</value>
@@ -10917,7 +10953,7 @@ Content Verst
     <value>$this</value>
   </data>
   <data name="&gt;&gt;Buy_Window.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>5</value>
   </data>
   <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
@@ -11987,6 +12023,12 @@ Content Verst
   <data name="&gt;&gt;BtnReturn.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewButtonColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="&gt;&gt;openFileDialog.Name" xml:space="preserve">
+    <value>openFileDialog</value>
+  </data>
+  <data name="&gt;&gt;openFileDialog.Type" xml:space="preserve">
+    <value>System.Windows.Forms.OpenFileDialog, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
   <data name="&gt;&gt;ID.Name" xml:space="preserve">
     <value>ID</value>
   </data>
@@ -12046,12 +12088,6 @@ Content Verst
   </data>
   <data name="&gt;&gt;DeleteButton.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewButtonColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;openFileDialog.Name" xml:space="preserve">
-    <value>openFileDialog</value>
-  </data>
-  <data name="&gt;&gt;openFileDialog.Type" xml:space="preserve">
-    <value>System.Windows.Forms.OpenFileDialog, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;$this.Name" xml:space="preserve">
     <value>MyForm</value>

@@ -135,28 +135,6 @@ System::Void Project::MyForm::LoadArchiveData() {
 	}
 }
 
-System::Void Project::MyForm::LoadGroupID() {
-	if (!currentUserId.HasValue) {
-		ID_Group_text->Text = "";
-		return;
-	}
-	try {
-		String^ query = "SELECT [ID_Group] FROM Login WHERE [ID] = @ID";
-		SqlCommand^ cmd = gcnew SqlCommand(query, DBconnection);
-		cmd->Parameters->AddWithValue("@ID", currentUserId.Value);
-		Object^ result = cmd->ExecuteScalar();
-		if (result != nullptr && result != DBNull::Value) {
-			ID_Group_text->Text = safe_cast<String^>(result);
-		}
-		else {
-			ID_Group_text->Text = "";
-		}
-	}
-	catch (Exception^ ex) {
-		MessageBox::Show("Ошибка загрузки настроек:\n" + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
-		ID_Group_text->Text = "";
-	}
-}
 System::Void Project::MyForm::MyForm_FormClosing(System::Object^ sender, System::Windows::Forms::FormClosingEventArgs^ e) {
 	try {
 		if (DBconnection != nullptr && DBconnection->State == ConnectionState::Open) {
