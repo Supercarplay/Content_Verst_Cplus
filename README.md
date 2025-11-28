@@ -1,6 +1,5 @@
-🎬 Content Verst: Платформа для создания и управления контентом
-=
-Инструмент для эффективного планирования и организации публикаций
+
+<div align="center"><img width="2180" height="727" alt="Frame 32" src="https://github.com/user-attachments/assets/143a464a-9f04-4ba9-8379-636174539e2b" /></div>
 
 📋 Описание проекта
 =
