@@ -67,6 +67,12 @@ System::Void Project::MyForm::Btn_registr_Click(System::Object^ sender, System::
 	String^ login = registr_Login->Text->Trim();
 	String^ password = registr_password->Text->Trim();
 	String^ passwordRepeat = registr_password_repeat->Text->Trim();
+	String^ tgUsername = TGUserName_registr->Text->Trim();
+
+	// Проверка на водяной знак
+	if (tgUsername == "Имя пользователя Telegram") {
+		tgUsername = "";
+	}
 
 	if (String::IsNullOrWhiteSpace(login) || String::IsNullOrWhiteSpace(password) || (login == "Логин" && password == "Пароль")) {
 		MessageBox::Show("Логин и пароль не могут быть пустыми.", "Ошибка регистрации", MessageBoxButtons::OK, MessageBoxIcon::Warning);
@@ -92,6 +98,7 @@ System::Void Project::MyForm::Btn_registr_Click(System::Object^ sender, System::
 		SqlCommand^ insertCmd = gcnew SqlCommand(insertQuery, DBconnection);
 		insertCmd->Parameters->AddWithValue("@Name_Users", login);
 		insertCmd->Parameters->AddWithValue("@Password_Users", password);
+		insertCmd->Parameters->AddWithValue("@TG_UserName", tgUsername);
 
 		int rowsAffected = insertCmd->ExecuteNonQuery();
 		if (rowsAffected > 0) {

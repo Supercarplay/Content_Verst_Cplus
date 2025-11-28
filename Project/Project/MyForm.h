@@ -159,6 +159,8 @@ private: System::Windows::Forms::TextBox^ TGUserName_registr;
 		System::Void registr_password_Leave(System::Object^ sender, System::EventArgs^ e);
 		System::Void registr_password_repeat_Enter(System::Object^ sender, System::EventArgs^ e);
 		System::Void registr_password_repeat_Leave(System::Object^ sender, System::EventArgs^ e);
+		System::Void TGUserName_registr_Enter(System::Object^ sender, System::EventArgs^ e);
+		System::Void TGUserName_registr_Leave(System::Object^ sender, System::EventArgs^ e);
 		System::Void btn_Show_repeat_Password_MouseLeave(System::Object^ sender, System::EventArgs^ e);
 		System::Void btn_Show_repeat_Password_MouseEnter(System::Object^ sender, System::EventArgs^ e);
 		System::Void btn_Show_repeat_Password_MouseClick(System::Object^ sender, System::Windows::Forms::MouseEventArgs^ e);
@@ -1100,6 +1102,8 @@ private: System::Windows::Forms::TextBox^ TGUserName_registr;
 			this->registr_password_repeat->Name = L"registr_password_repeat";
 			this->registr_password_repeat->Enter += gcnew System::EventHandler(this, &MyForm::registr_password_repeat_Enter);
 			this->registr_password_repeat->Leave += gcnew System::EventHandler(this, &MyForm::registr_password_repeat_Leave);
+			this->TGUserName_registr->Enter += gcnew System::EventHandler(this, &MyForm::TGUserName_registr_Enter);
+			this->TGUserName_registr->Leave += gcnew System::EventHandler(this, &MyForm::TGUserName_registr_Leave);
 			// 
 			// Btn_registr
 			// 
