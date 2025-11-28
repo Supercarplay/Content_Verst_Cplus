@@ -114,7 +114,7 @@ System::Void Project::MyForm::BtnSaveSettings_Click(System::Object^ sender, Syst
 
 		String^ visibilityQuery;
 		if (count > 0) {
-			// Обновляем существующую запись
+			//	Обновляем существующую запись
 			visibilityQuery = "UPDATE UserSettings SET "
 				"[Visible_Data] = @Visible_Data, "
 				"[Visible_Name] = @Visible_Name, "
@@ -125,7 +125,7 @@ System::Void Project::MyForm::BtnSaveSettings_Click(System::Object^ sender, Syst
 				"WHERE [ID_Users] = @UserID";
 		}
 		else {
-			// Создаём новую запись
+			//	Создаём новую запись
 			visibilityQuery = "INSERT INTO UserSettings ("
 				"[ID_Users], [Visible_Data], [Visible_Name], [Visible_About], "
 				"[Visible_Text], [Visible_Scences], [Visible_Media]) "
@@ -144,6 +144,22 @@ System::Void Project::MyForm::BtnSaveSettings_Click(System::Object^ sender, Syst
 
 		VisibleCmd->ExecuteNonQuery();
 
+		//	Применение настроек видимости столбцов
+		Date_post->Visible = CheckVisibleColums->GetItemChecked(0);
+		name_post->Visible = CheckVisibleColums->GetItemChecked(1);
+		About_post->Visible = CheckVisibleColums->GetItemChecked(2);
+		Text_post->Visible = CheckVisibleColums->GetItemChecked(3);
+		Scencens_post->Visible = CheckVisibleColums->GetItemChecked(4);
+		ViewMedia_post->Visible = CheckVisibleColums->GetItemChecked(5);
+
+		Archive_Data->Visible = CheckVisibleColums->GetItemChecked(0);
+		Archive_Name->Visible = CheckVisibleColums->GetItemChecked(1);
+		Archive_About->Visible = CheckVisibleColums->GetItemChecked(2);
+		Archive_Text->Visible = CheckVisibleColums->GetItemChecked(3);
+		Archive_Scencens->Visible = CheckVisibleColums->GetItemChecked(4);
+		Archive_ViewMedia->Visible = CheckVisibleColums->GetItemChecked(5);
+
+
 		SettingsGroup->Visible = false;
 		Table_post->Enabled = true;
 		Archive_Table->Enabled = true;
@@ -157,24 +173,4 @@ System::Void Project::MyForm::BtnSaveSettings_Click(System::Object^ sender, Syst
 }
 System::Void Project::MyForm::Add_bot_settings_Click(System::Object^ sender, System::EventArgs^ e) {
 	System::Diagnostics::Process::Start("https://t.me/");
-}
-//
-//	Настройка отображения столбцов
-//
-System::Void Project::MyForm::CheckVisibleColums_ItemCheck(System::Object^ sender, System::Windows::Forms::ItemCheckEventArgs^ e) {
-	String^ columnName = safe_cast<String^>(CheckVisibleColums->Items[e->Index]);
-	DataGridViewColumn^ col = Table_post->Columns[columnName];
-	DataGridViewColumn^ col_Archive = Archive_Table->Columns[columnName];
-	for each (DataGridViewColumn ^ c in Table_post->Columns) {
-		if (c->HeaderText == columnName) {
-			c->Visible = (e->NewValue == CheckState::Checked);
-			break;
-		}
-	}
-	for each (DataGridViewColumn ^ c in Archive_Table->Columns) {
-		if (c->HeaderText == columnName) {
-			c->Visible = (e->NewValue == CheckState::Checked);
-			break;
-		}
-	}
 }

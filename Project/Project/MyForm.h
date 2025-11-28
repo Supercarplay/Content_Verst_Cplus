@@ -190,7 +190,6 @@ private: System::Windows::Forms::DataGridViewButtonColumn^ DeleteButton;
 		//Настройки
 		System::Void Btnsettings_Click(System::Object^ sender, System::EventArgs^ e);
 		System::Void BtnSaveSettings_Click(System::Object^ sender, System::EventArgs^ e);
-		System::Void CheckVisibleColums_ItemCheck(System::Object^ sender, System::Windows::Forms::ItemCheckEventArgs^ e);
 	public:
 		MyForm(void)
 		{
@@ -918,7 +917,6 @@ private: System::Windows::Forms::DataGridViewButtonColumn^ DeleteButton;
 			});
 			resources->ApplyResources(this->CheckVisibleColums, L"CheckVisibleColums");
 			this->CheckVisibleColums->Name = L"CheckVisibleColums";
-			this->CheckVisibleColums->ItemCheck += gcnew System::Windows::Forms::ItemCheckEventHandler(this, &MyForm::CheckVisibleColums_ItemCheck);
 			// 
 			// Add_bot_settings
 			// 
