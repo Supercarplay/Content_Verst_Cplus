@@ -4,7 +4,7 @@ using namespace Project;
 using namespace System;
 
 //
-//	Авторизация и регистрация
+//	Авторизация
 //
 System::Void Project::MyForm::BTNAuthorization_Click(System::Object^ sender, System::EventArgs^ e) {
 	String^ login = Authorization_Login->Text->Trim();
@@ -36,7 +36,6 @@ System::Void Project::MyForm::BTNAuthorization_Click(System::Object^ sender, Sys
 				Buy_Window->Visible = true;
 				Hello_User->Text = "Здравствуйте, " + login + "!";
 				Btnsettings->Enabled = false;
-				Btnsettings->Visible = false;
 				BtnArchive->Enabled = false;
 				button_New_post->Enabled = false;
 				Table_post->Enabled = false;
@@ -64,6 +63,10 @@ System::Void Project::MyForm::SignUp_LinkClicked(System::Object^ sender, System:
 	registr_password->Clear();
 	registr_password_repeat->Clear();
 }
+
+//
+//	Регистрация
+//
 System::Void Project::MyForm::Btn_registr_Click(System::Object^ sender, System::EventArgs^ e) {
 	String^ login = registr_Login->Text->Trim();
 	String^ password = registr_password->Text->Trim();
@@ -89,13 +92,28 @@ System::Void Project::MyForm::Btn_registr_Click(System::Object^ sender, System::
 			MessageBox::Show("Пользователь с таким логином уже существует.", "Ошибка регистрации", MessageBoxButtons::OK, MessageBoxIcon::Warning);
 			return;
 		}
-		String^ insertQuery = "INSERT INTO Login ([Name_Users], [Password_Users], [has_purchased]) VALUES (@Name_Users, @Password_Users, 0)";
+
+		
+		String^ insertQuery = "INSERT INTO Login ([Name_Users], [Password_Users], [has_purchased]) VALUES (@Name_Users, @Password_Users, 0); "
+			"SELECT CAST(SCOPE_IDENTITY() AS INT);";
+
 		SqlCommand^ insertCmd = gcnew SqlCommand(insertQuery, DBconnection);
 		insertCmd->Parameters->AddWithValue("@Name_Users", login);
 		insertCmd->Parameters->AddWithValue("@Password_Users", password);
 
-		int rowsAffected = insertCmd->ExecuteNonQuery();
-		if (rowsAffected > 0) {
+		Object^ newUserIdObj = insertCmd->ExecuteScalar();
+		if (newUserIdObj != nullptr && newUserIdObj != DBNull::Value) {
+			int newUserId = safe_cast<int>(newUserIdObj);
+
+			String^ insertSettingsQuery = "INSERT INTO UserSettings ("
+				"[ID_Users], [Visible_Data], [Visible_Name], [Visible_About], "
+				"[Visible_Text], [Visible_Scences], [Visible_Media], [has_Approved]) "
+				"VALUES (@ID_Users, 1, 1, 1, 1, 1, 1, 0)";
+
+			SqlCommand^ settingsCmd = gcnew SqlCommand(insertSettingsQuery, DBconnection);
+			settingsCmd->Parameters->AddWithValue("@ID_Users", newUserId);
+			settingsCmd->ExecuteNonQuery();
+
 			MessageBox::Show("Регистрация прошла успешно! Теперь вы можете войти.", "Успех", MessageBoxButtons::OK, MessageBoxIcon::Information);
 			registr_Login->Clear();
 			registr_password->Clear();
