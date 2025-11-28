@@ -116,3 +116,23 @@ System::Void Project::MyForm::btn_Show_repeat_Password_MouseLeave(System::Object
 		registr_password_repeat->UseSystemPasswordChar = true;
 	}
 }
+
+// Водяная марка "Возвращение из архива"
+
+System::Void Project::MyForm::ReturnArchive_Enter(System::Object^ sender, System::EventArgs^ e) {
+	String^ text = ReturnArchive->Text->Trim();
+
+	if (text == "Возвращение из архива") {
+		ReturnArchive->Text = "";
+		ReturnArchive->ForeColor = System::Drawing::Color::Black;
+	}
+}
+
+System::Void Project::MyForm::ReturnArchive_Leave(System::Object^ sender, System::EventArgs^ e) {
+	String^ text = ReturnArchive->Text->Trim();
+
+	if (String::IsNullOrWhiteSpace(text)) {
+		ReturnArchive->Text = "Возвращение из архива";
+		ReturnArchive->ForeColor = System::Drawing::Color::Gray;
+	}
+}
