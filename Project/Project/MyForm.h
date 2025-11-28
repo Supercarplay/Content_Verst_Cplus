@@ -176,14 +176,14 @@ private: System::Windows::Forms::TextBox^ TGUserName_registr;
 		//Удаление файлов
 		System::Void DeleteFile_Click(System::Object^ sender, System::EventArgs^ e);
 		System::Void DeleteEditFiles_Click(System::Object^ sender, System::EventArgs^ e);
-		System::Void ReturnArchive_Enter(System::Object^ sender, System::EventArgs^ e);
-		System::Void ReturnArchive_Leave(System::Object^ sender, System::EventArgs^ e);
 	public:
 		MyForm(void)
 		{
 			InitializeComponent();
 
 			DBconnection = gcnew SqlConnection(connectString);
+
+			ReturnArchive->Visible = false;
 
 			String^ filePostFolder = System::IO::Path::Combine(Application::StartupPath, "FilePost");
 			if (!System::IO::Directory::Exists(filePostFolder)) {
@@ -574,8 +574,6 @@ private: System::Windows::Forms::TextBox^ TGUserName_registr;
 			// 
 			resources->ApplyResources(this->ReturnArchive, L"ReturnArchive");
 			this->ReturnArchive->Name = L"ReturnArchive";
-			this->ReturnArchive->Enter += gcnew System::EventHandler(this, &MyForm::ReturnArchive_Enter);
-			this->ReturnArchive->Leave += gcnew System::EventHandler(this, &MyForm::ReturnArchive_Leave);
 			// 
 			// DeleteEditFiles
 			// 

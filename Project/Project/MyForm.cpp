@@ -346,6 +346,7 @@ System::Void Project::MyForm::Table_post_CellContentClick(System::Object^ sender
 
 		DataGridViewRow^ row = Table_post->Rows[e->RowIndex];
 		Object^ idObj = row->Cells["ID"]->Value;
+		ReturnArchive->Visible = false;
 		if (idObj == nullptr || idObj == DBNull::Value) {
 			MessageBox::Show("Не удалось загрузить ID записи.", "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
 			return;
@@ -484,6 +485,7 @@ System::Void Project::MyForm::Archive_Table_CellContentClick(System::Object^ sen
 		}
 		currentEditPostID = Convert::ToInt32(idObj);
 		isEditingFromArchive = true;
+		ReturnArchive->Visible = true;
 
 		Object^ dateObj = row->Cells["Archive_Data"]->Value;
 		Object^ nameObj = row->Cells["Archive_Name"]->Value;
@@ -626,6 +628,7 @@ System::Void Project::MyForm::Save_editbutton_Click(System::Object^ sender, Syst
 		
 		isEditingFromArchive = false;
 		MyForm_Load(this, gcnew System::EventArgs());
+		ReturnArchive->Visible = false;
 		Edit_post->Visible = false;
 		currentEditPostID = 0;
 		Table_post->Enabled = true;
