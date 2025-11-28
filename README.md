@@ -1,5 +1,5 @@
 
-<div align="center"><img width="2180" height="727" alt="Frame 32" src="https://github.com/user-attachments/assets/143a464a-9f04-4ba9-8379-636174539e2b" /></div>
+<div align="center"><img width="2180" height="727" alt="Frame 32" src="https://github.com/user-attachments/assets/0f4032e6-64f2-4646-baa2-fc8f8aad6393" /></div>
 
 📋 Описание проекта
 =
