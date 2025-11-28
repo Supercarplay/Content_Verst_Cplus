@@ -1,4 +1,4 @@
-#pragma endregion
+ï»¿#pragma endregion
 #include "MyForm.h"
 using namespace Project;
 using namespace System;
@@ -9,14 +9,14 @@ System::Void Project::MyForm::OnRefreshTimerTick(System::Object^ sender, System:
 			bool exists = System::IO::Directory::Exists(serverDir);
 		}
 		catch (Exception^ ex) {
-			MessageBox::Show("Ñåðâåð íåäîñòóïåí. Îáðàòèòåñü ê âëàäåëüöó!");
+			MessageBox::Show("Ð¡ÐµÑ€Ð²ÐµÑ€ Ð½ÐµÐ´Ð¾ÑÑ‚ÑƒÐ¿ÐµÐ½. ÐžÐ±Ñ€Ð°Ñ‚Ð¸Ñ‚ÐµÑÑŒ Ðº Ð²Ð»Ð°Ð´ÐµÐ»ÑŒÑ†Ñƒ!");
 		}
 		SyncDirectories(localDir, serverDir);
 		MyForm_Load(sender, e);
 	}
 }
 
-//Àêàóíò ñ ïðàâàìè Àäìèíèñòàòîðà
+//ÐÐºÐ°ÑƒÐ½Ñ‚ Ñ Ð¿Ñ€Ð°Ð²Ð°Ð¼Ð¸ ÐÐ´Ð¼Ð¸Ð½Ð¸ÑÑ‚Ð°Ñ‚Ð¾Ñ€Ð°
 System::Boolean Project::MyForm::IsAdminUser() {
 	if (!currentUserId.HasValue) return false;
 	try {
@@ -34,7 +34,7 @@ System::Boolean Project::MyForm::IsAdminUser() {
 	return false;
 }
 
-//	Àäàïòàöèÿ ïðèëîæåíèÿ ïðè èçìåíåíèÿõ ðàçìåðîâ
+//	ÐÐ´Ð°Ð¿Ñ‚Ð°Ñ†Ð¸Ñ Ð¿Ñ€Ð¸Ð»Ð¾Ð¶ÐµÐ½Ð¸Ñ Ð¿Ñ€Ð¸ Ð¸Ð·Ð¼ÐµÐ½ÐµÐ½Ð¸ÑÑ… Ñ€Ð°Ð·Ð¼ÐµÑ€Ð¾Ð²
 System::Void Project::MyForm::MyForm_Resize(System::Object^ sender, System::EventArgs^ e) {
 	if (this->Width > 1400) {
 		name_post->AutoSizeMode = DataGridViewAutoSizeColumnMode::None;

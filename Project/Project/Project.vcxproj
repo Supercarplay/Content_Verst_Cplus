@@ -122,9 +122,11 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Authorization.cpp" />
+    <ClCompile Include="DBmanager.cpp" />
     <ClCompile Include="MyForm.cpp" />
     <ClCompile Include="OtherFunction.cpp" />
     <ClCompile Include="Program.cpp" />
+    <ClCompile Include="Settings.cpp" />
     <ClCompile Include="SyncFiles.cpp" />
     <ClCompile Include="Visible_text.cpp" />
   </ItemGroup>

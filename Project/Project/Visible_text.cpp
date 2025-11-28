@@ -108,24 +108,6 @@ System::Void Project::MyForm::btn_Show_repeat_Password_MouseEnter(System::Object
 	registr_password_repeat->UseSystemPasswordChar = false;
 }
 System::Void Project::MyForm::btn_Show_repeat_Password_MouseLeave(System::Object^ sender, System::EventArgs^ e) {
-	// Обработчики для TGUserName_registr
-	System::Void Project::MyForm::TGUserName_registr_Enter(System::Object ^ sender, System::EventArgs ^ e) {
-		String^ text = TGUserName_registr->Text->Trim();
-
-		if (text == "Имя пользователя Telegram") {
-			TGUserName_registr->Text = "";
-			TGUserName_registr->ForeColor = System::Drawing::Color::Black;
-		}
-	}
-
-	System::Void Project::MyForm::TGUserName_registr_Leave(System::Object ^ sender, System::EventArgs ^ e) {
-		String^ text = TGUserName_registr->Text->Trim();
-
-		if (String::IsNullOrWhiteSpace(text)) {
-			TGUserName_registr->Text = "Имя пользователя Telegram";
-			TGUserName_registr->ForeColor = System::Drawing::Color::Gray;
-		}
-	}
 	String^ password = registr_password_repeat->Text->Trim();
 	if (String::IsNullOrWhiteSpace(password) || password == "Повторите пароль") {
 		registr_password_repeat->UseSystemPasswordChar = false;

@@ -1,17 +1,17 @@
-#pragma endregion
+п»ї#pragma endregion
 #include "MyForm.h"
 using namespace Project;
 using namespace System;
 
 //
-//	Авторизация и регистрация
+//	РђРІС‚РѕСЂРёР·Р°С†РёСЏ Рё СЂРµРіРёСЃС‚СЂР°С†РёСЏ
 //
 System::Void Project::MyForm::BTNAuthorization_Click(System::Object^ sender, System::EventArgs^ e) {
 	String^ login = Authorization_Login->Text->Trim();
 	String^ password = Authorization_Password->Text->Trim();
 
-	if (String::IsNullOrWhiteSpace(login) || String::IsNullOrWhiteSpace(password) || (login == "Логин" && password == "Пароль")) {
-		MessageBox::Show("Введите логин и пароль.", "Ошибка авторизации", MessageBoxButtons::OK, MessageBoxIcon::Warning);
+	if (String::IsNullOrWhiteSpace(login) || String::IsNullOrWhiteSpace(password) || (login == "Р›РѕРіРёРЅ" && password == "РџР°СЂРѕР»СЊ")) {
+		MessageBox::Show("Р’РІРµРґРёС‚Рµ Р»РѕРіРёРЅ Рё РїР°СЂРѕР»СЊ.", "РћС€РёР±РєР° Р°РІС‚РѕСЂРёР·Р°С†РёРё", MessageBoxButtons::OK, MessageBoxIcon::Warning);
 		return;
 	}
 	try {
@@ -33,7 +33,7 @@ System::Void Project::MyForm::BTNAuthorization_Click(System::Object^ sender, Sys
 
 			if (!hasPurchased) {
 				Buy_Window->Visible = true;
-				Hello_User->Text = "Здравствуйте, " + login + "!";
+				Hello_User->Text = "Р—РґСЂР°РІСЃС‚РІСѓР№С‚Рµ, " + login + "!";
 				Btnsettings->Enabled = false;
 				Btnsettings->Visible = false;
 				BtnArchive->Enabled = false;
@@ -46,11 +46,11 @@ System::Void Project::MyForm::BTNAuthorization_Click(System::Object^ sender, Sys
 		}
 		else {
 			reader->Close();
-			MessageBox::Show("Неверный логин или пароль.", "Ошибка авторизации", MessageBoxButtons::OK, MessageBoxIcon::Error);
+			MessageBox::Show("РќРµРІРµСЂРЅС‹Р№ Р»РѕРіРёРЅ РёР»Рё РїР°СЂРѕР»СЊ.", "РћС€РёР±РєР° Р°РІС‚РѕСЂРёР·Р°С†РёРё", MessageBoxButtons::OK, MessageBoxIcon::Error);
 		}
 	}
 	catch (Exception^ ex) {
-		MessageBox::Show("Ошибка при подключении к базе данных:\n" + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
+		MessageBox::Show("РћС€РёР±РєР° РїСЂРё РїРѕРґРєР»СЋС‡РµРЅРёРё Рє Р±Р°Р·Рµ РґР°РЅРЅС‹С…:\n" + ex->Message, "РћС€РёР±РєР°", MessageBoxButtons::OK, MessageBoxIcon::Error);
 	}
 }
 System::Void Project::MyForm::Btn_new_user_LinkClicked(System::Object^ sender, System::Windows::Forms::LinkLabelLinkClickedEventArgs^ e) {
@@ -67,19 +67,13 @@ System::Void Project::MyForm::Btn_registr_Click(System::Object^ sender, System::
 	String^ login = registr_Login->Text->Trim();
 	String^ password = registr_password->Text->Trim();
 	String^ passwordRepeat = registr_password_repeat->Text->Trim();
-	String^ tgUsername = TGUserName_registr->Text->Trim();
-
-	// Проверка на водяной знак
-	if (tgUsername == "Имя пользователя Telegram") {
-		tgUsername = "";
-	}
-
-	if (String::IsNullOrWhiteSpace(login) || String::IsNullOrWhiteSpace(password) || (login == "Логин" && password == "Пароль")) {
-		MessageBox::Show("Логин и пароль не могут быть пустыми.", "Ошибка регистрации", MessageBoxButtons::OK, MessageBoxIcon::Warning);
+	
+	if (String::IsNullOrWhiteSpace(login) || String::IsNullOrWhiteSpace(password) || (login == "Р›РѕРіРёРЅ" && password == "РџР°СЂРѕР»СЊ")) {
+		MessageBox::Show("Р›РѕРіРёРЅ Рё РїР°СЂРѕР»СЊ РЅРµ РјРѕРіСѓС‚ Р±С‹С‚СЊ РїСѓСЃС‚С‹РјРё.", "РћС€РёР±РєР° СЂРµРіРёСЃС‚СЂР°С†РёРё", MessageBoxButtons::OK, MessageBoxIcon::Warning);
 		return;
 	}
 	if (password != passwordRepeat) {
-		MessageBox::Show("Пароли не совпадают.", "Ошибка регистрации", MessageBoxButtons::OK, MessageBoxIcon::Warning);
+		MessageBox::Show("РџР°СЂРѕР»Рё РЅРµ СЃРѕРІРїР°РґР°СЋС‚.", "РћС€РёР±РєР° СЂРµРіРёСЃС‚СЂР°С†РёРё", MessageBoxButtons::OK, MessageBoxIcon::Warning);
 		return;
 	}
 
@@ -91,33 +85,30 @@ System::Void Project::MyForm::Btn_registr_Click(System::Object^ sender, System::
 		int existingCount = safe_cast<int>(countResult);
 
 		if (existingCount > 0) {
-			MessageBox::Show("Пользователь с таким логином уже существует.", "Ошибка регистрации", MessageBoxButtons::OK, MessageBoxIcon::Warning);
+			MessageBox::Show("РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ СЃ С‚Р°РєРёРј Р»РѕРіРёРЅРѕРј СѓР¶Рµ СЃСѓС‰РµСЃС‚РІСѓРµС‚.", "РћС€РёР±РєР° СЂРµРіРёСЃС‚СЂР°С†РёРё", MessageBoxButtons::OK, MessageBoxIcon::Warning);
 			return;
 		}
 		String^ insertQuery = "INSERT INTO Login ([Name_Users], [Password_Users], [has_purchased]) VALUES (@Name_Users, @Password_Users, 0)";
 		SqlCommand^ insertCmd = gcnew SqlCommand(insertQuery, DBconnection);
 		insertCmd->Parameters->AddWithValue("@Name_Users", login);
 		insertCmd->Parameters->AddWithValue("@Password_Users", password);
-		insertCmd->Parameters->AddWithValue("@TG_UserName", tgUsername);
 
 		int rowsAffected = insertCmd->ExecuteNonQuery();
 		if (rowsAffected > 0) {
-			MessageBox::Show("Регистрация прошла успешно! Теперь вы можете войти.", "Успех", MessageBoxButtons::OK, MessageBoxIcon::Information);
+			MessageBox::Show("Р РµРіРёСЃС‚СЂР°С†РёСЏ РїСЂРѕС€Р»Р° СѓСЃРїРµС€РЅРѕ! РўРµРїРµСЂСЊ РІС‹ РјРѕР¶РµС‚Рµ РІРѕР№С‚Рё.", "РЈСЃРїРµС…", MessageBoxButtons::OK, MessageBoxIcon::Information);
 			registr_Login->Clear();
 			registr_password->Clear();
 			registr_password_repeat->Clear();
 			Registr_group->Visible = false;
 		}
 		else {
-			MessageBox::Show("Не удалось создать пользователя.", "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
+			MessageBox::Show("РќРµ СѓРґР°Р»РѕСЃСЊ СЃРѕР·РґР°С‚СЊ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ.", "РћС€РёР±РєР°", MessageBoxButtons::OK, MessageBoxIcon::Error);
 		}
 	}
 	catch (Exception^ ex) {
-		MessageBox::Show("Ошибка при регистрации:\n" + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
+		MessageBox::Show("РћС€РёР±РєР° РїСЂРё СЂРµРіРёСЃС‚СЂР°С†РёРё:\n" + ex->Message, "РћС€РёР±РєР°", MessageBoxButtons::OK, MessageBoxIcon::Error);
 	}
 }
-
-
 
 
 System::Void Project::MyForm::BtnClose_buy_wind_Click(System::Object^ sender, System::EventArgs^ e) {
