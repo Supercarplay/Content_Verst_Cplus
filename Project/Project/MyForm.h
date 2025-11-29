@@ -26,6 +26,7 @@ namespace Project {
 		SqlConnection^ DBconnection;
 		int currentEditPostID;
 		Nullable<int> currentUserId;
+		Nullable<int> currentTelegramID;
 		String^ selectedFileForNewPost;
 		String^ selectedFileForEditPost;
 		String^ HistoryFileNewPost;
@@ -154,6 +155,10 @@ namespace Project {
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ IsAprroved;
 	private: System::Windows::Forms::DataGridViewButtonColumn^ EditButton;
 	private: System::Windows::Forms::DataGridViewButtonColumn^ DeleteButton;
+private: System::Windows::Forms::Label^ Text_LinkTG;
+
+private: System::Windows::Forms::Button^ BtnLinkTG;
+
 	private: System::Windows::Forms::Button^ DeleteEditFiles;
 	private:
 		System::Boolean IsAdminUser();
@@ -204,6 +209,7 @@ namespace Project {
 		//Настройки
 		System::Void Btnsettings_Click(System::Object^ sender, System::EventArgs^ e);
 		System::Void BtnSaveSettings_Click(System::Object^ sender, System::EventArgs^ e);
+		System::Void BtnLinkTG_Click(System::Object^ sender, System::EventArgs^ e);
 	public:
 		MyForm(void)
 		{
@@ -335,6 +341,17 @@ namespace Project {
 			this->Archive_IsAprroved = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->BtnReturn = (gcnew System::Windows::Forms::DataGridViewButtonColumn());
 			this->Table_post = (gcnew System::Windows::Forms::DataGridView());
+			this->ID = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->Date_post = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->name_post = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->About_post = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->Text_post = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->Scencens_post = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->ViewMedia_post = (gcnew System::Windows::Forms::DataGridViewLinkColumn());
+			this->Files_post = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->IsAprroved = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->EditButton = (gcnew System::Windows::Forms::DataGridViewButtonColumn());
+			this->DeleteButton = (gcnew System::Windows::Forms::DataGridViewButtonColumn());
 			this->Btnsettings = (gcnew System::Windows::Forms::Button());
 			this->pictureBox1 = (gcnew System::Windows::Forms::PictureBox());
 			this->BtnArchive = (gcnew System::Windows::Forms::Button());
@@ -371,17 +388,8 @@ namespace Project {
 			this->BTN_Buy = (gcnew System::Windows::Forms::Button());
 			this->label11 = (gcnew System::Windows::Forms::Label());
 			this->Hello_User = (gcnew System::Windows::Forms::Label());
-			this->ID = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
-			this->Date_post = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
-			this->name_post = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
-			this->About_post = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
-			this->Text_post = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
-			this->Scencens_post = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
-			this->ViewMedia_post = (gcnew System::Windows::Forms::DataGridViewLinkColumn());
-			this->Files_post = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
-			this->IsAprroved = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
-			this->EditButton = (gcnew System::Windows::Forms::DataGridViewButtonColumn());
-			this->DeleteButton = (gcnew System::Windows::Forms::DataGridViewButtonColumn());
+			this->BtnLinkTG = (gcnew System::Windows::Forms::Button());
+			this->Text_LinkTG = (gcnew System::Windows::Forms::Label());
 			this->Panel_New_post->SuspendLayout();
 			this->Edit_post->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->Archive_Table))->BeginInit();
@@ -916,6 +924,84 @@ namespace Project {
 			this->Table_post->RowsDefaultCellStyle = dataGridViewCellStyle6;
 			this->Table_post->CellContentClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &MyForm::Table_post_CellContentClick);
 			// 
+			// ID
+			// 
+			resources->ApplyResources(this->ID, L"ID");
+			this->ID->Name = L"ID";
+			this->ID->ReadOnly = true;
+			// 
+			// Date_post
+			// 
+			resources->ApplyResources(this->Date_post, L"Date_post");
+			this->Date_post->Name = L"Date_post";
+			this->Date_post->ReadOnly = true;
+			this->Date_post->Resizable = System::Windows::Forms::DataGridViewTriState::False;
+			// 
+			// name_post
+			// 
+			resources->ApplyResources(this->name_post, L"name_post");
+			this->name_post->Name = L"name_post";
+			this->name_post->ReadOnly = true;
+			this->name_post->Resizable = System::Windows::Forms::DataGridViewTriState::False;
+			// 
+			// About_post
+			// 
+			resources->ApplyResources(this->About_post, L"About_post");
+			this->About_post->Name = L"About_post";
+			this->About_post->ReadOnly = true;
+			this->About_post->Resizable = System::Windows::Forms::DataGridViewTriState::False;
+			// 
+			// Text_post
+			// 
+			resources->ApplyResources(this->Text_post, L"Text_post");
+			this->Text_post->Name = L"Text_post";
+			this->Text_post->ReadOnly = true;
+			this->Text_post->Resizable = System::Windows::Forms::DataGridViewTriState::False;
+			// 
+			// Scencens_post
+			// 
+			resources->ApplyResources(this->Scencens_post, L"Scencens_post");
+			this->Scencens_post->Name = L"Scencens_post";
+			this->Scencens_post->ReadOnly = true;
+			this->Scencens_post->Resizable = System::Windows::Forms::DataGridViewTriState::False;
+			// 
+			// ViewMedia_post
+			// 
+			this->ViewMedia_post->ActiveLinkColor = System::Drawing::Color::RosyBrown;
+			resources->ApplyResources(this->ViewMedia_post, L"ViewMedia_post");
+			this->ViewMedia_post->LinkColor = System::Drawing::Color::White;
+			this->ViewMedia_post->Name = L"ViewMedia_post";
+			this->ViewMedia_post->ReadOnly = true;
+			this->ViewMedia_post->Resizable = System::Windows::Forms::DataGridViewTriState::False;
+			this->ViewMedia_post->SortMode = System::Windows::Forms::DataGridViewColumnSortMode::Automatic;
+			this->ViewMedia_post->VisitedLinkColor = System::Drawing::Color::White;
+			// 
+			// Files_post
+			// 
+			resources->ApplyResources(this->Files_post, L"Files_post");
+			this->Files_post->Name = L"Files_post";
+			this->Files_post->ReadOnly = true;
+			// 
+			// IsAprroved
+			// 
+			resources->ApplyResources(this->IsAprroved, L"IsAprroved");
+			this->IsAprroved->Name = L"IsAprroved";
+			this->IsAprroved->ReadOnly = true;
+			// 
+			// EditButton
+			// 
+			resources->ApplyResources(this->EditButton, L"EditButton");
+			this->EditButton->Name = L"EditButton";
+			this->EditButton->ReadOnly = true;
+			this->EditButton->Resizable = System::Windows::Forms::DataGridViewTriState::False;
+			// 
+			// DeleteButton
+			// 
+			resources->ApplyResources(this->DeleteButton, L"DeleteButton");
+			this->DeleteButton->Name = L"DeleteButton";
+			this->DeleteButton->ReadOnly = true;
+			this->DeleteButton->Resizable = System::Windows::Forms::DataGridViewTriState::False;
+			// 
 			// Btnsettings
 			// 
 			resources->ApplyResources(this->Btnsettings, L"Btnsettings");
@@ -947,6 +1033,8 @@ namespace Project {
 			resources->ApplyResources(this->SettingsGroup, L"SettingsGroup");
 			this->SettingsGroup->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(67)),
 				static_cast<System::Int32>(static_cast<System::Byte>(93)));
+			this->SettingsGroup->Controls->Add(this->Text_LinkTG);
+			this->SettingsGroup->Controls->Add(this->BtnLinkTG);
 			this->SettingsGroup->Controls->Add(this->label14);
 			this->SettingsGroup->Controls->Add(this->label13);
 			this->SettingsGroup->Controls->Add(this->checkedApproved);
@@ -1210,83 +1298,18 @@ namespace Project {
 			resources->ApplyResources(this->Hello_User, L"Hello_User");
 			this->Hello_User->Name = L"Hello_User";
 			// 
-			// ID
+			// BtnLinkTG
 			// 
-			resources->ApplyResources(this->ID, L"ID");
-			this->ID->Name = L"ID";
-			this->ID->ReadOnly = true;
+			this->BtnLinkTG->ForeColor = System::Drawing::Color::Black;
+			resources->ApplyResources(this->BtnLinkTG, L"BtnLinkTG");
+			this->BtnLinkTG->Name = L"BtnLinkTG";
+			this->BtnLinkTG->UseVisualStyleBackColor = true;
+			this->BtnLinkTG->Click += gcnew System::EventHandler(this, &MyForm::BtnLinkTG_Click);
 			// 
-			// Date_post
+			// Text_LinkTG
 			// 
-			resources->ApplyResources(this->Date_post, L"Date_post");
-			this->Date_post->Name = L"Date_post";
-			this->Date_post->ReadOnly = true;
-			this->Date_post->Resizable = System::Windows::Forms::DataGridViewTriState::False;
-			// 
-			// name_post
-			// 
-			resources->ApplyResources(this->name_post, L"name_post");
-			this->name_post->Name = L"name_post";
-			this->name_post->ReadOnly = true;
-			this->name_post->Resizable = System::Windows::Forms::DataGridViewTriState::False;
-			// 
-			// About_post
-			// 
-			resources->ApplyResources(this->About_post, L"About_post");
-			this->About_post->Name = L"About_post";
-			this->About_post->ReadOnly = true;
-			this->About_post->Resizable = System::Windows::Forms::DataGridViewTriState::False;
-			// 
-			// Text_post
-			// 
-			resources->ApplyResources(this->Text_post, L"Text_post");
-			this->Text_post->Name = L"Text_post";
-			this->Text_post->ReadOnly = true;
-			this->Text_post->Resizable = System::Windows::Forms::DataGridViewTriState::False;
-			// 
-			// Scencens_post
-			// 
-			resources->ApplyResources(this->Scencens_post, L"Scencens_post");
-			this->Scencens_post->Name = L"Scencens_post";
-			this->Scencens_post->ReadOnly = true;
-			this->Scencens_post->Resizable = System::Windows::Forms::DataGridViewTriState::False;
-			// 
-			// ViewMedia_post
-			// 
-			this->ViewMedia_post->ActiveLinkColor = System::Drawing::Color::RosyBrown;
-			resources->ApplyResources(this->ViewMedia_post, L"ViewMedia_post");
-			this->ViewMedia_post->LinkColor = System::Drawing::Color::White;
-			this->ViewMedia_post->Name = L"ViewMedia_post";
-			this->ViewMedia_post->ReadOnly = true;
-			this->ViewMedia_post->Resizable = System::Windows::Forms::DataGridViewTriState::False;
-			this->ViewMedia_post->SortMode = System::Windows::Forms::DataGridViewColumnSortMode::Automatic;
-			this->ViewMedia_post->VisitedLinkColor = System::Drawing::Color::White;
-			// 
-			// Files_post
-			// 
-			resources->ApplyResources(this->Files_post, L"Files_post");
-			this->Files_post->Name = L"Files_post";
-			this->Files_post->ReadOnly = true;
-			// 
-			// IsAprroved
-			// 
-			resources->ApplyResources(this->IsAprroved, L"IsAprroved");
-			this->IsAprroved->Name = L"IsAprroved";
-			this->IsAprroved->ReadOnly = true;
-			// 
-			// EditButton
-			// 
-			resources->ApplyResources(this->EditButton, L"EditButton");
-			this->EditButton->Name = L"EditButton";
-			this->EditButton->ReadOnly = true;
-			this->EditButton->Resizable = System::Windows::Forms::DataGridViewTriState::False;
-			// 
-			// DeleteButton
-			// 
-			resources->ApplyResources(this->DeleteButton, L"DeleteButton");
-			this->DeleteButton->Name = L"DeleteButton";
-			this->DeleteButton->ReadOnly = true;
-			this->DeleteButton->Resizable = System::Windows::Forms::DataGridViewTriState::False;
+			resources->ApplyResources(this->Text_LinkTG, L"Text_LinkTG");
+			this->Text_LinkTG->Name = L"Text_LinkTG";
 			// 
 			// MyForm
 			// 
@@ -1294,11 +1317,11 @@ namespace Project {
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
 				static_cast<System::Int32>(static_cast<System::Byte>(71)));
+			this->Controls->Add(this->SettingsGroup);
 			this->Controls->Add(this->Registr_group);
 			this->Controls->Add(this->Authorization);
 			this->Controls->Add(this->pictureBox2);
 			this->Controls->Add(this->Buy_Window);
-			this->Controls->Add(this->SettingsGroup);
 			this->Controls->Add(this->Btnsettings);
 			this->Controls->Add(this->Edit_post);
 			this->Controls->Add(this->Panel_New_post);
@@ -1329,6 +1352,7 @@ namespace Project {
 			this->Buy_Window->PerformLayout();
 			this->ResumeLayout(false);
 			this->PerformLayout();
+
 		}
 	};
 }

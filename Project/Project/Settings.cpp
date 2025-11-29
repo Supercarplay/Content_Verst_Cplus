@@ -183,5 +183,9 @@ System::Void Project::MyForm::BtnSaveSettings_Click(System::Object^ sender, Syst
 	}
 }
 System::Void Project::MyForm::Add_bot_settings_Click(System::Object^ sender, System::EventArgs^ e) {
-	System::Diagnostics::Process::Start("https://t.me/");
+	System::Diagnostics::Process::Start("https://t.me/Content_Verst_Bot");
+}
+
+System::Void Project::MyForm::BtnLinkTG_Click(System::Object^ sender, System::EventArgs^ e) {
+	System::Diagnostics::Process::Start("https://t.me/Content_Verst_Bot?start=bind_"+currentUserId);
 }

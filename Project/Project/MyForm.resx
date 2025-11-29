@@ -6006,6 +6006,60 @@
   <data name="SettingsGroup.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>None</value>
   </data>
+  <data name="Text_LinkTG.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="Text_LinkTG.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Times New Roman, 10pt</value>
+  </data>
+  <data name="Text_LinkTG.Location" type="System.Drawing.Point, System.Drawing">
+    <value>296, 128</value>
+  </data>
+  <data name="Text_LinkTG.Size" type="System.Drawing.Size, System.Drawing">
+    <value>128, 16</value>
+  </data>
+  <data name="Text_LinkTG.TabIndex" type="System.Int32, mscorlib">
+    <value>12</value>
+  </data>
+  <data name="Text_LinkTG.Text" xml:space="preserve">
+    <value>Аккаунт не привязан</value>
+  </data>
+  <data name="&gt;&gt;Text_LinkTG.Name" xml:space="preserve">
+    <value>Text_LinkTG</value>
+  </data>
+  <data name="&gt;&gt;Text_LinkTG.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Text_LinkTG.Parent" xml:space="preserve">
+    <value>SettingsGroup</value>
+  </data>
+  <data name="&gt;&gt;Text_LinkTG.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="BtnLinkTG.Location" type="System.Drawing.Point, System.Drawing">
+    <value>240, 97</value>
+  </data>
+  <data name="BtnLinkTG.Size" type="System.Drawing.Size, System.Drawing">
+    <value>242, 29</value>
+  </data>
+  <data name="BtnLinkTG.TabIndex" type="System.Int32, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="BtnLinkTG.Text" xml:space="preserve">
+    <value>Привязать Telegram аккаунт</value>
+  </data>
+  <data name="&gt;&gt;BtnLinkTG.Name" xml:space="preserve">
+    <value>BtnLinkTG</value>
+  </data>
+  <data name="&gt;&gt;BtnLinkTG.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;BtnLinkTG.Parent" xml:space="preserve">
+    <value>SettingsGroup</value>
+  </data>
+  <data name="&gt;&gt;BtnLinkTG.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
   <data name="label14.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -6034,7 +6088,7 @@
     <value>SettingsGroup</value>
   </data>
   <data name="&gt;&gt;label14.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>2</value>
   </data>
   <data name="label13.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -6067,7 +6121,7 @@
     <value>SettingsGroup</value>
   </data>
   <data name="&gt;&gt;label13.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>3</value>
   </data>
   <data name="checkedApproved.Items" xml:space="preserve">
     <value>Включить согласование постов</value>
@@ -6091,7 +6145,7 @@
     <value>SettingsGroup</value>
   </data>
   <data name="&gt;&gt;checkedApproved.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>4</value>
   </data>
   <data name="label12.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -6124,7 +6178,7 @@
     <value>SettingsGroup</value>
   </data>
   <data name="&gt;&gt;label12.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>5</value>
   </data>
   <data name="label9.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -6151,7 +6205,7 @@
     <value>SettingsGroup</value>
   </data>
   <data name="&gt;&gt;label9.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>6</value>
   </data>
   <data name="CheckVisibleColums.Items" xml:space="preserve">
     <value>Дата</value>
@@ -6190,7 +6244,7 @@
     <value>SettingsGroup</value>
   </data>
   <data name="&gt;&gt;CheckVisibleColums.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>7</value>
   </data>
   <data name="Add_bot_settings.Font" type="System.Drawing.Font, System.Drawing">
     <value>Times New Roman, 9pt</value>
@@ -6217,7 +6271,7 @@
     <value>SettingsGroup</value>
   </data>
   <data name="&gt;&gt;Add_bot_settings.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>8</value>
   </data>
   <data name="BtnSaveSettings.Location" type="System.Drawing.Point, System.Drawing">
     <value>170, 304</value>
@@ -6241,7 +6295,7 @@
     <value>SettingsGroup</value>
   </data>
   <data name="&gt;&gt;BtnSaveSettings.ZOrder" xml:space="preserve">
-    <value>7</value>
+    <value>9</value>
   </data>
   <data name="ID_Group_text.Location" type="System.Drawing.Point, System.Drawing">
     <value>169, 241</value>
@@ -6262,7 +6316,7 @@
     <value>SettingsGroup</value>
   </data>
   <data name="&gt;&gt;ID_Group_text.ZOrder" xml:space="preserve">
-    <value>8</value>
+    <value>10</value>
   </data>
   <data name="label7.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -6289,7 +6343,7 @@
     <value>SettingsGroup</value>
   </data>
   <data name="&gt;&gt;label7.ZOrder" xml:space="preserve">
-    <value>9</value>
+    <value>11</value>
   </data>
   <data name="SettingsGroup.Font" type="System.Drawing.Font, System.Drawing">
     <value>Times New Roman, 12pt</value>
@@ -6316,7 +6370,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;SettingsGroup.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>0</value>
   </data>
   <data name="pictureBox2.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Bottom, Left, Right</value>
@@ -10585,7 +10639,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;pictureBox2.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>3</value>
   </data>
   <metadata name="Authorization.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
@@ -10797,7 +10851,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;Authorization.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>2</value>
   </data>
   <data name="Registr_group.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>None</value>
@@ -11033,7 +11087,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;Registr_group.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>1</value>
   </data>
   <data name="Buy_Window.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>None</value>
@@ -11172,7 +11226,7 @@ Content Verst
     <value>$this</value>
   </data>
   <data name="&gt;&gt;Buy_Window.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>4</value>
   </data>
   <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
@@ -12248,12 +12302,6 @@ Content Verst
   <data name="&gt;&gt;BtnReturn.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewButtonColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;openFileDialog.Name" xml:space="preserve">
-    <value>openFileDialog</value>
-  </data>
-  <data name="&gt;&gt;openFileDialog.Type" xml:space="preserve">
-    <value>System.Windows.Forms.OpenFileDialog, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="&gt;&gt;ID.Name" xml:space="preserve">
     <value>ID</value>
   </data>
@@ -12319,6 +12367,12 @@ Content Verst
   </data>
   <data name="&gt;&gt;DeleteButton.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewButtonColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;openFileDialog.Name" xml:space="preserve">
+    <value>openFileDialog</value>
+  </data>
+  <data name="&gt;&gt;openFileDialog.Type" xml:space="preserve">
+    <value>System.Windows.Forms.OpenFileDialog, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;$this.Name" xml:space="preserve">
     <value>MyForm</value>

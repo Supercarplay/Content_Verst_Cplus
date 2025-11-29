@@ -9,13 +9,14 @@ using namespace System;
 System::Void Project::MyForm::BTNAuthorization_Click(System::Object^ sender, System::EventArgs^ e) {
 	String^ login = Authorization_Login->Text->Trim();
 	String^ password = Authorization_Password->Text->Trim();
+	
 
 	if (String::IsNullOrWhiteSpace(login) || String::IsNullOrWhiteSpace(password) || (login == "Логин" && password == "Пароль")) {
 		MessageBox::Show("Введите логин и пароль.", "Ошибка авторизации", MessageBoxButtons::OK, MessageBoxIcon::Warning);
 		return;
 	}
 	try {
-		String^ query = "SELECT [ID], [has_purchased] FROM Login WHERE [Name_Users] = @Login AND [Password_Users] = @Password";
+		String^ query = "SELECT [ID], [has_purchased], [Telegram_ID] FROM Login WHERE [Name_Users] = @Login AND [Password_Users] = @Password";
 		SqlCommand^ cmd = gcnew SqlCommand(query, DBconnection);
 		cmd->Parameters->AddWithValue("@Login", login);
 		cmd->Parameters->AddWithValue("@Password", password);
@@ -23,6 +24,13 @@ System::Void Project::MyForm::BTNAuthorization_Click(System::Object^ sender, Sys
 		if (reader->Read()) {
 			currentUserId = safe_cast<int>(reader["ID"]);
 			bool hasPurchased = Convert::ToBoolean(reader["has_purchased"]);
+
+			if (reader["Telegram_ID"] == DBNull::Value) {
+				currentTelegramID = Nullable<int>();
+			}
+			else {
+				currentTelegramID = safe_cast<int>(reader["Telegram_ID"]);
+			}
 			reader->Close();
 
 			Authorization->Visible = false;
@@ -44,6 +52,12 @@ System::Void Project::MyForm::BTNAuthorization_Click(System::Object^ sender, Sys
 				BtnArchive->Visible = false;
 				ID_Group_text->Enabled = false;
 				Add_bot_settings->Enabled = false;	
+			}
+			
+			if (currentTelegramID.HasValue) {
+				Text_LinkTG->Text = "Аккаунт привязан";
+			}else{
+				Text_LinkTG->Text = "Аккаунт не привязан";
 			}
 		}
 		else {
