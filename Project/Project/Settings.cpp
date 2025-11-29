@@ -22,7 +22,8 @@ System::Void Project::MyForm::LoadSettings() {
 			ID_Group_text->Text = "";
 		}
 
-		String^ querySettings = "SELECT [Visible_Data], [Visible_Name], [Visible_About], [Visible_Text], [Visible_Scences], [Visible_Media] "
+		String^ querySettings = "SELECT [Visible_Data], [Visible_Name], [Visible_About], [Visible_Text], [Visible_Scences],"
+			"[Visible_Media], [has_Approved] "
 			"FROM UserSettings WHERE [ID_Users] = @ID";
 		SqlCommand^ cmdSettings = gcnew SqlCommand(querySettings, DBconnection);
 		cmdSettings->Parameters->AddWithValue("@ID", currentUserId.Value);
@@ -45,12 +46,20 @@ System::Void Project::MyForm::LoadSettings() {
 			Archive_Scencens->Visible = Convert::ToBoolean(reader["Visible_Scences"]);
 			Archive_ViewMedia->Visible = Convert::ToBoolean(reader["Visible_Media"]);
 
+			//Согласование постов
+			CheckApproved->Visible = Convert::ToBoolean(reader["has_Approved"]);
+			checkApprovedEdit->Visible = Convert::ToBoolean(reader["has_Approved"]);
+
+			//Отображение в настройках
 			CheckVisibleColums->SetItemChecked(0, Convert::ToBoolean(reader["Visible_Data"]));
 			CheckVisibleColums->SetItemChecked(1, Convert::ToBoolean(reader["Visible_Name"]));
 			CheckVisibleColums->SetItemChecked(2, Convert::ToBoolean(reader["Visible_About"]));
 			CheckVisibleColums->SetItemChecked(3, Convert::ToBoolean(reader["Visible_Text"]));
 			CheckVisibleColums->SetItemChecked(4, Convert::ToBoolean(reader["Visible_Scences"]));
 			CheckVisibleColums->SetItemChecked(5, Convert::ToBoolean(reader["Visible_Media"]));
+
+			checkedApproved->SetItemChecked(0, Convert::ToBoolean(reader["has_Approved"]));
+
 		}
 		else {
 			Date_post->Visible = true;
@@ -121,16 +130,17 @@ System::Void Project::MyForm::BtnSaveSettings_Click(System::Object^ sender, Syst
 				"[Visible_About] = @Visible_About, "
 				"[Visible_Text] = @Visible_Text, "
 				"[Visible_Scences] = @Visible_Scences, "
-				"[Visible_Media] = @Visible_Media "
+				"[Visible_Media] = @Visible_Media, "
+				"[has_Approved] = @has_Approved "
 				"WHERE [ID_Users] = @UserID";
 		}
 		else {
 			//	Создаём новую запись
 			visibilityQuery = "INSERT INTO UserSettings ("
 				"[ID_Users], [Visible_Data], [Visible_Name], [Visible_About], "
-				"[Visible_Text], [Visible_Scences], [Visible_Media]) "
+				"[Visible_Text], [Visible_Scences], [Visible_Media], [[has_Approved]) "
 				"VALUES (@UserID, @Visible_Data, @Visible_Name, @Visible_About, "
-				"@Visible_Text, @Visible_Scences, @Visible_Media)";
+				"@Visible_Text, @Visible_Scences, @Visible_Media, @has_Approved)";
 		}
 
 		SqlCommand^ VisibleCmd = gcnew SqlCommand(visibilityQuery, DBconnection);
@@ -141,6 +151,7 @@ System::Void Project::MyForm::BtnSaveSettings_Click(System::Object^ sender, Syst
 		VisibleCmd->Parameters->AddWithValue("@Visible_Text", CheckVisibleColums->GetItemChecked(3));
 		VisibleCmd->Parameters->AddWithValue("@Visible_Scences", CheckVisibleColums->GetItemChecked(4));
 		VisibleCmd->Parameters->AddWithValue("@Visible_Media", CheckVisibleColums->GetItemChecked(5));
+		VisibleCmd->Parameters->AddWithValue("@has_Approved", checkedApproved->GetItemChecked(0));
 
 		VisibleCmd->ExecuteNonQuery();
 

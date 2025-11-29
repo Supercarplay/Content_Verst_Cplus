@@ -32,12 +32,12 @@ System::Void Project::MyForm::MyForm_Load(System::Object^ sender, System::EventA
 	String^ query;
 	SqlCommand^ command;
 	if (IsAdminUser()) {
-		query = "SELECT [ID], [Date_post], [name_post], [About_post], [Text_post], [Scencens_post], [ViewMedia_post], [Files] "
+		query = "SELECT [ID], [Date_post], [name_post], [About_post], [Text_post], [Scencens_post], [ViewMedia_post], [Files], [Approved] "
 			"FROM TablePost WHERE [Published] = 0 ORDER BY [Date_post]";
 		command = gcnew SqlCommand(query, DBconnection);
 	}
 	else {
-		query = "SELECT [ID], [Date_post], [name_post], [About_post], [Text_post], [Scencens_post], [ViewMedia_post], [Files] "
+		query = "SELECT [ID], [Date_post], [name_post], [About_post], [Text_post], [Scencens_post], [ViewMedia_post], [Files], [Approved] "
 			"FROM TablePost WHERE [Published] = 0 AND [Users_ID] = @UserID ORDER BY [Date_post]";
 		command = gcnew SqlCommand(query, DBconnection);
 		if (currentUserId.HasValue) {
@@ -61,6 +61,8 @@ System::Void Project::MyForm::MyForm_Load(System::Object^ sender, System::EventA
 	Scencens_post->DataPropertyName = "Scencens_post";
 	ViewMedia_post->DataPropertyName = "ViewMedia_post";
 	Files_post->DataPropertyName = "Files";
+	IsAprroved->DataPropertyName = "Approved";
+
 	Table_post->AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode::Fill;
 	Table_post->DefaultCellStyle->WrapMode = DataGridViewTriState::True;
 	Table_post->AutoSizeRowsMode = DataGridViewAutoSizeRowsMode::AllCells;
@@ -94,12 +96,12 @@ System::Void Project::MyForm::LoadArchiveData() {
 	String^ query;
 	SqlCommand^ command;
 	if (IsAdminUser()) {
-		query = "SELECT [ID], [Date_post], [name_post], [About_post], [Text_post], [Scencens_post], [ViewMedia_post], [Files] "
+		query = "SELECT [ID], [Date_post], [name_post], [About_post], [Text_post], [Scencens_post], [ViewMedia_post], [Files], [Approved] "
 			"FROM TablePost WHERE [Published] = 1 ORDER BY [Date_post]";
 		command = gcnew SqlCommand(query, DBconnection);
 	}
 	else {
-		query = "SELECT [ID], [Date_post], [name_post], [About_post], [Text_post], [Scencens_post], [ViewMedia_post], [Files] "
+		query = "SELECT [ID], [Date_post], [name_post], [About_post], [Text_post], [Scencens_post], [ViewMedia_post], [Files], [Approved] "
 			"FROM TablePost WHERE [Published] = 1 AND [Users_ID] = @UserID ORDER BY [Date_post]";
 		command = gcnew SqlCommand(query, DBconnection);
 		if (currentUserId.HasValue) {
@@ -122,6 +124,7 @@ System::Void Project::MyForm::LoadArchiveData() {
 	Archive_Scencens->DataPropertyName = "Scencens_post";
 	Archive_ViewMedia->DataPropertyName = "ViewMedia_post";
 	Archive_post->DataPropertyName = "Files";
+	Archive_IsAprroved->DataPropertyName = "Aprroved";
 
 	Archive_Table->AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode::Fill;
 	Archive_Table->DefaultCellStyle->WrapMode = DataGridViewTriState::True;
@@ -184,8 +187,8 @@ System::Void Project::MyForm::button1_Click(System::Object^ sender, System::Even
 
 System::Void Project::MyForm::Save_button_Click(System::Object^ sender, System::EventArgs^ e) {
 	try {
-		String^ insertQuery = "INSERT INTO TablePost ([Users_ID], [Date_post], [name_post], [About_post], [Text_post], [Scencens_post], [ViewMedia_post], [Files]) "
-			"VALUES (@Users_ID, @Date_post, @name_post, @About_post, @Text_post, @Scencens_post, @ViewMedia_post, @Files)";
+		String^ insertQuery = "INSERT INTO TablePost ([Users_ID], [Date_post], [name_post], [About_post], [Text_post], [Scencens_post], [ViewMedia_post], [Files], [Approved]) "
+			"VALUES (@Users_ID, @Date_post, @name_post, @About_post, @Text_post, @Scencens_post, @ViewMedia_post, @Files, @Approved)";
 
 		SqlCommand^ cmd = gcnew SqlCommand(insertQuery, DBconnection);
 		if (currentUserId.HasValue) {
@@ -238,6 +241,9 @@ System::Void Project::MyForm::Save_button_Click(System::Object^ sender, System::
 			: static_cast<Object^>(DBNull::Value);
 		cmd->Parameters->AddWithValue("@Files", filesValue);
 
+		bool approvedValue = CheckApproved->GetItemChecked(0);
+		cmd->Parameters->AddWithValue("@Approved", approvedValue);
+
 		int rowsAffected = cmd->ExecuteNonQuery();
 		
 		MyForm_Load(sender, e);
@@ -280,7 +286,8 @@ System::Void Project::MyForm::Save_editbutton_Click(System::Object^ sender, Syst
 				"[Scencens_post] = @Scencens_post, " +
 				"[ViewMedia_post] = @ViewMedia_post, " +
 				"[Files] = @Files, " +
-				"[Published] = 0 " +
+				"[Published] = 0, " +
+				"[Approved] = @Approved " +
 				"WHERE [ID] = @ID";
 		}
 		else {
@@ -291,7 +298,8 @@ System::Void Project::MyForm::Save_editbutton_Click(System::Object^ sender, Syst
 				"[Text_post] = @Text_post, " +
 				"[Scencens_post] = @Scencens_post, " +
 				"[ViewMedia_post] = @ViewMedia_post, " +
-				"[Files] = @Files " +
+				"[Files] = @Files, " +
+				"[Approved] = @Approved " +
 				"WHERE [ID] = @ID";
 		}
 
@@ -345,6 +353,8 @@ System::Void Project::MyForm::Save_editbutton_Click(System::Object^ sender, Syst
 			? safe_cast<Object^>(selectedFileForEditPost)
 			: static_cast<Object^>(DBNull::Value);
 		cmd->Parameters->AddWithValue("@Files", filesValue);
+		bool approvedValue = checkApprovedEdit->GetItemChecked(0);
+		cmd->Parameters->AddWithValue("@Approved", approvedValue);
 		cmd->Parameters->AddWithValue("@ID", currentEditPostID);
 
 		int rowsAffected = cmd->ExecuteNonQuery();
