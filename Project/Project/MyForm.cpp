@@ -79,9 +79,9 @@ System::Void Project::MyForm::MyForm_Load(System::Object^ sender, System::EventA
 System::Void Project::MyForm::LoadArchiveData() {
 	Archive_Table->AutoGenerateColumns = false;
 	Archive_Data->AutoSizeMode = DataGridViewAutoSizeColumnMode::None;
-	Archive_Data->Width = 100;
+	Archive_Data->Width = 75;
 	Archive_ViewMedia->AutoSizeMode = DataGridViewAutoSizeColumnMode::None;
-	Archive_ViewMedia->Width = 100;
+	Archive_ViewMedia->Width = 60;
 	BtnReturn->AutoSizeMode = DataGridViewAutoSizeColumnMode::None;
 	BtnReturn->Width = 50;
 	BtnReturn->UseColumnTextForButtonValue = true;
@@ -172,6 +172,7 @@ System::Void Project::MyForm::button1_Click(System::Object^ sender, System::Even
 		Table_post->Enabled = false;
 		BtnArchive->Enabled = false;
 		Btnsettings->Enabled = false;
+		CheckApproved->SetItemChecked(0, false);
 	}
 	else {
 		Panel_New_post->Visible = false;
@@ -182,6 +183,7 @@ System::Void Project::MyForm::button1_Click(System::Object^ sender, System::Even
 		Table_post->Enabled = true;
 		BtnArchive->Enabled = true;
 		Btnsettings->Enabled = true;
+		CheckApproved->SetItemChecked(0, false);
 	}
 }
 
@@ -440,4 +442,4 @@ System::Void Project::MyForm::DeleteEditFiles_Click(System::Object^ sender, Syst
 		src = nullptr;
 		fileName = nullptr;
 		selectedFileForEditPost = nullptr;
-	}
+}
