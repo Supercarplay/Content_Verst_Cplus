@@ -42,6 +42,8 @@ System::Void Project::MyForm::BTNAuthorization_Click(System::Object^ sender, Sys
 				Archive_Table->Enabled = false;
 				BtnArchive->Enabled = false;
 				BtnArchive->Visible = false;
+				ID_Group_text->Enabled = false;
+				Add_bot_settings->Enabled = false;	
 			}
 		}
 		else {

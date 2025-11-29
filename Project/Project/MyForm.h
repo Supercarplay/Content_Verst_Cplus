@@ -136,6 +136,12 @@ private: System::Windows::Forms::DataGridViewLinkColumn^ ViewMedia_post;
 private: System::Windows::Forms::DataGridViewTextBoxColumn^ Files_post;
 private: System::Windows::Forms::DataGridViewButtonColumn^ EditButton;
 private: System::Windows::Forms::DataGridViewButtonColumn^ DeleteButton;
+private: System::Windows::Forms::Label^ label12;
+private: System::Windows::Forms::Label^ label9;
+private: System::Windows::Forms::CheckedListBox^ checkedBoxSettings;
+private: System::Windows::Forms::Label^ label14;
+private: System::Windows::Forms::Label^ label13;
+
 
 
 
@@ -261,12 +267,12 @@ private: System::Windows::Forms::DataGridViewButtonColumn^ DeleteButton;
 		void InitializeComponent(void)
 		{
 			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(MyForm::typeid));
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle1 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle2 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle3 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle4 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle5 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle6 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle7 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle8 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle9 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle10 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle11 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle12 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
 			this->button_New_post = (gcnew System::Windows::Forms::Button());
 			this->Name_new_post = (gcnew System::Windows::Forms::Label());
 			this->Textbox_Name_new_post = (gcnew System::Windows::Forms::TextBox());
@@ -318,11 +324,26 @@ private: System::Windows::Forms::DataGridViewButtonColumn^ DeleteButton;
 			this->Archive_post = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->BtnReturn = (gcnew System::Windows::Forms::DataGridViewButtonColumn());
 			this->Table_post = (gcnew System::Windows::Forms::DataGridView());
+			this->ID = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->Date_post = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->name_post = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->About_post = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->Text_post = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->Scencens_post = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->ViewMedia_post = (gcnew System::Windows::Forms::DataGridViewLinkColumn());
+			this->Files_post = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->EditButton = (gcnew System::Windows::Forms::DataGridViewButtonColumn());
+			this->DeleteButton = (gcnew System::Windows::Forms::DataGridViewButtonColumn());
 			this->Btnsettings = (gcnew System::Windows::Forms::Button());
 			this->pictureBox1 = (gcnew System::Windows::Forms::PictureBox());
 			this->BtnArchive = (gcnew System::Windows::Forms::Button());
 			this->openFileDialog = (gcnew System::Windows::Forms::OpenFileDialog());
 			this->SettingsGroup = (gcnew System::Windows::Forms::GroupBox());
+			this->label14 = (gcnew System::Windows::Forms::Label());
+			this->label13 = (gcnew System::Windows::Forms::Label());
+			this->checkedBoxSettings = (gcnew System::Windows::Forms::CheckedListBox());
+			this->label12 = (gcnew System::Windows::Forms::Label());
+			this->label9 = (gcnew System::Windows::Forms::Label());
 			this->CheckVisibleColums = (gcnew System::Windows::Forms::CheckedListBox());
 			this->Add_bot_settings = (gcnew System::Windows::Forms::Button());
 			this->BtnSaveSettings = (gcnew System::Windows::Forms::Button());
@@ -349,16 +370,6 @@ private: System::Windows::Forms::DataGridViewButtonColumn^ DeleteButton;
 			this->BTN_Buy = (gcnew System::Windows::Forms::Button());
 			this->label11 = (gcnew System::Windows::Forms::Label());
 			this->Hello_User = (gcnew System::Windows::Forms::Label());
-			this->ID = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
-			this->Date_post = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
-			this->name_post = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
-			this->About_post = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
-			this->Text_post = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
-			this->Scencens_post = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
-			this->ViewMedia_post = (gcnew System::Windows::Forms::DataGridViewLinkColumn());
-			this->Files_post = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
-			this->EditButton = (gcnew System::Windows::Forms::DataGridViewButtonColumn());
-			this->DeleteButton = (gcnew System::Windows::Forms::DataGridViewButtonColumn());
 			this->Panel_New_post->SuspendLayout();
 			this->Edit_post->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->Archive_Table))->BeginInit();
@@ -721,38 +732,38 @@ private: System::Windows::Forms::DataGridViewButtonColumn^ DeleteButton;
 			this->Archive_Table->BackgroundColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
 				static_cast<System::Int32>(static_cast<System::Byte>(67)), static_cast<System::Int32>(static_cast<System::Byte>(93)));
 			this->Archive_Table->BorderStyle = System::Windows::Forms::BorderStyle::None;
-			dataGridViewCellStyle1->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleCenter;
-			dataGridViewCellStyle1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
+			dataGridViewCellStyle7->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleCenter;
+			dataGridViewCellStyle7->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
 				static_cast<System::Int32>(static_cast<System::Byte>(71)));
-			dataGridViewCellStyle1->Font = (gcnew System::Drawing::Font(L"Times New Roman", 9.75F));
-			dataGridViewCellStyle1->ForeColor = System::Drawing::Color::White;
-			dataGridViewCellStyle1->Padding = System::Windows::Forms::Padding(5);
-			dataGridViewCellStyle1->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+			dataGridViewCellStyle7->Font = (gcnew System::Drawing::Font(L"Times New Roman", 9.75F));
+			dataGridViewCellStyle7->ForeColor = System::Drawing::Color::White;
+			dataGridViewCellStyle7->Padding = System::Windows::Forms::Padding(5);
+			dataGridViewCellStyle7->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
 				static_cast<System::Int32>(static_cast<System::Byte>(33)), static_cast<System::Int32>(static_cast<System::Byte>(71)));
-			dataGridViewCellStyle1->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
-			dataGridViewCellStyle1->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
-			this->Archive_Table->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+			dataGridViewCellStyle7->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle7->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
+			this->Archive_Table->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
 			this->Archive_Table->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::DisableResizing;
 			this->Archive_Table->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(9) {
 				this->Archive_ID,
 					this->Archive_Data, this->Archive_Name, this->Archive_About, this->Archive_Text, this->Archive_Scencens, this->Archive_ViewMedia,
 					this->Archive_post, this->BtnReturn
 			});
-			dataGridViewCellStyle2->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-			dataGridViewCellStyle2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
+			dataGridViewCellStyle8->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+			dataGridViewCellStyle8->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
 				static_cast<System::Int32>(static_cast<System::Byte>(71)));
-			dataGridViewCellStyle2->Font = (gcnew System::Drawing::Font(L"Times New Roman", 9.75F));
-			dataGridViewCellStyle2->ForeColor = System::Drawing::Color::White;
-			dataGridViewCellStyle2->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+			dataGridViewCellStyle8->Font = (gcnew System::Drawing::Font(L"Times New Roman", 9.75F));
+			dataGridViewCellStyle8->ForeColor = System::Drawing::Color::White;
+			dataGridViewCellStyle8->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
 				static_cast<System::Int32>(static_cast<System::Byte>(33)), static_cast<System::Int32>(static_cast<System::Byte>(71)));
-			dataGridViewCellStyle2->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
-			dataGridViewCellStyle2->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
-			this->Archive_Table->DefaultCellStyle = dataGridViewCellStyle2;
+			dataGridViewCellStyle8->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle8->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
+			this->Archive_Table->DefaultCellStyle = dataGridViewCellStyle8;
 			this->Archive_Table->GridColor = System::Drawing::Color::Black;
 			this->Archive_Table->Name = L"Archive_Table";
 			this->Archive_Table->ReadOnly = true;
-			dataGridViewCellStyle3->Font = (gcnew System::Drawing::Font(L"Times New Roman", 10));
-			this->Archive_Table->RowsDefaultCellStyle = dataGridViewCellStyle3;
+			dataGridViewCellStyle9->Font = (gcnew System::Drawing::Font(L"Times New Roman", 10));
+			this->Archive_Table->RowsDefaultCellStyle = dataGridViewCellStyle9;
 			this->Archive_Table->CellContentClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &MyForm::Archive_Table_CellContentClick);
 			// 
 			// Archive_ID
@@ -830,39 +841,111 @@ private: System::Windows::Forms::DataGridViewButtonColumn^ DeleteButton;
 			this->Table_post->BackgroundColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(67)),
 				static_cast<System::Int32>(static_cast<System::Byte>(93)));
 			this->Table_post->BorderStyle = System::Windows::Forms::BorderStyle::None;
-			dataGridViewCellStyle4->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleCenter;
-			dataGridViewCellStyle4->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
+			dataGridViewCellStyle10->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleCenter;
+			dataGridViewCellStyle10->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
 				static_cast<System::Int32>(static_cast<System::Byte>(71)));
-			dataGridViewCellStyle4->Font = (gcnew System::Drawing::Font(L"Times New Roman", 9.75F));
-			dataGridViewCellStyle4->ForeColor = System::Drawing::Color::White;
-			dataGridViewCellStyle4->Padding = System::Windows::Forms::Padding(5);
-			dataGridViewCellStyle4->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+			dataGridViewCellStyle10->Font = (gcnew System::Drawing::Font(L"Times New Roman", 9.75F));
+			dataGridViewCellStyle10->ForeColor = System::Drawing::Color::White;
+			dataGridViewCellStyle10->Padding = System::Windows::Forms::Padding(5);
+			dataGridViewCellStyle10->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
 				static_cast<System::Int32>(static_cast<System::Byte>(33)), static_cast<System::Int32>(static_cast<System::Byte>(71)));
-			dataGridViewCellStyle4->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
-			dataGridViewCellStyle4->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
-			this->Table_post->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
+			dataGridViewCellStyle10->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle10->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
+			this->Table_post->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle10;
 			this->Table_post->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::DisableResizing;
 			this->Table_post->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(10) {
 				this->ID, this->Date_post,
 					this->name_post, this->About_post, this->Text_post, this->Scencens_post, this->ViewMedia_post, this->Files_post, this->EditButton,
 					this->DeleteButton
 			});
-			dataGridViewCellStyle5->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-			dataGridViewCellStyle5->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
+			dataGridViewCellStyle11->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+			dataGridViewCellStyle11->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
 				static_cast<System::Int32>(static_cast<System::Byte>(71)));
-			dataGridViewCellStyle5->Font = (gcnew System::Drawing::Font(L"Times New Roman", 9.75F));
-			dataGridViewCellStyle5->ForeColor = System::Drawing::Color::White;
-			dataGridViewCellStyle5->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+			dataGridViewCellStyle11->Font = (gcnew System::Drawing::Font(L"Times New Roman", 9.75F));
+			dataGridViewCellStyle11->ForeColor = System::Drawing::Color::White;
+			dataGridViewCellStyle11->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
 				static_cast<System::Int32>(static_cast<System::Byte>(33)), static_cast<System::Int32>(static_cast<System::Byte>(71)));
-			dataGridViewCellStyle5->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
-			dataGridViewCellStyle5->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
-			this->Table_post->DefaultCellStyle = dataGridViewCellStyle5;
+			dataGridViewCellStyle11->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle11->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
+			this->Table_post->DefaultCellStyle = dataGridViewCellStyle11;
 			this->Table_post->GridColor = System::Drawing::Color::Black;
 			this->Table_post->Name = L"Table_post";
 			this->Table_post->ReadOnly = true;
-			dataGridViewCellStyle6->Font = (gcnew System::Drawing::Font(L"Times New Roman", 10));
-			this->Table_post->RowsDefaultCellStyle = dataGridViewCellStyle6;
+			dataGridViewCellStyle12->Font = (gcnew System::Drawing::Font(L"Times New Roman", 10));
+			this->Table_post->RowsDefaultCellStyle = dataGridViewCellStyle12;
 			this->Table_post->CellContentClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &MyForm::Table_post_CellContentClick);
+			// 
+			// ID
+			// 
+			resources->ApplyResources(this->ID, L"ID");
+			this->ID->Name = L"ID";
+			this->ID->ReadOnly = true;
+			// 
+			// Date_post
+			// 
+			resources->ApplyResources(this->Date_post, L"Date_post");
+			this->Date_post->Name = L"Date_post";
+			this->Date_post->ReadOnly = true;
+			this->Date_post->Resizable = System::Windows::Forms::DataGridViewTriState::False;
+			// 
+			// name_post
+			// 
+			resources->ApplyResources(this->name_post, L"name_post");
+			this->name_post->Name = L"name_post";
+			this->name_post->ReadOnly = true;
+			this->name_post->Resizable = System::Windows::Forms::DataGridViewTriState::False;
+			// 
+			// About_post
+			// 
+			resources->ApplyResources(this->About_post, L"About_post");
+			this->About_post->Name = L"About_post";
+			this->About_post->ReadOnly = true;
+			this->About_post->Resizable = System::Windows::Forms::DataGridViewTriState::False;
+			// 
+			// Text_post
+			// 
+			resources->ApplyResources(this->Text_post, L"Text_post");
+			this->Text_post->Name = L"Text_post";
+			this->Text_post->ReadOnly = true;
+			this->Text_post->Resizable = System::Windows::Forms::DataGridViewTriState::False;
+			// 
+			// Scencens_post
+			// 
+			resources->ApplyResources(this->Scencens_post, L"Scencens_post");
+			this->Scencens_post->Name = L"Scencens_post";
+			this->Scencens_post->ReadOnly = true;
+			this->Scencens_post->Resizable = System::Windows::Forms::DataGridViewTriState::False;
+			// 
+			// ViewMedia_post
+			// 
+			this->ViewMedia_post->ActiveLinkColor = System::Drawing::Color::RosyBrown;
+			resources->ApplyResources(this->ViewMedia_post, L"ViewMedia_post");
+			this->ViewMedia_post->LinkColor = System::Drawing::Color::White;
+			this->ViewMedia_post->Name = L"ViewMedia_post";
+			this->ViewMedia_post->ReadOnly = true;
+			this->ViewMedia_post->Resizable = System::Windows::Forms::DataGridViewTriState::False;
+			this->ViewMedia_post->SortMode = System::Windows::Forms::DataGridViewColumnSortMode::Automatic;
+			this->ViewMedia_post->VisitedLinkColor = System::Drawing::Color::White;
+			// 
+			// Files_post
+			// 
+			resources->ApplyResources(this->Files_post, L"Files_post");
+			this->Files_post->Name = L"Files_post";
+			this->Files_post->ReadOnly = true;
+			// 
+			// EditButton
+			// 
+			resources->ApplyResources(this->EditButton, L"EditButton");
+			this->EditButton->Name = L"EditButton";
+			this->EditButton->ReadOnly = true;
+			this->EditButton->Resizable = System::Windows::Forms::DataGridViewTriState::False;
+			// 
+			// DeleteButton
+			// 
+			resources->ApplyResources(this->DeleteButton, L"DeleteButton");
+			this->DeleteButton->Name = L"DeleteButton";
+			this->DeleteButton->ReadOnly = true;
+			this->DeleteButton->Resizable = System::Windows::Forms::DataGridViewTriState::False;
 			// 
 			// Btnsettings
 			// 
@@ -895,6 +978,11 @@ private: System::Windows::Forms::DataGridViewButtonColumn^ DeleteButton;
 			resources->ApplyResources(this->SettingsGroup, L"SettingsGroup");
 			this->SettingsGroup->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(67)),
 				static_cast<System::Int32>(static_cast<System::Byte>(93)));
+			this->SettingsGroup->Controls->Add(this->label14);
+			this->SettingsGroup->Controls->Add(this->label13);
+			this->SettingsGroup->Controls->Add(this->checkedBoxSettings);
+			this->SettingsGroup->Controls->Add(this->label12);
+			this->SettingsGroup->Controls->Add(this->label9);
 			this->SettingsGroup->Controls->Add(this->CheckVisibleColums);
 			this->SettingsGroup->Controls->Add(this->Add_bot_settings);
 			this->SettingsGroup->Controls->Add(this->BtnSaveSettings);
@@ -903,6 +991,36 @@ private: System::Windows::Forms::DataGridViewButtonColumn^ DeleteButton;
 			this->SettingsGroup->ForeColor = System::Drawing::Color::White;
 			this->SettingsGroup->Name = L"SettingsGroup";
 			this->SettingsGroup->TabStop = false;
+			// 
+			// label14
+			// 
+			resources->ApplyResources(this->label14, L"label14");
+			this->label14->Name = L"label14";
+			// 
+			// label13
+			// 
+			resources->ApplyResources(this->label13, L"label13");
+			this->label13->Name = L"label13";
+			// 
+			// checkedBoxSettings
+			// 
+			this->checkedBoxSettings->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+				static_cast<System::Int32>(static_cast<System::Byte>(67)), static_cast<System::Int32>(static_cast<System::Byte>(93)));
+			this->checkedBoxSettings->BorderStyle = System::Windows::Forms::BorderStyle::None;
+			this->checkedBoxSettings->ForeColor = System::Drawing::Color::White;
+			this->checkedBoxSettings->Items->AddRange(gcnew cli::array< System::Object^  >(1) { resources->GetString(L"checkedBoxSettings.Items") });
+			resources->ApplyResources(this->checkedBoxSettings, L"checkedBoxSettings");
+			this->checkedBoxSettings->Name = L"checkedBoxSettings";
+			// 
+			// label12
+			// 
+			resources->ApplyResources(this->label12, L"label12");
+			this->label12->Name = L"label12";
+			// 
+			// label9
+			// 
+			resources->ApplyResources(this->label9, L"label9");
+			this->label9->Name = L"label9";
 			// 
 			// CheckVisibleColums
 			// 
@@ -1123,90 +1241,18 @@ private: System::Windows::Forms::DataGridViewButtonColumn^ DeleteButton;
 			resources->ApplyResources(this->Hello_User, L"Hello_User");
 			this->Hello_User->Name = L"Hello_User";
 			// 
-			// ID
-			// 
-			resources->ApplyResources(this->ID, L"ID");
-			this->ID->Name = L"ID";
-			this->ID->ReadOnly = true;
-			// 
-			// Date_post
-			// 
-			resources->ApplyResources(this->Date_post, L"Date_post");
-			this->Date_post->Name = L"Date_post";
-			this->Date_post->ReadOnly = true;
-			this->Date_post->Resizable = System::Windows::Forms::DataGridViewTriState::False;
-			// 
-			// name_post
-			// 
-			resources->ApplyResources(this->name_post, L"name_post");
-			this->name_post->Name = L"name_post";
-			this->name_post->ReadOnly = true;
-			this->name_post->Resizable = System::Windows::Forms::DataGridViewTriState::False;
-			// 
-			// About_post
-			// 
-			resources->ApplyResources(this->About_post, L"About_post");
-			this->About_post->Name = L"About_post";
-			this->About_post->ReadOnly = true;
-			this->About_post->Resizable = System::Windows::Forms::DataGridViewTriState::False;
-			// 
-			// Text_post
-			// 
-			resources->ApplyResources(this->Text_post, L"Text_post");
-			this->Text_post->Name = L"Text_post";
-			this->Text_post->ReadOnly = true;
-			this->Text_post->Resizable = System::Windows::Forms::DataGridViewTriState::False;
-			// 
-			// Scencens_post
-			// 
-			resources->ApplyResources(this->Scencens_post, L"Scencens_post");
-			this->Scencens_post->Name = L"Scencens_post";
-			this->Scencens_post->ReadOnly = true;
-			this->Scencens_post->Resizable = System::Windows::Forms::DataGridViewTriState::False;
-			// 
-			// ViewMedia_post
-			// 
-			this->ViewMedia_post->ActiveLinkColor = System::Drawing::Color::RosyBrown;
-			resources->ApplyResources(this->ViewMedia_post, L"ViewMedia_post");
-			this->ViewMedia_post->LinkColor = System::Drawing::Color::White;
-			this->ViewMedia_post->Name = L"ViewMedia_post";
-			this->ViewMedia_post->ReadOnly = true;
-			this->ViewMedia_post->Resizable = System::Windows::Forms::DataGridViewTriState::False;
-			this->ViewMedia_post->SortMode = System::Windows::Forms::DataGridViewColumnSortMode::Automatic;
-			this->ViewMedia_post->VisitedLinkColor = System::Drawing::Color::White;
-			// 
-			// Files_post
-			// 
-			resources->ApplyResources(this->Files_post, L"Files_post");
-			this->Files_post->Name = L"Files_post";
-			this->Files_post->ReadOnly = true;
-			// 
-			// EditButton
-			// 
-			resources->ApplyResources(this->EditButton, L"EditButton");
-			this->EditButton->Name = L"EditButton";
-			this->EditButton->ReadOnly = true;
-			this->EditButton->Resizable = System::Windows::Forms::DataGridViewTriState::False;
-			// 
-			// DeleteButton
-			// 
-			resources->ApplyResources(this->DeleteButton, L"DeleteButton");
-			this->DeleteButton->Name = L"DeleteButton";
-			this->DeleteButton->ReadOnly = true;
-			this->DeleteButton->Resizable = System::Windows::Forms::DataGridViewTriState::False;
-			// 
 			// MyForm
 			// 
 			resources->ApplyResources(this, L"$this");
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
 				static_cast<System::Int32>(static_cast<System::Byte>(71)));
-			this->Controls->Add(this->SettingsGroup);
-			this->Controls->Add(this->Btnsettings);
 			this->Controls->Add(this->Registr_group);
 			this->Controls->Add(this->Authorization);
 			this->Controls->Add(this->pictureBox2);
 			this->Controls->Add(this->Buy_Window);
+			this->Controls->Add(this->SettingsGroup);
+			this->Controls->Add(this->Btnsettings);
 			this->Controls->Add(this->Edit_post);
 			this->Controls->Add(this->Panel_New_post);
 			this->Controls->Add(this->BtnArchive);
@@ -1238,6 +1284,5 @@ private: System::Windows::Forms::DataGridViewButtonColumn^ DeleteButton;
 			this->PerformLayout();
 
 		}
-	
 	};
 }
