@@ -13,6 +13,7 @@ System::Void Project::MyForm::OnRefreshTimerTick(System::Object^ sender, System:
 		}
 		SyncDirectories(localDir, serverDir);
 		MyForm_Load(sender, e);
+		LoadSettings();
 	}
 }
 

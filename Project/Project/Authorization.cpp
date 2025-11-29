@@ -24,13 +24,6 @@ System::Void Project::MyForm::BTNAuthorization_Click(System::Object^ sender, Sys
 		if (reader->Read()) {
 			currentUserId = safe_cast<int>(reader["ID"]);
 			bool hasPurchased = Convert::ToBoolean(reader["has_purchased"]);
-
-			if (reader["Telegram_ID"] == DBNull::Value) {
-				currentTelegramID = Nullable<int>();
-			}
-			else {
-				currentTelegramID = safe_cast<int>(reader["Telegram_ID"]);
-			}
 			reader->Close();
 
 			Authorization->Visible = false;

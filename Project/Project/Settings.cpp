@@ -11,16 +11,42 @@ System::Void Project::MyForm::LoadSettings() {
 		return;
 	}
 	try {
-		String^ queryID = "SELECT [ID_Group] FROM Login WHERE [ID] = @ID";
+		String^ queryID = "SELECT [ID_Group], [Telegram_ID] FROM Login WHERE [ID] = @ID";
 		SqlCommand^ cmd = gcnew SqlCommand(queryID, DBconnection);
 		cmd->Parameters->AddWithValue("@ID", currentUserId.Value);
-		Object^ result = cmd->ExecuteScalar();
-		if (result != nullptr && result != DBNull::Value) {
-			ID_Group_text->Text = safe_cast<String^>(result);
+		SqlDataReader^ reader = cmd->ExecuteReader();
+
+		if (reader->Read()) {
+			// Обработка ID_Group
+			if (reader["ID_Group"] != DBNull::Value) {
+				ID_Group_text->Text = reader["ID_Group"]->ToString();
+			}
+			else {
+				ID_Group_text->Text = "";
+			}
+
+			// Обработка Telegram_ID
+			if (reader["Telegram_ID"] == DBNull::Value) {
+				currentTelegramID = Nullable<int>();
+			}
+			else {
+				currentTelegramID = safe_cast<int>(reader["Telegram_ID"]);
+			}
+
+			if (currentTelegramID.HasValue) {
+				Text_LinkTG->Text = "Аккаунт привязан";
+			}
+			else {
+				Text_LinkTG->Text = "Аккаунт не привязан";
+			}
 		}
 		else {
+			// Пользователь не найден
 			ID_Group_text->Text = "";
+			currentTelegramID = Nullable<int>();
+			Text_LinkTG->Text = "Аккаунт не найден";
 		}
+		reader->Close();
 
 		String^ querySettings = "SELECT [Visible_Data], [Visible_Name], [Visible_About], [Visible_Text], [Visible_Scences],"
 			"[Visible_Media], [has_Approved] "
@@ -28,37 +54,37 @@ System::Void Project::MyForm::LoadSettings() {
 		SqlCommand^ cmdSettings = gcnew SqlCommand(querySettings, DBconnection);
 		cmdSettings->Parameters->AddWithValue("@ID", currentUserId.Value);
 
-		SqlDataReader^ reader = cmdSettings->ExecuteReader();
-		if (reader->Read()) {
+		SqlDataReader^ readerSettings = cmdSettings->ExecuteReader();
+		if (readerSettings->Read()) {
 			//Основная таблица
-			Date_post->Visible = Convert::ToBoolean(reader["Visible_Data"]);
-			name_post->Visible = Convert::ToBoolean(reader["Visible_Name"]);
-			About_post->Visible = Convert::ToBoolean(reader["Visible_About"]);
-			Text_post->Visible = Convert::ToBoolean(reader["Visible_Text"]);
-			Scencens_post->Visible = Convert::ToBoolean(reader["Visible_Scences"]);
-			ViewMedia_post->Visible = Convert::ToBoolean(reader["Visible_Media"]);
+			Date_post->Visible = Convert::ToBoolean(readerSettings["Visible_Data"]);
+			name_post->Visible = Convert::ToBoolean(readerSettings["Visible_Name"]);
+			About_post->Visible = Convert::ToBoolean(readerSettings["Visible_About"]);
+			Text_post->Visible = Convert::ToBoolean(readerSettings["Visible_Text"]);
+			Scencens_post->Visible = Convert::ToBoolean(readerSettings["Visible_Scences"]);
+			ViewMedia_post->Visible = Convert::ToBoolean(readerSettings["Visible_Media"]);
 
 			//Архив таблица
-			Archive_Data->Visible = Convert::ToBoolean(reader["Visible_Data"]);
-			Archive_Name->Visible = Convert::ToBoolean(reader["Visible_Name"]);
-			Archive_About->Visible = Convert::ToBoolean(reader["Visible_About"]);
-			Archive_Text->Visible = Convert::ToBoolean(reader["Visible_Text"]);
-			Archive_Scencens->Visible = Convert::ToBoolean(reader["Visible_Scences"]);
-			Archive_ViewMedia->Visible = Convert::ToBoolean(reader["Visible_Media"]);
+			Archive_Data->Visible = Convert::ToBoolean(readerSettings["Visible_Data"]);
+			Archive_Name->Visible = Convert::ToBoolean(readerSettings["Visible_Name"]);
+			Archive_About->Visible = Convert::ToBoolean(readerSettings["Visible_About"]);
+			Archive_Text->Visible = Convert::ToBoolean(readerSettings["Visible_Text"]);
+			Archive_Scencens->Visible = Convert::ToBoolean(readerSettings["Visible_Scences"]);
+			Archive_ViewMedia->Visible = Convert::ToBoolean(readerSettings["Visible_Media"]);
 
 			//Согласование постов
-			CheckApproved->Visible = Convert::ToBoolean(reader["has_Approved"]);
-			checkApprovedEdit->Visible = Convert::ToBoolean(reader["has_Approved"]);
+			CheckApproved->Visible = Convert::ToBoolean(readerSettings["has_Approved"]);
+			checkApprovedEdit->Visible = Convert::ToBoolean(readerSettings["has_Approved"]);
 
 			//Отображение в настройках
-			CheckVisibleColums->SetItemChecked(0, Convert::ToBoolean(reader["Visible_Data"]));
-			CheckVisibleColums->SetItemChecked(1, Convert::ToBoolean(reader["Visible_Name"]));
-			CheckVisibleColums->SetItemChecked(2, Convert::ToBoolean(reader["Visible_About"]));
-			CheckVisibleColums->SetItemChecked(3, Convert::ToBoolean(reader["Visible_Text"]));
-			CheckVisibleColums->SetItemChecked(4, Convert::ToBoolean(reader["Visible_Scences"]));
-			CheckVisibleColums->SetItemChecked(5, Convert::ToBoolean(reader["Visible_Media"]));
+			CheckVisibleColums->SetItemChecked(0, Convert::ToBoolean(readerSettings["Visible_Data"]));
+			CheckVisibleColums->SetItemChecked(1, Convert::ToBoolean(readerSettings["Visible_Name"]));
+			CheckVisibleColums->SetItemChecked(2, Convert::ToBoolean(readerSettings["Visible_About"]));
+			CheckVisibleColums->SetItemChecked(3, Convert::ToBoolean(readerSettings["Visible_Text"]));
+			CheckVisibleColums->SetItemChecked(4, Convert::ToBoolean(readerSettings["Visible_Scences"]));
+			CheckVisibleColums->SetItemChecked(5, Convert::ToBoolean(readerSettings["Visible_Media"]));
 
-			checkedApproved->SetItemChecked(0, Convert::ToBoolean(reader["has_Approved"]));
+			checkedApproved->SetItemChecked(0, Convert::ToBoolean(readerSettings["has_Approved"]));
 
 		}
 		else {
@@ -76,7 +102,7 @@ System::Void Project::MyForm::LoadSettings() {
 			Archive_Scencens->Visible = true;
 			Archive_ViewMedia->Visible = true;
 		}
-		reader->Close();
+		readerSettings->Close();
 	}
 	catch (Exception^ ex) {
 		MessageBox::Show("Ошибка загрузки настроек:\n" + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
