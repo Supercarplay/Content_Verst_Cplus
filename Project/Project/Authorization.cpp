@@ -16,7 +16,8 @@ System::Void Project::MyForm::BTNAuthorization_Click(System::Object^ sender, Sys
 		return;
 	}
 	try {
-		String^ query = "SELECT [ID], [has_purchased], [Telegram_ID] FROM Login WHERE [Name_Users] = @Login AND [Password_Users] = @Password";
+		String^ query = "SELECT [ID], [has_purchased], [Telegram_ID] FROM Login WHERE [Name_Users] = @Login COLLATE Cyrillic_General_CS_AS " 
+						"AND[Password_Users] = @Password COLLATE Cyrillic_General_CS_AS";
 		SqlCommand^ cmd = gcnew SqlCommand(query, DBconnection);
 		cmd->Parameters->AddWithValue("@Login", login);
 		cmd->Parameters->AddWithValue("@Password", password);
@@ -114,10 +115,10 @@ System::Void Project::MyForm::Btn_registr_Click(System::Object^ sender, System::
 		if (newUserIdObj != nullptr && newUserIdObj != DBNull::Value) {
 			int newUserId = safe_cast<int>(newUserIdObj);
 
-			String^ insertSettingsQuery = "INSERT INTO UserSettings ("
-				"[ID_Users], [Visible_Data], [Visible_Name], [Visible_About], "
-				"[Visible_Text], [Visible_Scences], [Visible_Media], [has_Approved]) "
-				"VALUES (@ID_Users, 1, 1, 1, 1, 1, 1, 0)";
+			String^ insertSettingsQuery =	"INSERT INTO UserSettings ("
+											"[ID_Users], [Visible_Data], [Visible_Name], [Visible_About], "
+											"[Visible_Text], [Visible_Scences], [Visible_Media], [has_Approved]) "
+											"VALUES (@ID_Users, 1, 1, 1, 1, 1, 1, 0)";
 
 			SqlCommand^ settingsCmd = gcnew SqlCommand(insertSettingsQuery, DBconnection);
 			settingsCmd->Parameters->AddWithValue("@ID_Users", newUserId);
