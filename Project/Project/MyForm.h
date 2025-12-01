@@ -34,6 +34,7 @@ namespace Project {
 		bool isEditingFromArchive = false;
 		String^ fileName;
 		String^ src;
+		bool Settings = false;
 	private:
 		String^ localDir = System::IO::Path::Combine(Application::StartupPath, "FilePost");
 		String^ serverDir = "\\\\192.168.0.179\\SharedPostFiles";
@@ -79,29 +80,9 @@ namespace Project {
 	private: System::Windows::Forms::LinkLabel^ linkEditFile;
 	private: System::Windows::Forms::Button^ BtnEditFile;
 	private: System::Windows::Forms::GroupBox^ SettingsGroup;
-
 	private: System::Windows::Forms::TextBox^ ID_Group_text;
 	private: System::Windows::Forms::Button^ BtnSaveSettings;
 	private: System::Windows::Forms::DataGridView^ Archive_Table;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 	private: System::Windows::Forms::PictureBox^ pictureBox2;
 	private: System::Windows::Forms::GroupBox^ Authorization;
 	private: System::Windows::Forms::Label^ label8;
@@ -155,10 +136,9 @@ namespace Project {
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ IsAprroved;
 	private: System::Windows::Forms::DataGridViewButtonColumn^ EditButton;
 	private: System::Windows::Forms::DataGridViewButtonColumn^ DeleteButton;
-private: System::Windows::Forms::Label^ Text_LinkTG;
-
-private: System::Windows::Forms::Button^ BtnLinkTG;
-
+	private: System::Windows::Forms::Label^ Text_LinkTG;
+	private: System::Windows::Forms::Button^ BtnLinkTG;
+	private: System::Windows::Forms::TextBox^ repeatWord;
 	private: System::Windows::Forms::Button^ DeleteEditFiles;
 	private:
 		System::Boolean IsAdminUser();
@@ -212,6 +192,10 @@ private: System::Windows::Forms::Button^ BtnLinkTG;
 		System::Void BtnLinkTG_Click(System::Object^ sender, System::EventArgs^ e);
 		System::Void ID_Group_text_Enter(System::Object^ sender, System::EventArgs^ e);
 		System::Void ID_Group_text_Leave(System::Object^ sender, System::EventArgs^ e);
+		System::Void repeatWord_Enter(System::Object^ sender, System::EventArgs^ e);
+		System::Void repeatWord_Leave(System::Object^ sender, System::EventArgs^ e);
+		System::Void CheckVisibleColums_MouseUp(System::Object^ sender, System::Windows::Forms::MouseEventArgs^ e);
+		System::Void checkedApproved_MouseUp(System::Object^ sender, System::Windows::Forms::MouseEventArgs^ e);
 	public:
 		MyForm(void)
 		{
@@ -359,6 +343,7 @@ private: System::Windows::Forms::Button^ BtnLinkTG;
 			this->BtnArchive = (gcnew System::Windows::Forms::Button());
 			this->openFileDialog = (gcnew System::Windows::Forms::OpenFileDialog());
 			this->SettingsGroup = (gcnew System::Windows::Forms::GroupBox());
+			this->repeatWord = (gcnew System::Windows::Forms::TextBox());
 			this->Text_LinkTG = (gcnew System::Windows::Forms::Label());
 			this->BtnLinkTG = (gcnew System::Windows::Forms::Button());
 			this->label14 = (gcnew System::Windows::Forms::Label());
@@ -1034,6 +1019,7 @@ private: System::Windows::Forms::Button^ BtnLinkTG;
 			resources->ApplyResources(this->SettingsGroup, L"SettingsGroup");
 			this->SettingsGroup->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(67)),
 				static_cast<System::Int32>(static_cast<System::Byte>(93)));
+			this->SettingsGroup->Controls->Add(this->repeatWord);
 			this->SettingsGroup->Controls->Add(this->Text_LinkTG);
 			this->SettingsGroup->Controls->Add(this->BtnLinkTG);
 			this->SettingsGroup->Controls->Add(this->label14);
@@ -1048,6 +1034,14 @@ private: System::Windows::Forms::Button^ BtnLinkTG;
 			this->SettingsGroup->ForeColor = System::Drawing::Color::White;
 			this->SettingsGroup->Name = L"SettingsGroup";
 			this->SettingsGroup->TabStop = false;
+			// 
+			// repeatWord
+			// 
+			resources->ApplyResources(this->repeatWord, L"repeatWord");
+			this->repeatWord->ForeColor = System::Drawing::Color::Gray;
+			this->repeatWord->Name = L"repeatWord";
+			this->repeatWord->Enter += gcnew System::EventHandler(this, &MyForm::repeatWord_Enter);
+			this->repeatWord->Leave += gcnew System::EventHandler(this, &MyForm::repeatWord_Leave);
 			// 
 			// Text_LinkTG
 			// 
@@ -1081,6 +1075,8 @@ private: System::Windows::Forms::Button^ BtnLinkTG;
 			this->checkedApproved->Items->AddRange(gcnew cli::array< System::Object^  >(1) { resources->GetString(L"checkedApproved.Items") });
 			resources->ApplyResources(this->checkedApproved, L"checkedApproved");
 			this->checkedApproved->Name = L"checkedApproved";
+			this->checkedApproved->SelectionMode = System::Windows::Forms::SelectionMode::None;
+			this->checkedApproved->MouseUp += gcnew System::Windows::Forms::MouseEventHandler(this, &MyForm::checkedApproved_MouseUp);
 			// 
 			// label12
 			// 
@@ -1105,6 +1101,8 @@ private: System::Windows::Forms::Button^ BtnLinkTG;
 			});
 			resources->ApplyResources(this->CheckVisibleColums, L"CheckVisibleColums");
 			this->CheckVisibleColums->Name = L"CheckVisibleColums";
+			this->CheckVisibleColums->SelectionMode = System::Windows::Forms::SelectionMode::None;
+			this->CheckVisibleColums->MouseUp += gcnew System::Windows::Forms::MouseEventHandler(this, &MyForm::CheckVisibleColums_MouseUp);
 			// 
 			// Add_bot_settings
 			// 
@@ -1125,7 +1123,7 @@ private: System::Windows::Forms::Button^ BtnLinkTG;
 			// ID_Group_text
 			// 
 			resources->ApplyResources(this->ID_Group_text, L"ID_Group_text");
-			this->ID_Group_text->ForeColor = System::Drawing::Color::Gray;
+			this->ID_Group_text->ForeColor = System::Drawing::Color::Black;
 			this->ID_Group_text->Name = L"ID_Group_text";
 			this->ID_Group_text->Enter += gcnew System::EventHandler(this, &MyForm::ID_Group_text_Enter);
 			this->ID_Group_text->Leave += gcnew System::EventHandler(this, &MyForm::ID_Group_text_Leave);
@@ -1352,6 +1350,5 @@ private: System::Windows::Forms::Button^ BtnLinkTG;
 			this->PerformLayout();
 
 		}
-	
-};
+	};
 }

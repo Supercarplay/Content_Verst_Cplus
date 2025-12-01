@@ -118,17 +118,31 @@ System::Void Project::MyForm::btn_Show_repeat_Password_MouseLeave(System::Object
 
 //	Настройки
 System::Void Project::MyForm::ID_Group_text_Enter(System::Object^ sender, System::EventArgs^ e) {
-	String^ password = registr_password->Text->Trim();
-	if (password == "Введите ID телеграм-канала") {
-		registr_password->Text = "";
-		registr_password->ForeColor = System::Drawing::Color::Black;
+	String^ stroke = ID_Group_text->Text->Trim();
+	if (stroke == "Введите ID телеграм-канала") {
+		ID_Group_text->Text = "";
+		ID_Group_text->ForeColor = System::Drawing::Color::Black;
 	}
 }
 System::Void Project::MyForm::ID_Group_text_Leave(System::Object^ sender, System::EventArgs^ e) {
 	String^ stroke = ID_Group_text->Text->Trim();
-	ID_Group_text->UseSystemPasswordChar = true;
-	if (stroke == "Введите ID телеграм-канала") {
-		ID_Group_text->Text = "";
-		ID_Group_text->ForeColor = System::Drawing::Color::Black;
+	if (String::IsNullOrWhiteSpace(stroke)) {
+		ID_Group_text->Text = "Введите ID телеграм-канала";
+		ID_Group_text->ForeColor = System::Drawing::Color::Gray;
+	}
+}
+
+System::Void Project::MyForm::repeatWord_Enter(System::Object^ sender, System::EventArgs^ e) {
+	String^ stroke = repeatWord->Text->Trim();
+	if (stroke == "Введите постоянную конечную фразу") {
+		repeatWord->Text = "";
+		repeatWord->ForeColor = System::Drawing::Color::Black;
+	}
+}
+System::Void Project::MyForm::repeatWord_Leave(System::Object^ sender, System::EventArgs^ e) {
+	String^ stroke = repeatWord->Text->Trim();
+	if (String::IsNullOrWhiteSpace(stroke)) {
+		repeatWord->Text = "Введите постоянную конечную фразу";
+		repeatWord->ForeColor = System::Drawing::Color::Gray;
 	}
 }

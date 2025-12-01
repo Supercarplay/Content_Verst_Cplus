@@ -6006,6 +6006,36 @@
   <data name="SettingsGroup.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>None</value>
   </data>
+  <data name="repeatWord.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Times New Roman, 10pt</value>
+  </data>
+  <data name="repeatWord.Location" type="System.Drawing.Point, System.Drawing">
+    <value>240, 88</value>
+  </data>
+  <data name="repeatWord.Multiline" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="repeatWord.Size" type="System.Drawing.Size, System.Drawing">
+    <value>235, 69</value>
+  </data>
+  <data name="repeatWord.TabIndex" type="System.Int32, mscorlib">
+    <value>13</value>
+  </data>
+  <data name="repeatWord.Text" xml:space="preserve">
+    <value>Введите постоянную конечную фразу</value>
+  </data>
+  <data name="&gt;&gt;repeatWord.Name" xml:space="preserve">
+    <value>repeatWord</value>
+  </data>
+  <data name="&gt;&gt;repeatWord.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;repeatWord.Parent" xml:space="preserve">
+    <value>SettingsGroup</value>
+  </data>
+  <data name="&gt;&gt;repeatWord.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
   <data name="Text_LinkTG.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -6013,7 +6043,7 @@
     <value>Times New Roman, 10pt</value>
   </data>
   <data name="Text_LinkTG.Location" type="System.Drawing.Point, System.Drawing">
-    <value>289, 196</value>
+    <value>289, 194</value>
   </data>
   <data name="Text_LinkTG.Size" type="System.Drawing.Size, System.Drawing">
     <value>128, 16</value>
@@ -6034,13 +6064,13 @@
     <value>SettingsGroup</value>
   </data>
   <data name="&gt;&gt;Text_LinkTG.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>1</value>
   </data>
   <data name="BtnLinkTG.Location" type="System.Drawing.Point, System.Drawing">
-    <value>233, 165</value>
+    <value>240, 165</value>
   </data>
   <data name="BtnLinkTG.Size" type="System.Drawing.Size, System.Drawing">
-    <value>242, 29</value>
+    <value>235, 29</value>
   </data>
   <data name="BtnLinkTG.TabIndex" type="System.Int32, mscorlib">
     <value>11</value>
@@ -6058,7 +6088,7 @@
     <value>SettingsGroup</value>
   </data>
   <data name="&gt;&gt;BtnLinkTG.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>2</value>
   </data>
   <data name="label14.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -6088,7 +6118,7 @@
     <value>SettingsGroup</value>
   </data>
   <data name="&gt;&gt;label14.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>3</value>
   </data>
   <data name="label13.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -6121,7 +6151,7 @@
     <value>SettingsGroup</value>
   </data>
   <data name="&gt;&gt;label13.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>4</value>
   </data>
   <data name="checkedApproved.Items" xml:space="preserve">
     <value>Включить согласование постов</value>
@@ -6145,7 +6175,7 @@
     <value>SettingsGroup</value>
   </data>
   <data name="&gt;&gt;checkedApproved.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>5</value>
   </data>
   <data name="label12.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -6178,7 +6208,7 @@
     <value>SettingsGroup</value>
   </data>
   <data name="&gt;&gt;label12.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>6</value>
   </data>
   <data name="label9.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -6205,7 +6235,7 @@
     <value>SettingsGroup</value>
   </data>
   <data name="&gt;&gt;label9.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>7</value>
   </data>
   <data name="CheckVisibleColums.Items" xml:space="preserve">
     <value>Дата</value>
@@ -6244,7 +6274,7 @@
     <value>SettingsGroup</value>
   </data>
   <data name="&gt;&gt;CheckVisibleColums.ZOrder" xml:space="preserve">
-    <value>7</value>
+    <value>8</value>
   </data>
   <data name="Add_bot_settings.Font" type="System.Drawing.Font, System.Drawing">
     <value>Times New Roman, 9pt</value>
@@ -6271,7 +6301,7 @@
     <value>SettingsGroup</value>
   </data>
   <data name="&gt;&gt;Add_bot_settings.ZOrder" xml:space="preserve">
-    <value>8</value>
+    <value>9</value>
   </data>
   <data name="BtnSaveSettings.Location" type="System.Drawing.Point, System.Drawing">
     <value>169, 304</value>
@@ -6295,7 +6325,7 @@
     <value>SettingsGroup</value>
   </data>
   <data name="&gt;&gt;BtnSaveSettings.ZOrder" xml:space="preserve">
-    <value>9</value>
+    <value>10</value>
   </data>
   <data name="ID_Group_text.Font" type="System.Drawing.Font, System.Drawing">
     <value>Times New Roman, 11pt</value>
@@ -6322,7 +6352,7 @@
     <value>SettingsGroup</value>
   </data>
   <data name="&gt;&gt;ID_Group_text.ZOrder" xml:space="preserve">
-    <value>10</value>
+    <value>11</value>
   </data>
   <data name="SettingsGroup.Font" type="System.Drawing.Font, System.Drawing">
     <value>Times New Roman, 12pt</value>
