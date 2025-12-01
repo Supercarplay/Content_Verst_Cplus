@@ -52,7 +52,6 @@ System::Void Project::MyForm::btn_Show_Password_MouseLeave(System::Object^ sende
 }
 
 //Окно регистрация
-
 System::Void Project::MyForm::registr_Login_Enter(System::Object^ sender, System::EventArgs^ e) {
 	String^ login = registr_Login->Text->Trim();
 
@@ -114,5 +113,22 @@ System::Void Project::MyForm::btn_Show_repeat_Password_MouseLeave(System::Object
 	}
 	else {
 		registr_password_repeat->UseSystemPasswordChar = true;
+	}
+}
+
+//	Настройки
+System::Void Project::MyForm::ID_Group_text_Enter(System::Object^ sender, System::EventArgs^ e) {
+	String^ password = registr_password->Text->Trim();
+	if (password == "Введите ID телеграм-канала") {
+		registr_password->Text = "";
+		registr_password->ForeColor = System::Drawing::Color::Black;
+	}
+}
+System::Void Project::MyForm::ID_Group_text_Leave(System::Object^ sender, System::EventArgs^ e) {
+	String^ stroke = ID_Group_text->Text->Trim();
+	ID_Group_text->UseSystemPasswordChar = true;
+	if (stroke == "Введите ID телеграм-канала") {
+		ID_Group_text->Text = "";
+		ID_Group_text->ForeColor = System::Drawing::Color::Black;
 	}
 }

@@ -79,7 +79,7 @@ namespace Project {
 	private: System::Windows::Forms::LinkLabel^ linkEditFile;
 	private: System::Windows::Forms::Button^ BtnEditFile;
 	private: System::Windows::Forms::GroupBox^ SettingsGroup;
-	private: System::Windows::Forms::Label^ label7;
+
 	private: System::Windows::Forms::TextBox^ ID_Group_text;
 	private: System::Windows::Forms::Button^ BtnSaveSettings;
 	private: System::Windows::Forms::DataGridView^ Archive_Table;
@@ -210,6 +210,8 @@ private: System::Windows::Forms::Button^ BtnLinkTG;
 		System::Void Btnsettings_Click(System::Object^ sender, System::EventArgs^ e);
 		System::Void BtnSaveSettings_Click(System::Object^ sender, System::EventArgs^ e);
 		System::Void BtnLinkTG_Click(System::Object^ sender, System::EventArgs^ e);
+		System::Void ID_Group_text_Enter(System::Object^ sender, System::EventArgs^ e);
+		System::Void ID_Group_text_Leave(System::Object^ sender, System::EventArgs^ e);
 	public:
 		MyForm(void)
 		{
@@ -357,6 +359,8 @@ private: System::Windows::Forms::Button^ BtnLinkTG;
 			this->BtnArchive = (gcnew System::Windows::Forms::Button());
 			this->openFileDialog = (gcnew System::Windows::Forms::OpenFileDialog());
 			this->SettingsGroup = (gcnew System::Windows::Forms::GroupBox());
+			this->Text_LinkTG = (gcnew System::Windows::Forms::Label());
+			this->BtnLinkTG = (gcnew System::Windows::Forms::Button());
 			this->label14 = (gcnew System::Windows::Forms::Label());
 			this->label13 = (gcnew System::Windows::Forms::Label());
 			this->checkedApproved = (gcnew System::Windows::Forms::CheckedListBox());
@@ -366,7 +370,6 @@ private: System::Windows::Forms::Button^ BtnLinkTG;
 			this->Add_bot_settings = (gcnew System::Windows::Forms::Button());
 			this->BtnSaveSettings = (gcnew System::Windows::Forms::Button());
 			this->ID_Group_text = (gcnew System::Windows::Forms::TextBox());
-			this->label7 = (gcnew System::Windows::Forms::Label());
 			this->pictureBox2 = (gcnew System::Windows::Forms::PictureBox());
 			this->Authorization = (gcnew System::Windows::Forms::GroupBox());
 			this->btn_Show_Password = (gcnew System::Windows::Forms::Button());
@@ -388,8 +391,6 @@ private: System::Windows::Forms::Button^ BtnLinkTG;
 			this->BTN_Buy = (gcnew System::Windows::Forms::Button());
 			this->label11 = (gcnew System::Windows::Forms::Label());
 			this->Hello_User = (gcnew System::Windows::Forms::Label());
-			this->BtnLinkTG = (gcnew System::Windows::Forms::Button());
-			this->Text_LinkTG = (gcnew System::Windows::Forms::Label());
 			this->Panel_New_post->SuspendLayout();
 			this->Edit_post->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->Archive_Table))->BeginInit();
@@ -1044,10 +1045,22 @@ private: System::Windows::Forms::Button^ BtnLinkTG;
 			this->SettingsGroup->Controls->Add(this->Add_bot_settings);
 			this->SettingsGroup->Controls->Add(this->BtnSaveSettings);
 			this->SettingsGroup->Controls->Add(this->ID_Group_text);
-			this->SettingsGroup->Controls->Add(this->label7);
 			this->SettingsGroup->ForeColor = System::Drawing::Color::White;
 			this->SettingsGroup->Name = L"SettingsGroup";
 			this->SettingsGroup->TabStop = false;
+			// 
+			// Text_LinkTG
+			// 
+			resources->ApplyResources(this->Text_LinkTG, L"Text_LinkTG");
+			this->Text_LinkTG->Name = L"Text_LinkTG";
+			// 
+			// BtnLinkTG
+			// 
+			this->BtnLinkTG->ForeColor = System::Drawing::Color::Black;
+			resources->ApplyResources(this->BtnLinkTG, L"BtnLinkTG");
+			this->BtnLinkTG->Name = L"BtnLinkTG";
+			this->BtnLinkTG->UseVisualStyleBackColor = true;
+			this->BtnLinkTG->Click += gcnew System::EventHandler(this, &MyForm::BtnLinkTG_Click);
 			// 
 			// label14
 			// 
@@ -1112,12 +1125,10 @@ private: System::Windows::Forms::Button^ BtnLinkTG;
 			// ID_Group_text
 			// 
 			resources->ApplyResources(this->ID_Group_text, L"ID_Group_text");
+			this->ID_Group_text->ForeColor = System::Drawing::Color::Gray;
 			this->ID_Group_text->Name = L"ID_Group_text";
-			// 
-			// label7
-			// 
-			resources->ApplyResources(this->label7, L"label7");
-			this->label7->Name = L"label7";
+			this->ID_Group_text->Enter += gcnew System::EventHandler(this, &MyForm::ID_Group_text_Enter);
+			this->ID_Group_text->Leave += gcnew System::EventHandler(this, &MyForm::ID_Group_text_Leave);
 			// 
 			// pictureBox2
 			// 
@@ -1298,19 +1309,6 @@ private: System::Windows::Forms::Button^ BtnLinkTG;
 			resources->ApplyResources(this->Hello_User, L"Hello_User");
 			this->Hello_User->Name = L"Hello_User";
 			// 
-			// BtnLinkTG
-			// 
-			this->BtnLinkTG->ForeColor = System::Drawing::Color::Black;
-			resources->ApplyResources(this->BtnLinkTG, L"BtnLinkTG");
-			this->BtnLinkTG->Name = L"BtnLinkTG";
-			this->BtnLinkTG->UseVisualStyleBackColor = true;
-			this->BtnLinkTG->Click += gcnew System::EventHandler(this, &MyForm::BtnLinkTG_Click);
-			// 
-			// Text_LinkTG
-			// 
-			resources->ApplyResources(this->Text_LinkTG, L"Text_LinkTG");
-			this->Text_LinkTG->Name = L"Text_LinkTG";
-			// 
 			// MyForm
 			// 
 			resources->ApplyResources(this, L"$this");
@@ -1354,5 +1352,6 @@ private: System::Windows::Forms::Button^ BtnLinkTG;
 			this->PerformLayout();
 
 		}
-	};
+	
+};
 }
