@@ -3,6 +3,7 @@
 using namespace Project;
 using namespace System;
 
+//	Таймер
 System::Void Project::MyForm::OnRefreshTimerTick(System::Object^ sender, System::EventArgs^ e) {
 	if(pictureBox2->Visible==false){
 		try {
@@ -13,10 +14,11 @@ System::Void Project::MyForm::OnRefreshTimerTick(System::Object^ sender, System:
 		}
 		SyncDirectories(localDir, serverDir);
 		MyForm_Load(sender, e);
+		LoadSettings();
 	}
 }
 
-//Акаунт с правами Администатора
+//	Акаунт с правами Администатора
 System::Boolean Project::MyForm::IsAdminUser() {
 	if (!currentUserId.HasValue) return false;
 	try {

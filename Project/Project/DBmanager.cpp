@@ -83,6 +83,7 @@ System::Void Project::MyForm::Table_post_CellContentClick(System::Object^ sender
 		Object^ scencensObj = row->Cells["Scencens_post"]->Value;
 		Object^ mediaObj = row->Cells["ViewMedia_post"]->Value;
 		Object^ FileObj = row->Cells["Files_post"]->Value;
+		Object^ approvedObj = row->Cells["IsAprroved"]->Value;
 		HistoryFileEditPost = Convert::ToString(FileObj);
 
 		if (dateObj != nullptr && dateObj != DBNull::Value) {
@@ -123,6 +124,14 @@ System::Void Project::MyForm::Table_post_CellContentClick(System::Object^ sender
 			DeleteEditFiles->Visible = false;
 			DeleteEditFiles->Enabled = false;
 		}
+
+		
+		if (approvedObj != nullptr && approvedObj != DBNull::Value) {
+			bool isApproved = Convert::ToBoolean(approvedObj);
+			checkApprovedEdit->SetItemChecked(0, isApproved);
+		}
+		
+
 		if (Edit_post->Visible == false) {
 			Edit_post->Visible = true;
 			Table_post->Enabled = false;
@@ -217,6 +226,7 @@ System::Void Project::MyForm::Archive_Table_CellContentClick(System::Object^ sen
 		Object^ scencensObj = row->Cells["Archive_Scencens"]->Value;
 		Object^ mediaObj = row->Cells["Archive_ViewMedia"]->Value;
 		Object^ fileObj = row->Cells["Archive_post"]->Value;
+		Object^ approvedObj = row->Cells["Archive_IsAprroved"]->Value;
 
 		if (dateObj != nullptr && dateObj != DBNull::Value) {
 			DateTime postDateTime = safe_cast<DateTime>(dateObj);
@@ -255,6 +265,13 @@ System::Void Project::MyForm::Archive_Table_CellContentClick(System::Object^ sen
 			DeleteEditFiles->Visible = false;
 			DeleteEditFiles->Enabled = false;
 		}
+				
+		if (approvedObj != nullptr && approvedObj != DBNull::Value) {
+			bool isApproved = Convert::ToBoolean(approvedObj);
+			checkApprovedEdit->SetItemChecked(0, isApproved);
+		}
+		
+
 		Edit_post->Visible = true;
 		Table_post->Enabled = false;
 		Archive_Table->Enabled = false;

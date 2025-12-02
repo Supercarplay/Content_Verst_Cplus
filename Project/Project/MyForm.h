@@ -26,6 +26,7 @@ namespace Project {
 		SqlConnection^ DBconnection;
 		int currentEditPostID;
 		Nullable<int> currentUserId;
+		Nullable<int> currentTelegramID;
 		String^ selectedFileForNewPost;
 		String^ selectedFileForEditPost;
 		String^ HistoryFileNewPost;
@@ -33,6 +34,7 @@ namespace Project {
 		bool isEditingFromArchive = false;
 		String^ fileName;
 		String^ src;
+		bool Settings = false;
 	private:
 		String^ localDir = System::IO::Path::Combine(Application::StartupPath, "FilePost");
 		String^ serverDir = "\\\\192.168.0.179\\SharedPostFiles";
@@ -78,29 +80,9 @@ namespace Project {
 	private: System::Windows::Forms::LinkLabel^ linkEditFile;
 	private: System::Windows::Forms::Button^ BtnEditFile;
 	private: System::Windows::Forms::GroupBox^ SettingsGroup;
-	private: System::Windows::Forms::Label^ label7;
 	private: System::Windows::Forms::TextBox^ ID_Group_text;
 	private: System::Windows::Forms::Button^ BtnSaveSettings;
 	private: System::Windows::Forms::DataGridView^ Archive_Table;
-	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Archive_ID;
-	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Archive_Data;
-	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Archive_Name;
-	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Archive_About;
-	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Archive_Text;
-	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Archive_Scencens;
-	private: System::Windows::Forms::DataGridViewLinkColumn^ Archive_ViewMedia;
-	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Archive_post;
-	private: System::Windows::Forms::DataGridViewButtonColumn^ BtnReturn;
-	private: System::Windows::Forms::DataGridViewTextBoxColumn^ ID;
-	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Date_post;
-	private: System::Windows::Forms::DataGridViewTextBoxColumn^ name_post;
-	private: System::Windows::Forms::DataGridViewTextBoxColumn^ About_post;
-	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Text_post;
-	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Scencens_post;
-	private: System::Windows::Forms::DataGridViewLinkColumn^ ViewMedia_post;
-	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Files_post;
-	private: System::Windows::Forms::DataGridViewButtonColumn^ EditButton;
-	private: System::Windows::Forms::DataGridViewButtonColumn^ DeleteButton;
 	private: System::Windows::Forms::PictureBox^ pictureBox2;
 	private: System::Windows::Forms::GroupBox^ Authorization;
 	private: System::Windows::Forms::Label^ label8;
@@ -124,16 +106,46 @@ namespace Project {
 	private: System::Windows::Forms::Button^ BtnClose_buy_wind;
 	private: System::Windows::Forms::Button^ BTN_Buy;
 	private: System::Windows::Forms::Button^ DeleteFile;
-private: System::Windows::Forms::Label^ ReturnArchive;
-
-
+	private: System::Windows::Forms::Label^ ReturnArchive;
+	private: System::Windows::Forms::CheckedListBox^ CheckVisibleColums;
+	private: System::Windows::Forms::Label^ label12;
+	private: System::Windows::Forms::Label^ label9;
+	private: System::Windows::Forms::CheckedListBox^ checkedApproved;
+	private: System::Windows::Forms::Label^ label14;
+	private: System::Windows::Forms::Label^ label13;
+	private: System::Windows::Forms::CheckedListBox^ CheckApproved;
+	private: System::Windows::Forms::CheckedListBox^ checkApprovedEdit;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Archive_ID;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Archive_Data;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Archive_Name;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Archive_About;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Archive_Text;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Archive_Scencens;
+	private: System::Windows::Forms::DataGridViewLinkColumn^ Archive_ViewMedia;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Archive_post;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Archive_IsAprroved;
+	private: System::Windows::Forms::DataGridViewButtonColumn^ BtnReturn;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ ID;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Date_post;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ name_post;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ About_post;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Text_post;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Scencens_post;
+	private: System::Windows::Forms::DataGridViewLinkColumn^ ViewMedia_post;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Files_post;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ IsAprroved;
+	private: System::Windows::Forms::DataGridViewButtonColumn^ EditButton;
+	private: System::Windows::Forms::DataGridViewButtonColumn^ DeleteButton;
+	private: System::Windows::Forms::Label^ Text_LinkTG;
+	private: System::Windows::Forms::Button^ BtnLinkTG;
+	private: System::Windows::Forms::TextBox^ repeatWord;
 	private: System::Windows::Forms::Button^ DeleteEditFiles;
 	private:
 		System::Boolean IsAdminUser();
 		System::Void MyForm_Load(System::Object^ sender, System::EventArgs^ e);
 		System::Void LoadArchiveData();
 		System::Void CopyStyleToArchiveTable();
-		System::Void LoadGroupID();
+		System::Void LoadSettings();
 		System::Void button1_Click(System::Object^ sender, System::EventArgs^ e);
 		System::Void Save_button_Click(System::Object^ sender, System::EventArgs^ e);
 		System::Void Table_post_CellContentClick(System::Object^ sender, System::Windows::Forms::DataGridViewCellEventArgs^ e);
@@ -141,8 +153,6 @@ private: System::Windows::Forms::Label^ ReturnArchive;
 		System::Void Save_editbutton_Click(System::Object^ sender, System::EventArgs^ e);
 		System::Void BtnAddFiles_Click(System::Object^ sender, System::EventArgs^ e);
 		System::Void BtnEditFile_Click(System::Object^ sender, System::EventArgs^ e);
-		System::Void Btnsettings_Click(System::Object^ sender, System::EventArgs^ e);
-		System::Void BtnSaveSettings_Click(System::Object^ sender, System::EventArgs^ e);
 		System::Void MyForm_FormClosing(System::Object^ sender, System::Windows::Forms::FormClosingEventArgs^ e);
 		System::Void BtnArchive_Click(System::Object^ sender, System::EventArgs^ e);
 		System::Void BTNAuthorization_Click(System::Object^ sender, System::EventArgs^ e);
@@ -176,6 +186,16 @@ private: System::Windows::Forms::Label^ ReturnArchive;
 		//Удаление файлов
 		System::Void DeleteFile_Click(System::Object^ sender, System::EventArgs^ e);
 		System::Void DeleteEditFiles_Click(System::Object^ sender, System::EventArgs^ e);
+		//Настройки
+		System::Void Btnsettings_Click(System::Object^ sender, System::EventArgs^ e);
+		System::Void BtnSaveSettings_Click(System::Object^ sender, System::EventArgs^ e);
+		System::Void BtnLinkTG_Click(System::Object^ sender, System::EventArgs^ e);
+		System::Void ID_Group_text_Enter(System::Object^ sender, System::EventArgs^ e);
+		System::Void ID_Group_text_Leave(System::Object^ sender, System::EventArgs^ e);
+		System::Void repeatWord_Enter(System::Object^ sender, System::EventArgs^ e);
+		System::Void repeatWord_Leave(System::Object^ sender, System::EventArgs^ e);
+		System::Void CheckVisibleColums_MouseUp(System::Object^ sender, System::Windows::Forms::MouseEventArgs^ e);
+		System::Void checkedApproved_MouseUp(System::Object^ sender, System::Windows::Forms::MouseEventArgs^ e);
 	public:
 		MyForm(void)
 		{
@@ -272,10 +292,12 @@ private: System::Windows::Forms::Label^ ReturnArchive;
 			this->Generation_Continuity_new_post = (gcnew System::Windows::Forms::Button());
 			this->Save_button = (gcnew System::Windows::Forms::Button());
 			this->Panel_New_post = (gcnew System::Windows::Forms::GroupBox());
+			this->CheckApproved = (gcnew System::Windows::Forms::CheckedListBox());
 			this->DeleteFile = (gcnew System::Windows::Forms::Button());
 			this->linkFile = (gcnew System::Windows::Forms::LinkLabel());
 			this->BtnAddFiles = (gcnew System::Windows::Forms::Button());
 			this->Edit_post = (gcnew System::Windows::Forms::GroupBox());
+			this->checkApprovedEdit = (gcnew System::Windows::Forms::CheckedListBox());
 			this->ReturnArchive = (gcnew System::Windows::Forms::Label());
 			this->DeleteEditFiles = (gcnew System::Windows::Forms::Button());
 			this->linkEditFile = (gcnew System::Windows::Forms::LinkLabel());
@@ -302,6 +324,7 @@ private: System::Windows::Forms::Label^ ReturnArchive;
 			this->Archive_Scencens = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->Archive_ViewMedia = (gcnew System::Windows::Forms::DataGridViewLinkColumn());
 			this->Archive_post = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->Archive_IsAprroved = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->BtnReturn = (gcnew System::Windows::Forms::DataGridViewButtonColumn());
 			this->Table_post = (gcnew System::Windows::Forms::DataGridView());
 			this->ID = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
@@ -312,6 +335,7 @@ private: System::Windows::Forms::Label^ ReturnArchive;
 			this->Scencens_post = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->ViewMedia_post = (gcnew System::Windows::Forms::DataGridViewLinkColumn());
 			this->Files_post = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->IsAprroved = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->EditButton = (gcnew System::Windows::Forms::DataGridViewButtonColumn());
 			this->DeleteButton = (gcnew System::Windows::Forms::DataGridViewButtonColumn());
 			this->Btnsettings = (gcnew System::Windows::Forms::Button());
@@ -319,10 +343,18 @@ private: System::Windows::Forms::Label^ ReturnArchive;
 			this->BtnArchive = (gcnew System::Windows::Forms::Button());
 			this->openFileDialog = (gcnew System::Windows::Forms::OpenFileDialog());
 			this->SettingsGroup = (gcnew System::Windows::Forms::GroupBox());
+			this->repeatWord = (gcnew System::Windows::Forms::TextBox());
+			this->Text_LinkTG = (gcnew System::Windows::Forms::Label());
+			this->BtnLinkTG = (gcnew System::Windows::Forms::Button());
+			this->label14 = (gcnew System::Windows::Forms::Label());
+			this->label13 = (gcnew System::Windows::Forms::Label());
+			this->checkedApproved = (gcnew System::Windows::Forms::CheckedListBox());
+			this->label12 = (gcnew System::Windows::Forms::Label());
+			this->label9 = (gcnew System::Windows::Forms::Label());
+			this->CheckVisibleColums = (gcnew System::Windows::Forms::CheckedListBox());
 			this->Add_bot_settings = (gcnew System::Windows::Forms::Button());
 			this->BtnSaveSettings = (gcnew System::Windows::Forms::Button());
 			this->ID_Group_text = (gcnew System::Windows::Forms::TextBox());
-			this->label7 = (gcnew System::Windows::Forms::Label());
 			this->pictureBox2 = (gcnew System::Windows::Forms::PictureBox());
 			this->Authorization = (gcnew System::Windows::Forms::GroupBox());
 			this->btn_Show_Password = (gcnew System::Windows::Forms::Button());
@@ -495,6 +527,7 @@ private: System::Windows::Forms::Label^ ReturnArchive;
 			// Panel_New_post
 			// 
 			resources->ApplyResources(this->Panel_New_post, L"Panel_New_post");
+			this->Panel_New_post->Controls->Add(this->CheckApproved);
 			this->Panel_New_post->Controls->Add(this->DeleteFile);
 			this->Panel_New_post->Controls->Add(this->Save_button);
 			this->Panel_New_post->Controls->Add(this->Generation_Continuity_new_post);
@@ -518,6 +551,16 @@ private: System::Windows::Forms::Label^ ReturnArchive;
 			this->Panel_New_post->Name = L"Panel_New_post";
 			this->Panel_New_post->TabStop = false;
 			this->Panel_New_post->Tag = L"New_post";
+			// 
+			// CheckApproved
+			// 
+			this->CheckApproved->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
+				static_cast<System::Int32>(static_cast<System::Byte>(71)));
+			this->CheckApproved->BorderStyle = System::Windows::Forms::BorderStyle::None;
+			resources->ApplyResources(this->CheckApproved, L"CheckApproved");
+			this->CheckApproved->ForeColor = System::Drawing::Color::White;
+			this->CheckApproved->Items->AddRange(gcnew cli::array< System::Object^  >(1) { resources->GetString(L"CheckApproved.Items") });
+			this->CheckApproved->Name = L"CheckApproved";
 			// 
 			// DeleteFile
 			// 
@@ -546,6 +589,7 @@ private: System::Windows::Forms::Label^ ReturnArchive;
 			// Edit_post
 			// 
 			resources->ApplyResources(this->Edit_post, L"Edit_post");
+			this->Edit_post->Controls->Add(this->checkApprovedEdit);
 			this->Edit_post->Controls->Add(this->ReturnArchive);
 			this->Edit_post->Controls->Add(this->DeleteEditFiles);
 			this->Edit_post->Controls->Add(this->linkEditFile);
@@ -568,6 +612,17 @@ private: System::Windows::Forms::Label^ ReturnArchive;
 			this->Edit_post->Name = L"Edit_post";
 			this->Edit_post->TabStop = false;
 			this->Edit_post->Tag = L"Edit_post";
+			// 
+			// checkApprovedEdit
+			// 
+			this->checkApprovedEdit->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
+				static_cast<System::Int32>(static_cast<System::Byte>(71)));
+			this->checkApprovedEdit->BorderStyle = System::Windows::Forms::BorderStyle::None;
+			resources->ApplyResources(this->checkApprovedEdit, L"checkApprovedEdit");
+			this->checkApprovedEdit->ForeColor = System::Drawing::Color::White;
+			this->checkApprovedEdit->FormattingEnabled = true;
+			this->checkApprovedEdit->Items->AddRange(gcnew cli::array< System::Object^  >(1) { resources->GetString(L"checkApprovedEdit.Items") });
+			this->checkApprovedEdit->Name = L"checkApprovedEdit";
 			// 
 			// ReturnArchive
 			// 
@@ -718,10 +773,10 @@ private: System::Windows::Forms::Label^ ReturnArchive;
 			dataGridViewCellStyle1->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
 			this->Archive_Table->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
 			this->Archive_Table->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::DisableResizing;
-			this->Archive_Table->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(9) {
+			this->Archive_Table->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(10) {
 				this->Archive_ID,
 					this->Archive_Data, this->Archive_Name, this->Archive_About, this->Archive_Text, this->Archive_Scencens, this->Archive_ViewMedia,
-					this->Archive_post, this->BtnReturn
+					this->Archive_post, this->Archive_IsAprroved, this->BtnReturn
 			});
 			dataGridViewCellStyle2->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
 			dataGridViewCellStyle2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
@@ -799,6 +854,12 @@ private: System::Windows::Forms::Label^ ReturnArchive;
 			this->Archive_post->Name = L"Archive_post";
 			this->Archive_post->ReadOnly = true;
 			// 
+			// Archive_IsAprroved
+			// 
+			resources->ApplyResources(this->Archive_IsAprroved, L"Archive_IsAprroved");
+			this->Archive_IsAprroved->Name = L"Archive_IsAprroved";
+			this->Archive_IsAprroved->ReadOnly = true;
+			// 
 			// BtnReturn
 			// 
 			resources->ApplyResources(this->BtnReturn, L"BtnReturn");
@@ -827,10 +888,10 @@ private: System::Windows::Forms::Label^ ReturnArchive;
 			dataGridViewCellStyle4->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
 			this->Table_post->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
 			this->Table_post->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::DisableResizing;
-			this->Table_post->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(10) {
+			this->Table_post->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(11) {
 				this->ID, this->Date_post,
-					this->name_post, this->About_post, this->Text_post, this->Scencens_post, this->ViewMedia_post, this->Files_post, this->EditButton,
-					this->DeleteButton
+					this->name_post, this->About_post, this->Text_post, this->Scencens_post, this->ViewMedia_post, this->Files_post, this->IsAprroved,
+					this->EditButton, this->DeleteButton
 			});
 			dataGridViewCellStyle5->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
 			dataGridViewCellStyle5->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
@@ -907,6 +968,12 @@ private: System::Windows::Forms::Label^ ReturnArchive;
 			this->Files_post->Name = L"Files_post";
 			this->Files_post->ReadOnly = true;
 			// 
+			// IsAprroved
+			// 
+			resources->ApplyResources(this->IsAprroved, L"IsAprroved");
+			this->IsAprroved->Name = L"IsAprroved";
+			this->IsAprroved->ReadOnly = true;
+			// 
 			// EditButton
 			// 
 			resources->ApplyResources(this->EditButton, L"EditButton");
@@ -952,13 +1019,90 @@ private: System::Windows::Forms::Label^ ReturnArchive;
 			resources->ApplyResources(this->SettingsGroup, L"SettingsGroup");
 			this->SettingsGroup->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(67)),
 				static_cast<System::Int32>(static_cast<System::Byte>(93)));
+			this->SettingsGroup->Controls->Add(this->repeatWord);
+			this->SettingsGroup->Controls->Add(this->Text_LinkTG);
+			this->SettingsGroup->Controls->Add(this->BtnLinkTG);
+			this->SettingsGroup->Controls->Add(this->label14);
+			this->SettingsGroup->Controls->Add(this->label13);
+			this->SettingsGroup->Controls->Add(this->checkedApproved);
+			this->SettingsGroup->Controls->Add(this->label12);
+			this->SettingsGroup->Controls->Add(this->label9);
+			this->SettingsGroup->Controls->Add(this->CheckVisibleColums);
 			this->SettingsGroup->Controls->Add(this->Add_bot_settings);
 			this->SettingsGroup->Controls->Add(this->BtnSaveSettings);
 			this->SettingsGroup->Controls->Add(this->ID_Group_text);
-			this->SettingsGroup->Controls->Add(this->label7);
 			this->SettingsGroup->ForeColor = System::Drawing::Color::White;
 			this->SettingsGroup->Name = L"SettingsGroup";
 			this->SettingsGroup->TabStop = false;
+			// 
+			// repeatWord
+			// 
+			resources->ApplyResources(this->repeatWord, L"repeatWord");
+			this->repeatWord->ForeColor = System::Drawing::Color::Black;
+			this->repeatWord->Name = L"repeatWord";
+			this->repeatWord->Enter += gcnew System::EventHandler(this, &MyForm::repeatWord_Enter);
+			this->repeatWord->Leave += gcnew System::EventHandler(this, &MyForm::repeatWord_Leave);
+			// 
+			// Text_LinkTG
+			// 
+			resources->ApplyResources(this->Text_LinkTG, L"Text_LinkTG");
+			this->Text_LinkTG->Name = L"Text_LinkTG";
+			// 
+			// BtnLinkTG
+			// 
+			this->BtnLinkTG->ForeColor = System::Drawing::Color::Black;
+			resources->ApplyResources(this->BtnLinkTG, L"BtnLinkTG");
+			this->BtnLinkTG->Name = L"BtnLinkTG";
+			this->BtnLinkTG->UseVisualStyleBackColor = true;
+			this->BtnLinkTG->Click += gcnew System::EventHandler(this, &MyForm::BtnLinkTG_Click);
+			// 
+			// label14
+			// 
+			resources->ApplyResources(this->label14, L"label14");
+			this->label14->Name = L"label14";
+			// 
+			// label13
+			// 
+			resources->ApplyResources(this->label13, L"label13");
+			this->label13->Name = L"label13";
+			// 
+			// checkedApproved
+			// 
+			this->checkedApproved->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(67)),
+				static_cast<System::Int32>(static_cast<System::Byte>(93)));
+			this->checkedApproved->BorderStyle = System::Windows::Forms::BorderStyle::None;
+			this->checkedApproved->ForeColor = System::Drawing::Color::White;
+			this->checkedApproved->Items->AddRange(gcnew cli::array< System::Object^  >(1) { resources->GetString(L"checkedApproved.Items") });
+			resources->ApplyResources(this->checkedApproved, L"checkedApproved");
+			this->checkedApproved->Name = L"checkedApproved";
+			this->checkedApproved->SelectionMode = System::Windows::Forms::SelectionMode::None;
+			this->checkedApproved->MouseUp += gcnew System::Windows::Forms::MouseEventHandler(this, &MyForm::checkedApproved_MouseUp);
+			// 
+			// label12
+			// 
+			resources->ApplyResources(this->label12, L"label12");
+			this->label12->Name = L"label12";
+			// 
+			// label9
+			// 
+			resources->ApplyResources(this->label9, L"label9");
+			this->label9->Name = L"label9";
+			// 
+			// CheckVisibleColums
+			// 
+			this->CheckVisibleColums->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+				static_cast<System::Int32>(static_cast<System::Byte>(67)), static_cast<System::Int32>(static_cast<System::Byte>(93)));
+			this->CheckVisibleColums->BorderStyle = System::Windows::Forms::BorderStyle::None;
+			this->CheckVisibleColums->ForeColor = System::Drawing::Color::White;
+			this->CheckVisibleColums->Items->AddRange(gcnew cli::array< System::Object^  >(6) {
+				resources->GetString(L"CheckVisibleColums.Items"),
+					resources->GetString(L"CheckVisibleColums.Items1"), resources->GetString(L"CheckVisibleColums.Items2"), resources->GetString(L"CheckVisibleColums.Items3"),
+					resources->GetString(L"CheckVisibleColums.Items4"), resources->GetString(L"CheckVisibleColums.Items5")
+			});
+			resources->ApplyResources(this->CheckVisibleColums, L"CheckVisibleColums");
+			this->CheckVisibleColums->Name = L"CheckVisibleColums";
+			this->CheckVisibleColums->SelectionMode = System::Windows::Forms::SelectionMode::None;
+			this->CheckVisibleColums->MouseUp += gcnew System::Windows::Forms::MouseEventHandler(this, &MyForm::CheckVisibleColums_MouseUp);
 			// 
 			// Add_bot_settings
 			// 
@@ -979,12 +1123,10 @@ private: System::Windows::Forms::Label^ ReturnArchive;
 			// ID_Group_text
 			// 
 			resources->ApplyResources(this->ID_Group_text, L"ID_Group_text");
+			this->ID_Group_text->ForeColor = System::Drawing::Color::Black;
 			this->ID_Group_text->Name = L"ID_Group_text";
-			// 
-			// label7
-			// 
-			resources->ApplyResources(this->label7, L"label7");
-			this->label7->Name = L"label7";
+			this->ID_Group_text->Enter += gcnew System::EventHandler(this, &MyForm::ID_Group_text_Enter);
+			this->ID_Group_text->Leave += gcnew System::EventHandler(this, &MyForm::ID_Group_text_Leave);
 			// 
 			// pictureBox2
 			// 
@@ -1171,15 +1313,15 @@ private: System::Windows::Forms::Label^ ReturnArchive;
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
 				static_cast<System::Int32>(static_cast<System::Byte>(71)));
+			this->Controls->Add(this->SettingsGroup);
 			this->Controls->Add(this->Registr_group);
 			this->Controls->Add(this->Authorization);
 			this->Controls->Add(this->pictureBox2);
 			this->Controls->Add(this->Buy_Window);
-			this->Controls->Add(this->SettingsGroup);
+			this->Controls->Add(this->Btnsettings);
 			this->Controls->Add(this->Edit_post);
 			this->Controls->Add(this->Panel_New_post);
 			this->Controls->Add(this->BtnArchive);
-			this->Controls->Add(this->Btnsettings);
 			this->Controls->Add(this->button_New_post);
 			this->Controls->Add(this->Archive_Table);
 			this->Controls->Add(this->Table_post);
@@ -1206,6 +1348,7 @@ private: System::Windows::Forms::Label^ ReturnArchive;
 			this->Buy_Window->PerformLayout();
 			this->ResumeLayout(false);
 			this->PerformLayout();
+
 		}
 	};
 }
