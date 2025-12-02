@@ -49,13 +49,13 @@ System::Void Project::MyForm::LoadSettings() {
 			}
 			reader->Close();
 
-			String^ querySettings = "SELECT [Visible_Data], [Visible_Name], [Visible_About], [Visible_Text], [Visible_Scences],"
-				"[Visible_Media], [has_Approved] "
+			String^ Settingsquery = "SELECT [Visible_Data], [Visible_Name], [Visible_About], [Visible_Text], [Visible_Scences],"
+				"[Visible_Media], [has_Approved], [End_Word] "
 				"FROM UserSettings WHERE [ID_Users] = @ID";
-			SqlCommand^ cmdSettings = gcnew SqlCommand(querySettings, DBconnection);
-			cmdSettings->Parameters->AddWithValue("@ID", currentUserId.Value);
+			SqlCommand^ Settingscmd = gcnew SqlCommand(Settingsquery, DBconnection);
+			Settingscmd->Parameters->AddWithValue("@ID", currentUserId.Value);
 
-			SqlDataReader^ readerSettings = cmdSettings->ExecuteReader();
+			SqlDataReader^ readerSettings = Settingscmd->ExecuteReader();
 			if (readerSettings->Read()) {
 				//Основная таблица
 				Date_post->Visible = Convert::ToBoolean(readerSettings["Visible_Data"]);
@@ -87,6 +87,12 @@ System::Void Project::MyForm::LoadSettings() {
 
 				checkedApproved->SetItemChecked(0, Convert::ToBoolean(readerSettings["has_Approved"]));
 
+				if (readerSettings["End_Word"] == DBNull::Value) {
+					repeatWord->Text = "";
+				}
+				else {
+					repeatWord->Text = safe_cast<String^>(readerSettings["End_Word"]);
+				}
 			}
 			else {
 				Date_post->Visible = true;
@@ -128,6 +134,12 @@ System::Void Project::MyForm::Btnsettings_Click(System::Object^ sender, System::
 		if (ID_Group_text->Text == "Введите ID телеграм-канала") {
 			ID_Group_text->ForeColor = System::Drawing::Color::Gray;
 		}
+		if (String::IsNullOrWhiteSpace(repeatWord->Text)) {
+			repeatWord->Text = "Введите постоянную конечную фразу";
+		}
+		if (repeatWord->Text == "Введите постоянную конечную фразу") {
+			repeatWord->ForeColor = System::Drawing::Color::Gray;
+		}
 	}
 	else {
 		SettingsGroup->Visible = false;
@@ -148,7 +160,7 @@ System::Void Project::MyForm::BtnSaveSettings_Click(System::Object^ sender, Syst
 	}
 
 	try {
-
+		String^ endWord = repeatWord->Text->Trim();
 		String^ newGroupID = ID_Group_text->Text->Trim();
 		String^ updateQuery = "UPDATE Login SET [ID_Group] = @ID_Group WHERE [ID] = @ID";
 		SqlCommand^ cmd = gcnew SqlCommand(updateQuery, DBconnection);
@@ -161,39 +173,40 @@ System::Void Project::MyForm::BtnSaveSettings_Click(System::Object^ sender, Syst
 		checkCmd->Parameters->AddWithValue("@UserID", currentUserId.Value);
 		int count = safe_cast<int>(checkCmd->ExecuteScalar());
 
-		String^ visibilityQuery;
+		String^ SettingsQuery;
 		if (count > 0) {
 			//	Обновляем существующую запись
-			visibilityQuery = "UPDATE UserSettings SET "
-				"[Visible_Data] = @Visible_Data, "
-				"[Visible_Name] = @Visible_Name, "
-				"[Visible_About] = @Visible_About, "
-				"[Visible_Text] = @Visible_Text, "
-				"[Visible_Scences] = @Visible_Scences, "
-				"[Visible_Media] = @Visible_Media, "
-				"[has_Approved] = @has_Approved "
-				"WHERE [ID_Users] = @UserID";
+			SettingsQuery = "UPDATE UserSettings SET "
+							"[Visible_Data] = @Visible_Data, "
+							"[Visible_Name] = @Visible_Name, "
+							"[Visible_About] = @Visible_About, "
+							"[Visible_Text] = @Visible_Text, "
+							"[Visible_Scences] = @Visible_Scences, "
+							"[Visible_Media] = @Visible_Media, "
+							"[has_Approved] = @has_Approved, "
+							"[End_Word] = @End_Word "
+							"WHERE [ID_Users] = @UserID";
 		}
 		else {
 			//	Создаём новую запись
-			visibilityQuery = "INSERT INTO UserSettings ("
-				"[ID_Users], [Visible_Data], [Visible_Name], [Visible_About], "
-				"[Visible_Text], [Visible_Scences], [Visible_Media], [[has_Approved]) "
-				"VALUES (@UserID, @Visible_Data, @Visible_Name, @Visible_About, "
-				"@Visible_Text, @Visible_Scences, @Visible_Media, @has_Approved)";
+			SettingsQuery = "INSERT INTO UserSettings ("
+							"[ID_Users], [Visible_Data], [Visible_Name], [Visible_About], "
+							"[Visible_Text], [Visible_Scences], [Visible_Media], [has_Approved], [End_Word]) "
+							"VALUES (@UserID, @Visible_Data, @Visible_Name, @Visible_About, "
+							"@Visible_Text, @Visible_Scences, @Visible_Media, @has_Approved, @End_Word)";
 		}
 
-		SqlCommand^ VisibleCmd = gcnew SqlCommand(visibilityQuery, DBconnection);
-		VisibleCmd->Parameters->AddWithValue("@UserID", currentUserId.Value);
-		VisibleCmd->Parameters->AddWithValue("@Visible_Data", CheckVisibleColums->GetItemChecked(0));
-		VisibleCmd->Parameters->AddWithValue("@Visible_Name", CheckVisibleColums->GetItemChecked(1));
-		VisibleCmd->Parameters->AddWithValue("@Visible_About", CheckVisibleColums->GetItemChecked(2));
-		VisibleCmd->Parameters->AddWithValue("@Visible_Text", CheckVisibleColums->GetItemChecked(3));
-		VisibleCmd->Parameters->AddWithValue("@Visible_Scences", CheckVisibleColums->GetItemChecked(4));
-		VisibleCmd->Parameters->AddWithValue("@Visible_Media", CheckVisibleColums->GetItemChecked(5));
-		VisibleCmd->Parameters->AddWithValue("@has_Approved", checkedApproved->GetItemChecked(0));
-
-		VisibleCmd->ExecuteNonQuery();
+		SqlCommand^ SettingsCmd = gcnew SqlCommand(SettingsQuery, DBconnection);
+		SettingsCmd->Parameters->AddWithValue("@UserID", currentUserId.Value);
+		SettingsCmd->Parameters->AddWithValue("@Visible_Data", CheckVisibleColums->GetItemChecked(0));
+		SettingsCmd->Parameters->AddWithValue("@Visible_Name", CheckVisibleColums->GetItemChecked(1));
+		SettingsCmd->Parameters->AddWithValue("@Visible_About", CheckVisibleColums->GetItemChecked(2));
+		SettingsCmd->Parameters->AddWithValue("@Visible_Text", CheckVisibleColums->GetItemChecked(3));
+		SettingsCmd->Parameters->AddWithValue("@Visible_Scences", CheckVisibleColums->GetItemChecked(4));
+		SettingsCmd->Parameters->AddWithValue("@Visible_Media", CheckVisibleColums->GetItemChecked(5));
+		SettingsCmd->Parameters->AddWithValue("@has_Approved", checkedApproved->GetItemChecked(0));
+		SettingsCmd->Parameters->AddWithValue("@End_Word", endWord == "Введите постоянную конечную фразу" ? DBNull::Value : safe_cast<Object^>(endWord));
+		SettingsCmd->ExecuteNonQuery();
 
 		//	Применение настроек видимости столбцов
 		Date_post->Visible = CheckVisibleColums->GetItemChecked(0);

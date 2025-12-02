@@ -1038,7 +1038,7 @@ namespace Project {
 			// repeatWord
 			// 
 			resources->ApplyResources(this->repeatWord, L"repeatWord");
-			this->repeatWord->ForeColor = System::Drawing::Color::Gray;
+			this->repeatWord->ForeColor = System::Drawing::Color::Black;
 			this->repeatWord->Name = L"repeatWord";
 			this->repeatWord->Enter += gcnew System::EventHandler(this, &MyForm::repeatWord_Enter);
 			this->repeatWord->Leave += gcnew System::EventHandler(this, &MyForm::repeatWord_Leave);
