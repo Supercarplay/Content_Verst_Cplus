@@ -1206,6 +1206,7 @@ private: System::Windows::Forms::Label^ ReturnArchive;
 			this->Buy_Window->PerformLayout();
 			this->ResumeLayout(false);
 			this->PerformLayout();
+
 		}
 	};
 }

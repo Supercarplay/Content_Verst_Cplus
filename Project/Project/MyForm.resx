@@ -823,7 +823,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;Panel_New_post.ZOrder" xml:space="preserve">
-    <value>7</value>
+    <value>6</value>
   </data>
   <data name="Edit_post.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -1408,7 +1408,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;Edit_post.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>5</value>
   </data>
   <data name="Archive_Table.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Bottom, Left, Right</value>
@@ -5929,7 +5929,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;BtnArchive.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>7</value>
   </data>
   <metadata name="openFileDialog.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>19, 17</value>
@@ -6061,7 +6061,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;SettingsGroup.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>4</value>
   </data>
   <data name="pictureBox2.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Bottom, Left, Right</value>
@@ -10330,7 +10330,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;pictureBox2.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>2</value>
   </data>
   <metadata name="Authorization.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
@@ -10542,7 +10542,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;Authorization.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>1</value>
   </data>
   <data name="Registr_group.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>None</value>
@@ -10778,7 +10778,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;Registr_group.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>0</value>
   </data>
   <data name="Buy_Window.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>None</value>
@@ -10844,17 +10844,16 @@
     <value>5, 46</value>
   </data>
   <data name="label11.Size" type="System.Drawing.Size, System.Drawing">
-    <value>290, 76</value>
+    <value>288, 76</value>
   </data>
   <data name="label11.TabIndex" type="System.Int32, mscorlib">
     <value>1</value>
   </data>
   <data name="label11.Text" xml:space="preserve">
-    <value>Мы заметили, что вы используете 
-бесплатную версию программы. 
-Предлогаем вам расширить возможности
-Content Verst
-</value>
+    <value>Мы заметили, что вы используете
+бесплатную версию Content Verst.
+Пора раскрыть весь её потенциал —
+подключите расширенные возможности!</value>
   </data>
   <data name="&gt;&gt;label11.Name" xml:space="preserve">
     <value>label11</value>
@@ -10917,7 +10916,7 @@ Content Verst
     <value>$this</value>
   </data>
   <data name="&gt;&gt;Buy_Window.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>3</value>
   </data>
   <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
