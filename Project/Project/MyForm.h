@@ -1313,11 +1313,11 @@ namespace Project {
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
 				static_cast<System::Int32>(static_cast<System::Byte>(71)));
-			this->Controls->Add(this->SettingsGroup);
 			this->Controls->Add(this->Registr_group);
 			this->Controls->Add(this->Authorization);
 			this->Controls->Add(this->pictureBox2);
 			this->Controls->Add(this->Buy_Window);
+			this->Controls->Add(this->SettingsGroup);
 			this->Controls->Add(this->Btnsettings);
 			this->Controls->Add(this->Edit_post);
 			this->Controls->Add(this->Panel_New_post);
