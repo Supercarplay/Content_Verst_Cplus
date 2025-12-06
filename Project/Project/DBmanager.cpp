@@ -24,6 +24,141 @@ System::Void Project::MyForm::CopyStyleToArchiveTable() {
 }
 
 //
+//Функционал приложения при загрузке и закрытие
+//
+System::Void Project::MyForm::MyForm_Load(System::Object^ sender, System::EventArgs^ e) {
+	Table_post->AutoGenerateColumns = false;
+	Date_post->AutoSizeMode = DataGridViewAutoSizeColumnMode::None;
+	Date_post->Width = 75;
+	ViewMedia_post->AutoSizeMode = DataGridViewAutoSizeColumnMode::None;
+	ViewMedia_post->Width = 60;
+
+	EditButton->AutoSizeMode = DataGridViewAutoSizeColumnMode::None;
+	EditButton->Width = 50;
+	EditButton->UseColumnTextForButtonValue = true;
+	EditButton->Text = L"✎";
+
+	DeleteButton->AutoSizeMode = DataGridViewAutoSizeColumnMode::None;
+	DeleteButton->Width = 50;
+	DeleteButton->UseColumnTextForButtonValue = true;
+	DeleteButton->Text = L"✕";
+
+	//Сохранения места прокрутки при обновление таблицы
+	int savedScrollIndex = -1;
+	if (Table_post->Rows->Count > 0) {
+		savedScrollIndex = Table_post->FirstDisplayedScrollingRowIndex;
+	}
+
+	String^ query;
+	SqlCommand^ command;
+	if (IsAdminUser()) {
+		query = "SELECT [ID], [Date_post], [name_post], [About_post], [Text_post], [Scencens_post], [ViewMedia_post], [Files], [Approved] "
+			"FROM TablePost WHERE [Published] = 0 ORDER BY [Date_post]";
+		command = gcnew SqlCommand(query, DBconnection);
+	}
+	else {
+		query = "SELECT [ID], [Date_post], [name_post], [About_post], [Text_post], [Scencens_post], [ViewMedia_post], [Files], [Approved] "
+			"FROM TablePost WHERE [Published] = 0 AND [Users_ID] = @UserID ORDER BY [Date_post]";
+		command = gcnew SqlCommand(query, DBconnection);
+		if (currentUserId.HasValue) {
+			command->Parameters->AddWithValue("@UserID", currentUserId.Value);
+		}
+		else {
+			command->Parameters->AddWithValue("@UserID", DBNull::Value);
+		}
+	}
+	SqlDataAdapter^ adapter = gcnew SqlDataAdapter(command);
+	DataTable^ dataTable = gcnew DataTable();
+
+	adapter->Fill(dataTable);
+
+	Table_post->DataSource = dataTable;
+	ID->DataPropertyName = "ID";
+	Date_post->DataPropertyName = "Date_post";
+	name_post->DataPropertyName = "name_post";
+	About_post->DataPropertyName = "About_post";
+	Text_post->DataPropertyName = "Text_post";
+	Scencens_post->DataPropertyName = "Scencens_post";
+	ViewMedia_post->DataPropertyName = "ViewMedia_post";
+	Files_post->DataPropertyName = "Files";
+	IsAprroved->DataPropertyName = "Approved";
+
+	Table_post->AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode::Fill;
+	Table_post->DefaultCellStyle->WrapMode = DataGridViewTriState::True;
+	Table_post->AutoSizeRowsMode = DataGridViewAutoSizeRowsMode::AllCells;
+	for each(DataGridViewColumn ^ col in Table_post->Columns) {
+		col->SortMode = DataGridViewColumnSortMode::NotSortable;
+	}
+	//Возвращение на место прокрутки после обновление таблицы
+	if (savedScrollIndex >= 0 && savedScrollIndex < Table_post->Rows->Count) {
+		Table_post->FirstDisplayedScrollingRowIndex = savedScrollIndex;
+	}
+
+	LoadArchiveData();
+}
+System::Void Project::MyForm::LoadArchiveData() {
+	Archive_Table->AutoGenerateColumns = false;
+	Archive_Data->AutoSizeMode = DataGridViewAutoSizeColumnMode::None;
+	Archive_Data->Width = 75;
+	Archive_ViewMedia->AutoSizeMode = DataGridViewAutoSizeColumnMode::None;
+	Archive_ViewMedia->Width = 60;
+	BtnReturn->AutoSizeMode = DataGridViewAutoSizeColumnMode::None;
+	BtnReturn->Width = 50;
+	BtnReturn->UseColumnTextForButtonValue = true;
+	BtnReturn->Text = L"↩";
+
+	//Сохранения места прокрутки при обновление таблицы
+	int savedScrollIndex = -1;
+	if (Archive_Table->Rows->Count > 0) {
+		savedScrollIndex = Archive_Table->FirstDisplayedScrollingRowIndex;
+	}
+
+	String^ query;
+	SqlCommand^ command;
+	if (IsAdminUser()) {
+		query = "SELECT [ID], [Date_post], [name_post], [About_post], [Text_post], [Scencens_post], [ViewMedia_post], [Files], [Approved] "
+			"FROM TablePost WHERE [Published] = 1 ORDER BY [Date_post]";
+		command = gcnew SqlCommand(query, DBconnection);
+	}
+	else {
+		query = "SELECT [ID], [Date_post], [name_post], [About_post], [Text_post], [Scencens_post], [ViewMedia_post], [Files], [Approved] "
+			"FROM TablePost WHERE [Published] = 1 AND [Users_ID] = @UserID ORDER BY [Date_post]";
+		command = gcnew SqlCommand(query, DBconnection);
+		if (currentUserId.HasValue) {
+			command->Parameters->AddWithValue("@UserID", currentUserId.Value);
+		}
+		else {
+			command->Parameters->AddWithValue("@UserID", DBNull::Value);
+		}
+	}
+	SqlDataAdapter^ adapter = gcnew SqlDataAdapter(command);
+	DataTable^ dataTable = gcnew DataTable();
+	adapter->Fill(dataTable);
+	Archive_Table->DataSource = dataTable;
+
+	Archive_ID->DataPropertyName = "ID";
+	Archive_Data->DataPropertyName = "Date_post";
+	Archive_Name->DataPropertyName = "name_post";
+	Archive_About->DataPropertyName = "About_post";
+	Archive_Text->DataPropertyName = "Text_post";
+	Archive_Scencens->DataPropertyName = "Scencens_post";
+	Archive_ViewMedia->DataPropertyName = "ViewMedia_post";
+	Archive_post->DataPropertyName = "Files";
+	Archive_IsAprroved->DataPropertyName = "Aprroved";
+
+	Archive_Table->AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode::Fill;
+	Archive_Table->DefaultCellStyle->WrapMode = DataGridViewTriState::True;
+	Archive_Table->AutoSizeRowsMode = DataGridViewAutoSizeRowsMode::AllCells;
+	for each(DataGridViewColumn ^ col in Archive_Table->Columns) {
+		col->SortMode = DataGridViewColumnSortMode::NotSortable;
+	}
+	//Возвращение на место прокрутки после обновление таблицы
+	if (savedScrollIndex >= 0 && savedScrollIndex < Archive_Table->Rows->Count) {
+		Archive_Table->FirstDisplayedScrollingRowIndex = savedScrollIndex;
+	}
+}
+
+//
 // Структура взаимодействия с кнопками удаление и редактирования и просмотр файла
 //
 System::Void Project::MyForm::Table_post_CellContentClick(System::Object^ sender, System::Windows::Forms::DataGridViewCellEventArgs^ e) {

@@ -850,7 +850,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;Panel_New_post.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>7</value>
   </data>
   <data name="Edit_post.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top</value>
@@ -1462,13 +1462,13 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;Edit_post.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>6</value>
   </data>
   <data name="Archive_Table.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Bottom, Left, Right</value>
   </data>
   <data name="Archive_Table.ColumnHeadersHeight" type="System.Int32, mscorlib">
-    <value>50</value>
+    <value>41</value>
   </data>
   <metadata name="Archive_ID.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
@@ -1640,6 +1640,9 @@
   </data>
   <data name="Table_post.Location" type="System.Drawing.Point, System.Drawing">
     <value>39, 67</value>
+  </data>
+  <data name="Table_post.RowHeadersWidth" type="System.Int32, mscorlib">
+    <value>30</value>
   </data>
   <data name="Table_post.Size" type="System.Drawing.Size, System.Drawing">
     <value>944, 438</value>
@@ -6379,7 +6382,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;SettingsGroup.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>4</value>
   </data>
   <data name="pictureBox2.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Bottom, Left, Right</value>

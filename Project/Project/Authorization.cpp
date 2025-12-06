@@ -4,6 +4,26 @@ using namespace Project;
 using namespace System;
 
 //
+//	Акаунт с правами Администатора
+//
+System::Boolean Project::MyForm::IsAdminUser() {
+	if (!currentUserId.HasValue) return false;
+	try {
+		String^ query = "SELECT [Name_Users] FROM Login WHERE [ID] = @ID";
+		SqlCommand^ cmd = gcnew SqlCommand(query, DBconnection);
+		cmd->Parameters->AddWithValue("@ID", currentUserId.Value);
+		Object^ result = cmd->ExecuteScalar();
+		if (result != nullptr && result != DBNull::Value) {
+			String^ username = safe_cast<String^>(result);
+			return (username->Equals("Admin", StringComparison::OrdinalIgnoreCase));
+		}
+	}
+	catch (Exception^) {
+	}
+	return false;
+}
+
+//
 //	Авторизация
 //
 System::Void Project::MyForm::BTNAuthorization_Click(System::Object^ sender, System::EventArgs^ e) {
@@ -140,13 +160,3 @@ System::Void Project::MyForm::Btn_registr_Click(System::Object^ sender, System::
 }
 
 
-System::Void Project::MyForm::BtnClose_buy_wind_Click(System::Object^ sender, System::EventArgs^ e) {
-	Buy_Window->Visible = false;
-	Btnsettings->Enabled = true;
-	BtnArchive->Enabled = true;
-	button_New_post->Enabled = true;
-	Table_post->Enabled = true;
-}
-System::Void Project::MyForm::BTN_Buy_Click(System::Object^ sender, System::EventArgs^ e) {
-	System::Diagnostics::Process::Start("https://vk.com/shcherbakovdmitrii");
-}

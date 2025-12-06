@@ -2,6 +2,7 @@
 #include "MyForm.h"
 using namespace Project;
 using namespace System;
+
 //
 //	Подгрузка настроек
 //
@@ -115,38 +116,6 @@ System::Void Project::MyForm::LoadSettings() {
 			MessageBox::Show("Ошибка загрузки настроек:\n" + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
 			ID_Group_text->Text = "";
 		}
-	}
-}
-
-//
-//	Настройка бота для публикаций
-//
-System::Void Project::MyForm::Btnsettings_Click(System::Object^ sender, System::EventArgs^ e) {
-	if (SettingsGroup->Visible == false) {
-		SettingsGroup->Visible = true;
-		Table_post->Enabled = false;
-		Archive_Table->Enabled = false;
-		button_New_post->Enabled = false;
-		Settings = true;
-		if (String::IsNullOrWhiteSpace(ID_Group_text->Text)) {
-			ID_Group_text->Text = "Введите ID телеграм-канала";
-		}
-		if (ID_Group_text->Text == "Введите ID телеграм-канала") {
-			ID_Group_text->ForeColor = System::Drawing::Color::Gray;
-		}
-		if (String::IsNullOrWhiteSpace(repeatWord->Text)) {
-			repeatWord->Text = "Введите постоянную конечную фразу";
-		}
-		if (repeatWord->Text == "Введите постоянную конечную фразу") {
-			repeatWord->ForeColor = System::Drawing::Color::Gray;
-		}
-	}
-	else {
-		SettingsGroup->Visible = false;
-		Table_post->Enabled = true;
-		Archive_Table->Enabled = true;
-		button_New_post->Enabled = true;
-		Settings = false;
 	}
 }
 
