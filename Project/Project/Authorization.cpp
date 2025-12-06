@@ -1,7 +1,28 @@
 ﻿#pragma endregion
 #include "MyForm.h"
+
 using namespace Project;
 using namespace System;
+using namespace System::Security::Cryptography;
+using namespace System::Text;
+
+//
+//	Хеширование
+//
+String^ HashPassword(String^ password) {
+	String^ salt = "Content_Verst_Salt";
+	String^ saltedPassword = password + salt;
+
+	array<Byte>^ bytes = Encoding::UTF8->GetBytes(saltedPassword);
+	array<Byte>^ hash = SHA256::Create()->ComputeHash(bytes);
+
+	// Преобразуем байты в строку hex
+	StringBuilder^ sb = gcnew StringBuilder();
+	for each (Byte b in hash) {
+		sb->Append(b.ToString("x2"));
+	}
+	return sb->ToString();
+}
 
 //
 //	Акаунт с правами Администатора
@@ -40,7 +61,8 @@ System::Void Project::MyForm::BTNAuthorization_Click(System::Object^ sender, Sys
 						"AND[Password_Users] = @Password COLLATE Cyrillic_General_CS_AS";
 		SqlCommand^ cmd = gcnew SqlCommand(query, DBconnection);
 		cmd->Parameters->AddWithValue("@Login", login);
-		cmd->Parameters->AddWithValue("@Password", password);
+		String^ passwordHash = HashPassword(password);
+		cmd->Parameters->AddWithValue("@Password", passwordHash);
 		SqlDataReader^ reader = cmd->ExecuteReader();
 		if (reader->Read()) {
 			currentUserId = safe_cast<int>(reader["ID"]);
@@ -129,7 +151,8 @@ System::Void Project::MyForm::Btn_registr_Click(System::Object^ sender, System::
 
 		SqlCommand^ insertCmd = gcnew SqlCommand(insertQuery, DBconnection);
 		insertCmd->Parameters->AddWithValue("@Name_Users", login);
-		insertCmd->Parameters->AddWithValue("@Password_Users", password);
+		String^ passwordHash = HashPassword(password);
+		insertCmd->Parameters->AddWithValue("@Password_Users", passwordHash);
 
 		Object^ newUserIdObj = insertCmd->ExecuteScalar();
 		if (newUserIdObj != nullptr && newUserIdObj != DBNull::Value) {
@@ -158,5 +181,3 @@ System::Void Project::MyForm::Btn_registr_Click(System::Object^ sender, System::
 		MessageBox::Show("Ошибка при регистрации:\n" + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
 	}
 }
-
-

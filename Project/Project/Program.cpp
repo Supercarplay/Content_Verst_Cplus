@@ -35,7 +35,7 @@ bool IsNewerVersion(String^ remoteVer, String^ currentVer) {
 [STAThreadAttribute]
 int main(array<String^>^ args) {
     //  ПРОВЕРКА АВТООБНОВЛЕНИЯ
-    try {
+    /*try {
         String^ GITHUB_VERSION_URL = "https://github.com/Supercarplay/Content_Verst_Update/releases/latest/download/version.json";
         WebClient^ client = gcnew WebClient();
         client->Headers->Add("User-Agent", "ContentVerst-Updater");
@@ -60,7 +60,7 @@ int main(array<String^>^ args) {
         }
     }
     catch (Exception^ ex) {
-    }
+    }*/
 
     //  Запуск приложения
     Thread::CurrentThread->CurrentUICulture = gcnew CultureInfo("ru-RU");
