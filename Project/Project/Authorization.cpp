@@ -78,7 +78,7 @@ System::Void Project::MyForm::BTNAuthorization_Click(System::Object^ sender, Sys
 
 			if (!hasPurchased) {
 				Buy_Window->Visible = true;
-				Hello_User->Text = "Здравствуйте, " + login + "!";
+				Hello_User->Text = "Здравствуйте!";
 				Btnsettings->Enabled = false;
 				BtnArchive->Enabled = false;
 				button_New_post->Enabled = false;
@@ -87,7 +87,8 @@ System::Void Project::MyForm::BTNAuthorization_Click(System::Object^ sender, Sys
 				BtnArchive->Enabled = false;
 				BtnArchive->Visible = false;
 				ID_Group_text->Enabled = false;
-				Add_bot_settings->Enabled = false;	
+				Add_bot_settings->Enabled = false;
+				SettingsGroup->Height = 216;
 			}
 			
 			if (currentTelegramID.HasValue) {
