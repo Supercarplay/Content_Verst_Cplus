@@ -27,9 +27,6 @@
     <ClCompile Include="SyncFiles.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="OtherFunction.cpp">
-      <Filter>Исходные файлы</Filter>
-    </ClCompile>
     <ClCompile Include="Authorization.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>

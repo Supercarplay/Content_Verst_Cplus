@@ -119,8 +119,10 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <Reference Include="System" />
+    <Reference Include="System.Configuration.Install" />
     <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.Management" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
   </ItemGroup>
@@ -128,7 +130,6 @@
     <ClCompile Include="Authorization.cpp" />
     <ClCompile Include="DBmanager.cpp" />
     <ClCompile Include="MyForm.cpp" />
-    <ClCompile Include="OtherFunction.cpp" />
     <ClCompile Include="Post.cpp" />
     <ClCompile Include="Program.cpp" />
     <ClCompile Include="Settings.cpp" />
