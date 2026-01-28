@@ -143,3 +143,42 @@ System::Void Project::MyForm::BtnClose_buy_wind_Click(System::Object^ sender, Sy
 System::Void Project::MyForm::BTN_Buy_Click(System::Object^ sender, System::EventArgs^ e) {
 	System::Diagnostics::Process::Start("https://vk.com/shcherbakovdmitrii");
 }
+
+//
+//	Загрузка сохраннённых данных
+//
+System::Void Project::MyForm::LoadSavedCredentials() {
+	String^ authPath = System::IO::Path::Combine(Application::StartupPath, "auth.ini");
+
+	if (!System::IO::File::Exists(authPath)) {
+		CheckedSaveLogin->SetItemChecked(0, false);
+		return;
+	}
+
+	try {
+		array<String^>^ lines = System::IO::File::ReadAllLines(authPath);
+		String^ savedLogin = "";
+		String^ savedPassword = "";
+		bool rememberMe = false;
+
+		for each (String ^ line in lines) {
+			if (line->StartsWith("Login=")) {
+				savedLogin = line->Substring(6);
+			}
+			else if (line->StartsWith("Password=")) {
+				savedPassword = line->Substring(9);
+			}
+			else if (line->StartsWith("RememberMe=")) {
+				String^ value = line->Substring(11);
+				rememberMe = (value == "true");
+			}
+		}
+
+		Authorization_Login->Text = savedLogin;
+		Authorization_Password->Text = savedPassword;
+		CheckedSaveLogin->SetItemChecked(0, rememberMe);
+	}
+	catch (Exception^ ex) {
+		CheckedSaveLogin->SetItemChecked(0, false);
+	}
+}

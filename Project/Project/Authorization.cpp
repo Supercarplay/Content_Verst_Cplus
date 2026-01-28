@@ -3,6 +3,7 @@
 
 using namespace Project;
 using namespace System;
+using namespace System::IO;
 using namespace System::Security::Cryptography;
 using namespace System::Text;
 
@@ -105,6 +106,23 @@ System::Void Project::MyForm::BTNAuthorization_Click(System::Object^ sender, Sys
 	catch (Exception^ ex) {
 		MessageBox::Show("Ошибка при подключении к базе данных:\n" + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
 	}
+	
+	//Сохранение данных для входа
+	String^ authPath = System::IO::Path::Combine(Application::StartupPath, "auth.ini");
+	StringBuilder^ content = gcnew StringBuilder();
+	content->AppendLine("[Auth]");
+	
+	if (CheckedSaveLogin->GetItemChecked(0)) {
+		content->AppendFormat("Login={0}\r\n", login);
+		content->AppendFormat("Password={0}\r\n", password);
+		content->AppendFormat("RememberMe=true\r\n");
+	}
+	else {
+		content->AppendFormat("Login={0}\r\n", "Логин");
+		content->AppendFormat("Password={0}\r\n", "Пароль");
+		content->AppendFormat("RememberMe=false\r\n");
+	}
+	File::WriteAllText(authPath, content->ToString(), Encoding::UTF8);
 }
 System::Void Project::MyForm::Btn_new_user_LinkClicked(System::Object^ sender, System::Windows::Forms::LinkLabelLinkClickedEventArgs^ e) {
 	Registr_group->Visible = true;
@@ -180,5 +198,13 @@ System::Void Project::MyForm::Btn_registr_Click(System::Object^ sender, System::
 	}
 	catch (Exception^ ex) {
 		MessageBox::Show("Ошибка при регистрации:\n" + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
+	}
+}
+
+System::Void Project::MyForm::CheckedSaveLogin_MouseUp(System::Object^ sender, System::Windows::Forms::MouseEventArgs^ e) {
+	int index = CheckedSaveLogin->IndexFromPoint(e->Location);
+	if (index != -1) {
+		bool current = CheckedSaveLogin->GetItemChecked(index);
+		CheckedSaveLogin->SetItemChecked(index, !current);
 	}
 }
