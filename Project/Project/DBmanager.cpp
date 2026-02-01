@@ -89,6 +89,7 @@ System::Void Project::MyForm::MyForm_Load(System::Object^ sender, System::EventA
 	for each(DataGridViewColumn ^ col in Table_post->Columns) {
 		col->SortMode = DataGridViewColumnSortMode::NotSortable;
 	}
+
 	//Возвращение на место прокрутки после обновление таблицы
 	if (savedScrollIndex >= 0 && savedScrollIndex < Table_post->Rows->Count) {
 		Table_post->FirstDisplayedScrollingRowIndex = savedScrollIndex;

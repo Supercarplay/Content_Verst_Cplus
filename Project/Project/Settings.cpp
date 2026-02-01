@@ -232,16 +232,16 @@ System::Void Project::MyForm::checkedApproved_MouseUp(System::Object^ sender, Sy
 }
 
 System::Void Project::MyForm::CheckApproved_MouseUp(System::Object^ sender, System::Windows::Forms::MouseEventArgs^ e) {
-	int index = checkedApproved->IndexFromPoint(e->Location);
+	int index = CheckApproved->IndexFromPoint(e->Location);
 	if (index != -1) {
-		bool current = checkedApproved->GetItemChecked(index);
-		checkedApproved->SetItemChecked(index, !current);
+		bool current = CheckApproved->GetItemChecked(index);
+		CheckApproved->SetItemChecked(index, !current);
 	}
 }
 System::Void Project::MyForm::checkApprovedEdit_MouseUp(System::Object^ sender, System::Windows::Forms::MouseEventArgs^ e) {
-	int index = checkedApproved->IndexFromPoint(e->Location);
+	int index = checkApprovedEdit->IndexFromPoint(e->Location);
 	if (index != -1) {
-		bool current = checkedApproved->GetItemChecked(index);
-		checkedApproved->SetItemChecked(index, !current);
+		bool current = checkApprovedEdit->GetItemChecked(index);
+		checkApprovedEdit->SetItemChecked(index, !current);
 	}
 }

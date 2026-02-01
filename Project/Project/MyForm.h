@@ -211,11 +211,6 @@ private: System::Windows::Forms::CheckedListBox^ CheckedSaveLogin;
 
 			ReturnArchive->Visible = false;
 
-			String^ filePostFolder = System::IO::Path::Combine(Application::StartupPath, "FilePost");
-			if (!System::IO::Directory::Exists(filePostFolder)) {
-				System::IO::Directory::CreateDirectory(filePostFolder);
-			}
-
 			this->AutoScroll = true;
 			Table_post->RowHeadersVisible = false;
 			Table_post->GridColor = System::Drawing::Color::White;

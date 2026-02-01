@@ -23,10 +23,7 @@ System::Void Project::MyForm::Save_button_Click(System::Object^ sender, System::
 		//	Файловая система
 		try {
 			String^ DopName = selectedDate.ToString("yyyyMMdd");
-			String^ filePostDir = System::IO::Path::Combine(Application::StartupPath, "FilePost");
-			String^ dest = System::IO::Path::Combine(filePostDir, DopName + "_" + fileName);
 			String^ destServer = System::IO::Path::Combine(serverDir, DopName + "_" + fileName);
-			System::IO::File::Copy(src, dest, true);
 			System::IO::File::Copy(src, destServer, true);
 			selectedFileForNewPost = DopName + "_" + fileName;
 		}
@@ -133,18 +130,13 @@ System::Void Project::MyForm::Save_editbutton_Click(System::Object^ sender, Syst
 		//	Файловая система
 		try {
 			String^ DopName = selectedDate.ToString("yyyyMMdd");
-			String^ filePostDir = System::IO::Path::Combine(Application::StartupPath, "FilePost");
-			String^ dest = System::IO::Path::Combine(filePostDir, DopName + "_" + fileName);
 			String^ destServer = System::IO::Path::Combine(serverDir, DopName + "_" + fileName);
-			System::IO::File::Copy(src, dest, true);
 			System::IO::File::Copy(src, destServer, true);
 			selectedFileForEditPost = DopName + "_" + fileName;
 			//	Попытка удалить старый файл
 			try {
-				String^ DeleteFile = System::IO::Path::Combine(filePostDir, HistoryFileEditPost);
 				String^ DeleteFileServer = System::IO::Path::Combine(serverDir, HistoryFileEditPost);
-				if (System::IO::File::Exists(DeleteFile) && System::IO::File::Exists(DeleteFileServer)) {
-					System::IO::File::Delete(DeleteFile);
+				if (System::IO::File::Exists(DeleteFileServer)) {
 					System::IO::File::Delete(DeleteFileServer);
 				}
 			}
