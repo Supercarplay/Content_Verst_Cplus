@@ -185,7 +185,6 @@ private: System::Windows::Forms::CheckedListBox^ CheckedSaveLogin;
 		//Таймер обновления БД
 		System::Windows::Forms::Timer^ refreshTimer;
 		System::Void OnRefreshTimerTick(System::Object^ sender, System::EventArgs^ e);
-		System::Void SyncDirectories(String^ localDir, String^ serverDir);
 		//Удаление файлов
 		System::Void DeleteFile_Click(System::Object^ sender, System::EventArgs^ e);
 		System::Void DeleteEditFiles_Click(System::Object^ sender, System::EventArgs^ e);

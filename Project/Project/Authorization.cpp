@@ -75,7 +75,6 @@ System::Void Project::MyForm::BTNAuthorization_Click(System::Object^ sender, Sys
 			Buy_Window->Visible = false;
 			MyForm_Load(this, gcnew System::EventArgs());
 			LoadSettings();
-			SyncDirectories(localDir, serverDir);
 
 			if (!hasPurchased) {
 				Buy_Window->Visible = true;

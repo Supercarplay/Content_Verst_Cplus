@@ -124,7 +124,6 @@ System::Void Project::MyForm::OnRefreshTimerTick(System::Object^ sender, System:
 		catch (Exception^ ex) {
 			MessageBox::Show("Сервер недоступен. Обратитесь к владельцу!");
 		}
-		SyncDirectories(localDir, serverDir);
 		MyForm_Load(sender, e);
 		LoadSettings();
 	}

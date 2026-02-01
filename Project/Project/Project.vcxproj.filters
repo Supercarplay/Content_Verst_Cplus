@@ -24,9 +24,6 @@
     <ClCompile Include="Visible_text.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="SyncFiles.cpp">
-      <Filter>Исходные файлы</Filter>
-    </ClCompile>
     <ClCompile Include="Authorization.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>

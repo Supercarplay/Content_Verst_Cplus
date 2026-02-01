@@ -133,7 +133,6 @@
     <ClCompile Include="Post.cpp" />
     <ClCompile Include="Program.cpp" />
     <ClCompile Include="Settings.cpp" />
-    <ClCompile Include="SyncFiles.cpp" />
     <ClCompile Include="Visible_text.cpp" />
   </ItemGroup>
   <ItemGroup>
