@@ -257,9 +257,9 @@ System::Void Project::MyForm::Table_post_CellContentClick(System::Object^ sender
 		
 		if (approvedObj != nullptr && approvedObj != DBNull::Value) {
 			bool isApproved = Convert::ToBoolean(approvedObj);
-			checkApprovedEdit->SetItemChecked(0, isApproved);
+			checkPostSettings->SetItemChecked(0, isApproved);
 		}
-		
+		checkPostSettings->SetItemChecked(1, false);
 
 		if (Edit_post->Visible == false) {
 			Edit_post->Visible = true;
@@ -391,9 +391,9 @@ System::Void Project::MyForm::Archive_Table_CellContentClick(System::Object^ sen
 				
 		if (approvedObj != nullptr && approvedObj != DBNull::Value) {
 			bool isApproved = Convert::ToBoolean(approvedObj);
-			checkApprovedEdit->SetItemChecked(0, isApproved);
+			checkPostSettings->SetItemChecked(0, isApproved);
 		}
-		
+		checkPostSettings->SetItemChecked(1, false);
 
 		Edit_post->Visible = true;
 		Table_post->Enabled = false;

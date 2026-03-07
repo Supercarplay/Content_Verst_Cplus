@@ -76,7 +76,7 @@ System::Void Project::MyForm::LoadSettings() {
 
 				//Согласование постов
 				CheckApproved->Visible = Convert::ToBoolean(readerSettings["has_Approved"]);
-				checkApprovedEdit->Visible = Convert::ToBoolean(readerSettings["has_Approved"]);
+				checkPostSettings->Visible = Convert::ToBoolean(readerSettings["has_Approved"]);
 
 				//Отображение в настройках
 				CheckVisibleColums->SetItemChecked(0, Convert::ToBoolean(readerSettings["Visible_Data"]));
@@ -238,10 +238,10 @@ System::Void Project::MyForm::CheckApproved_MouseUp(System::Object^ sender, Syst
 		CheckApproved->SetItemChecked(index, !current);
 	}
 }
-System::Void Project::MyForm::checkApprovedEdit_MouseUp(System::Object^ sender, System::Windows::Forms::MouseEventArgs^ e) {
-	int index = checkApprovedEdit->IndexFromPoint(e->Location);
+System::Void Project::MyForm::checkPostSettings_MouseUp(System::Object^ sender, System::Windows::Forms::MouseEventArgs^ e) {
+	int index = checkPostSettings->IndexFromPoint(e->Location);
 	if (index != -1) {
-		bool current = checkApprovedEdit->GetItemChecked(index);
-		checkApprovedEdit->SetItemChecked(index, !current);
+		bool current = checkPostSettings->GetItemChecked(index);
+		checkPostSettings->SetItemChecked(index, !current);
 	}
 }

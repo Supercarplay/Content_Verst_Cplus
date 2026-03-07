@@ -114,7 +114,7 @@ namespace Project {
 	private: System::Windows::Forms::Label^ label14;
 	private: System::Windows::Forms::Label^ label13;
 	private: System::Windows::Forms::CheckedListBox^ CheckApproved;
-	private: System::Windows::Forms::CheckedListBox^ checkApprovedEdit;
+	private: System::Windows::Forms::CheckedListBox^ checkPostSettings;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Archive_ID;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Archive_Data;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Archive_Name;
@@ -140,6 +140,7 @@ namespace Project {
 	private: System::Windows::Forms::Button^ BtnLinkTG;
 	private: System::Windows::Forms::TextBox^ repeatWord;
 private: System::Windows::Forms::CheckedListBox^ CheckedSaveLogin;
+private: System::Windows::Forms::Button^ btnCloseEdit;
 
 	private: System::Windows::Forms::Button^ DeleteEditFiles;
 	private:
@@ -199,9 +200,10 @@ private: System::Windows::Forms::CheckedListBox^ CheckedSaveLogin;
 		System::Void CheckVisibleColums_MouseUp(System::Object^ sender, System::Windows::Forms::MouseEventArgs^ e);
 		System::Void checkedApproved_MouseUp(System::Object^ sender, System::Windows::Forms::MouseEventArgs^ e);
 		System::Void CheckApproved_MouseUp(System::Object^ sender, System::Windows::Forms::MouseEventArgs^ e);
-		System::Void checkApprovedEdit_MouseUp(System::Object^ sender, System::Windows::Forms::MouseEventArgs^ e);
+		System::Void checkPostSettings_MouseUp(System::Object^ sender, System::Windows::Forms::MouseEventArgs^ e);
 
 		System::Void CheckedSaveLogin_MouseUp(System::Object^ sender, System::Windows::Forms::MouseEventArgs^ e);
+		System::Void btnCloseEdit_Click(System::Object^ sender, System::EventArgs^ e);
 	public:
 		MyForm(void)
 		{
@@ -268,12 +270,12 @@ private: System::Windows::Forms::CheckedListBox^ CheckedSaveLogin;
 		void InitializeComponent(void)
 		{
 			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(MyForm::typeid));
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle1 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle2 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle3 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle4 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle5 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle6 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle7 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle8 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle9 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle10 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle11 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle12 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
 			this->button_New_post = (gcnew System::Windows::Forms::Button());
 			this->Name_new_post = (gcnew System::Windows::Forms::Label());
 			this->Textbox_Name_new_post = (gcnew System::Windows::Forms::TextBox());
@@ -298,7 +300,8 @@ private: System::Windows::Forms::CheckedListBox^ CheckedSaveLogin;
 			this->linkFile = (gcnew System::Windows::Forms::LinkLabel());
 			this->BtnAddFiles = (gcnew System::Windows::Forms::Button());
 			this->Edit_post = (gcnew System::Windows::Forms::GroupBox());
-			this->checkApprovedEdit = (gcnew System::Windows::Forms::CheckedListBox());
+			this->btnCloseEdit = (gcnew System::Windows::Forms::Button());
+			this->checkPostSettings = (gcnew System::Windows::Forms::CheckedListBox());
 			this->ReturnArchive = (gcnew System::Windows::Forms::Label());
 			this->DeleteEditFiles = (gcnew System::Windows::Forms::Button());
 			this->linkEditFile = (gcnew System::Windows::Forms::LinkLabel());
@@ -358,6 +361,7 @@ private: System::Windows::Forms::CheckedListBox^ CheckedSaveLogin;
 			this->ID_Group_text = (gcnew System::Windows::Forms::TextBox());
 			this->pictureBox2 = (gcnew System::Windows::Forms::PictureBox());
 			this->Authorization = (gcnew System::Windows::Forms::GroupBox());
+			this->CheckedSaveLogin = (gcnew System::Windows::Forms::CheckedListBox());
 			this->btn_Show_Password = (gcnew System::Windows::Forms::Button());
 			this->Btn_new_user = (gcnew System::Windows::Forms::LinkLabel());
 			this->BTNAuthorization = (gcnew System::Windows::Forms::Button());
@@ -377,7 +381,6 @@ private: System::Windows::Forms::CheckedListBox^ CheckedSaveLogin;
 			this->BTN_Buy = (gcnew System::Windows::Forms::Button());
 			this->label11 = (gcnew System::Windows::Forms::Label());
 			this->Hello_User = (gcnew System::Windows::Forms::Label());
-			this->CheckedSaveLogin = (gcnew System::Windows::Forms::CheckedListBox());
 			this->Panel_New_post->SuspendLayout();
 			this->Edit_post->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->Archive_Table))->BeginInit();
@@ -562,8 +565,8 @@ private: System::Windows::Forms::CheckedListBox^ CheckedSaveLogin;
 			resources->ApplyResources(this->CheckApproved, L"CheckApproved");
 			this->CheckApproved->ForeColor = System::Drawing::Color::White;
 			this->CheckApproved->Items->AddRange(gcnew cli::array< System::Object^  >(1) { resources->GetString(L"CheckApproved.Items") });
-			this->CheckApproved->SelectionMode = System::Windows::Forms::SelectionMode::None;
 			this->CheckApproved->Name = L"CheckApproved";
+			this->CheckApproved->SelectionMode = System::Windows::Forms::SelectionMode::None;
 			this->CheckApproved->MouseUp += gcnew System::Windows::Forms::MouseEventHandler(this, &MyForm::CheckApproved_MouseUp);
 			// 
 			// DeleteFile
@@ -593,7 +596,8 @@ private: System::Windows::Forms::CheckedListBox^ CheckedSaveLogin;
 			// Edit_post
 			// 
 			resources->ApplyResources(this->Edit_post, L"Edit_post");
-			this->Edit_post->Controls->Add(this->checkApprovedEdit);
+			this->Edit_post->Controls->Add(this->btnCloseEdit);
+			this->Edit_post->Controls->Add(this->checkPostSettings);
 			this->Edit_post->Controls->Add(this->ReturnArchive);
 			this->Edit_post->Controls->Add(this->DeleteEditFiles);
 			this->Edit_post->Controls->Add(this->linkEditFile);
@@ -617,17 +621,29 @@ private: System::Windows::Forms::CheckedListBox^ CheckedSaveLogin;
 			this->Edit_post->TabStop = false;
 			this->Edit_post->Tag = L"Edit_post";
 			// 
-			// checkApprovedEdit
+			// btnCloseEdit
 			// 
-			this->checkApprovedEdit->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
+			this->btnCloseEdit->Cursor = System::Windows::Forms::Cursors::Hand;
+			resources->ApplyResources(this->btnCloseEdit, L"btnCloseEdit");
+			this->btnCloseEdit->ForeColor = System::Drawing::Color::Red;
+			this->btnCloseEdit->Name = L"btnCloseEdit";
+			this->btnCloseEdit->UseVisualStyleBackColor = true;
+			this->btnCloseEdit->Click += gcnew System::EventHandler(this, &MyForm::btnCloseEdit_Click);
+			// 
+			// checkPostSettings
+			// 
+			this->checkPostSettings->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
 				static_cast<System::Int32>(static_cast<System::Byte>(71)));
-			this->checkApprovedEdit->BorderStyle = System::Windows::Forms::BorderStyle::None;
-			resources->ApplyResources(this->checkApprovedEdit, L"checkApprovedEdit");
-			this->checkApprovedEdit->ForeColor = System::Drawing::Color::White;
-			this->checkApprovedEdit->Items->AddRange(gcnew cli::array< System::Object^  >(1) { resources->GetString(L"checkApprovedEdit.Items") });
-			this->checkApprovedEdit->SelectionMode = System::Windows::Forms::SelectionMode::None;
-			this->checkApprovedEdit->Name = L"checkApprovedEdit";
-			this->checkApprovedEdit->MouseUp += gcnew System::Windows::Forms::MouseEventHandler(this, &MyForm::checkApprovedEdit_MouseUp);
+			this->checkPostSettings->BorderStyle = System::Windows::Forms::BorderStyle::None;
+			resources->ApplyResources(this->checkPostSettings, L"checkPostSettings");
+			this->checkPostSettings->ForeColor = System::Drawing::Color::White;
+			this->checkPostSettings->Items->AddRange(gcnew cli::array< System::Object^  >(2) {
+				resources->GetString(L"checkPostSettings.Items"),
+					resources->GetString(L"checkPostSettings.Items1")
+			});
+			this->checkPostSettings->Name = L"checkPostSettings";
+			this->checkPostSettings->SelectionMode = System::Windows::Forms::SelectionMode::None;
+			this->checkPostSettings->MouseUp += gcnew System::Windows::Forms::MouseEventHandler(this, &MyForm::checkPostSettings_MouseUp);
 			// 
 			// ReturnArchive
 			// 
@@ -766,37 +782,37 @@ private: System::Windows::Forms::CheckedListBox^ CheckedSaveLogin;
 			this->Archive_Table->BackgroundColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
 				static_cast<System::Int32>(static_cast<System::Byte>(67)), static_cast<System::Int32>(static_cast<System::Byte>(93)));
 			this->Archive_Table->BorderStyle = System::Windows::Forms::BorderStyle::None;
-			dataGridViewCellStyle1->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleCenter;
-			dataGridViewCellStyle1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
+			dataGridViewCellStyle7->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleCenter;
+			dataGridViewCellStyle7->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
 				static_cast<System::Int32>(static_cast<System::Byte>(71)));
-			dataGridViewCellStyle1->Font = (gcnew System::Drawing::Font(L"Times New Roman", 9.75F));
-			dataGridViewCellStyle1->ForeColor = System::Drawing::Color::White;
-			dataGridViewCellStyle1->Padding = System::Windows::Forms::Padding(5);
-			dataGridViewCellStyle1->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+			dataGridViewCellStyle7->Font = (gcnew System::Drawing::Font(L"Times New Roman", 9.75F));
+			dataGridViewCellStyle7->ForeColor = System::Drawing::Color::White;
+			dataGridViewCellStyle7->Padding = System::Windows::Forms::Padding(5);
+			dataGridViewCellStyle7->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
 				static_cast<System::Int32>(static_cast<System::Byte>(33)), static_cast<System::Int32>(static_cast<System::Byte>(71)));
-			dataGridViewCellStyle1->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
-			dataGridViewCellStyle1->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
-			this->Archive_Table->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+			dataGridViewCellStyle7->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle7->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
+			this->Archive_Table->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
 			this->Archive_Table->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(10) {
 				this->Archive_ID,
 					this->Archive_Data, this->Archive_Name, this->Archive_About, this->Archive_Text, this->Archive_Scencens, this->Archive_ViewMedia,
 					this->Archive_post, this->Archive_IsAprroved, this->BtnReturn
 			});
-			dataGridViewCellStyle2->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-			dataGridViewCellStyle2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
+			dataGridViewCellStyle8->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+			dataGridViewCellStyle8->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
 				static_cast<System::Int32>(static_cast<System::Byte>(71)));
-			dataGridViewCellStyle2->Font = (gcnew System::Drawing::Font(L"Times New Roman", 9.75F));
-			dataGridViewCellStyle2->ForeColor = System::Drawing::Color::White;
-			dataGridViewCellStyle2->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+			dataGridViewCellStyle8->Font = (gcnew System::Drawing::Font(L"Times New Roman", 9.75F));
+			dataGridViewCellStyle8->ForeColor = System::Drawing::Color::White;
+			dataGridViewCellStyle8->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
 				static_cast<System::Int32>(static_cast<System::Byte>(33)), static_cast<System::Int32>(static_cast<System::Byte>(71)));
-			dataGridViewCellStyle2->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
-			dataGridViewCellStyle2->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
-			this->Archive_Table->DefaultCellStyle = dataGridViewCellStyle2;
+			dataGridViewCellStyle8->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle8->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
+			this->Archive_Table->DefaultCellStyle = dataGridViewCellStyle8;
 			this->Archive_Table->GridColor = System::Drawing::Color::Black;
 			this->Archive_Table->Name = L"Archive_Table";
 			this->Archive_Table->ReadOnly = true;
-			dataGridViewCellStyle3->Font = (gcnew System::Drawing::Font(L"Times New Roman", 10));
-			this->Archive_Table->RowsDefaultCellStyle = dataGridViewCellStyle3;
+			dataGridViewCellStyle9->Font = (gcnew System::Drawing::Font(L"Times New Roman", 10));
+			this->Archive_Table->RowsDefaultCellStyle = dataGridViewCellStyle9;
 			this->Archive_Table->CellContentClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &MyForm::Archive_Table_CellContentClick);
 			// 
 			// Archive_ID
@@ -880,37 +896,37 @@ private: System::Windows::Forms::CheckedListBox^ CheckedSaveLogin;
 			this->Table_post->BackgroundColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(67)),
 				static_cast<System::Int32>(static_cast<System::Byte>(93)));
 			this->Table_post->BorderStyle = System::Windows::Forms::BorderStyle::None;
-			dataGridViewCellStyle4->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleCenter;
-			dataGridViewCellStyle4->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
+			dataGridViewCellStyle10->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleCenter;
+			dataGridViewCellStyle10->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
 				static_cast<System::Int32>(static_cast<System::Byte>(71)));
-			dataGridViewCellStyle4->Font = (gcnew System::Drawing::Font(L"Times New Roman", 9.75F));
-			dataGridViewCellStyle4->ForeColor = System::Drawing::Color::White;
-			dataGridViewCellStyle4->Padding = System::Windows::Forms::Padding(5);
-			dataGridViewCellStyle4->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+			dataGridViewCellStyle10->Font = (gcnew System::Drawing::Font(L"Times New Roman", 9.75F));
+			dataGridViewCellStyle10->ForeColor = System::Drawing::Color::White;
+			dataGridViewCellStyle10->Padding = System::Windows::Forms::Padding(5);
+			dataGridViewCellStyle10->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
 				static_cast<System::Int32>(static_cast<System::Byte>(33)), static_cast<System::Int32>(static_cast<System::Byte>(71)));
-			dataGridViewCellStyle4->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
-			dataGridViewCellStyle4->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
-			this->Table_post->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
+			dataGridViewCellStyle10->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle10->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
+			this->Table_post->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle10;
 			this->Table_post->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(11) {
 				this->ID, this->Date_post,
 					this->name_post, this->About_post, this->Text_post, this->Scencens_post, this->ViewMedia_post, this->Files_post, this->IsAprroved,
 					this->EditButton, this->DeleteButton
 			});
-			dataGridViewCellStyle5->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-			dataGridViewCellStyle5->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
+			dataGridViewCellStyle11->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+			dataGridViewCellStyle11->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
 				static_cast<System::Int32>(static_cast<System::Byte>(71)));
-			dataGridViewCellStyle5->Font = (gcnew System::Drawing::Font(L"Times New Roman", 9.75F));
-			dataGridViewCellStyle5->ForeColor = System::Drawing::Color::White;
-			dataGridViewCellStyle5->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+			dataGridViewCellStyle11->Font = (gcnew System::Drawing::Font(L"Times New Roman", 9.75F));
+			dataGridViewCellStyle11->ForeColor = System::Drawing::Color::White;
+			dataGridViewCellStyle11->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
 				static_cast<System::Int32>(static_cast<System::Byte>(33)), static_cast<System::Int32>(static_cast<System::Byte>(71)));
-			dataGridViewCellStyle5->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
-			dataGridViewCellStyle5->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
-			this->Table_post->DefaultCellStyle = dataGridViewCellStyle5;
+			dataGridViewCellStyle11->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle11->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
+			this->Table_post->DefaultCellStyle = dataGridViewCellStyle11;
 			this->Table_post->GridColor = System::Drawing::Color::Black;
 			this->Table_post->Name = L"Table_post";
 			this->Table_post->ReadOnly = true;
-			dataGridViewCellStyle6->Font = (gcnew System::Drawing::Font(L"Times New Roman", 10));
-			this->Table_post->RowsDefaultCellStyle = dataGridViewCellStyle6;
+			dataGridViewCellStyle12->Font = (gcnew System::Drawing::Font(L"Times New Roman", 10));
+			this->Table_post->RowsDefaultCellStyle = dataGridViewCellStyle12;
 			this->Table_post->CellContentClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &MyForm::Table_post_CellContentClick);
 			// 
 			// ID
@@ -1153,6 +1169,18 @@ private: System::Windows::Forms::CheckedListBox^ CheckedSaveLogin;
 			this->Authorization->Name = L"Authorization";
 			this->Authorization->TabStop = false;
 			// 
+			// CheckedSaveLogin
+			// 
+			this->CheckedSaveLogin->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(60)),
+				static_cast<System::Int32>(static_cast<System::Byte>(150)));
+			this->CheckedSaveLogin->BorderStyle = System::Windows::Forms::BorderStyle::None;
+			this->CheckedSaveLogin->ForeColor = System::Drawing::Color::White;
+			this->CheckedSaveLogin->Items->AddRange(gcnew cli::array< System::Object^  >(1) { resources->GetString(L"CheckedSaveLogin.Items") });
+			resources->ApplyResources(this->CheckedSaveLogin, L"CheckedSaveLogin");
+			this->CheckedSaveLogin->Name = L"CheckedSaveLogin";
+			this->CheckedSaveLogin->SelectionMode = System::Windows::Forms::SelectionMode::None;
+			this->CheckedSaveLogin->MouseUp += gcnew System::Windows::Forms::MouseEventHandler(this, &MyForm::CheckedSaveLogin_MouseUp);
+			// 
 			// btn_Show_Password
 			// 
 			this->btn_Show_Password->BackColor = System::Drawing::Color::White;
@@ -1311,31 +1339,19 @@ private: System::Windows::Forms::CheckedListBox^ CheckedSaveLogin;
 			resources->ApplyResources(this->Hello_User, L"Hello_User");
 			this->Hello_User->Name = L"Hello_User";
 			// 
-			// CheckedSaveLogin
-			// 
-			this->CheckedSaveLogin->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(60)),
-				static_cast<System::Int32>(static_cast<System::Byte>(150)));
-			this->CheckedSaveLogin->BorderStyle = System::Windows::Forms::BorderStyle::None;
-			this->CheckedSaveLogin->ForeColor = System::Drawing::Color::White;
-			this->CheckedSaveLogin->Items->AddRange(gcnew cli::array< System::Object^  >(1) { resources->GetString(L"CheckedSaveLogin.Items") });
-			resources->ApplyResources(this->CheckedSaveLogin, L"CheckedSaveLogin");
-			this->CheckedSaveLogin->SelectionMode = System::Windows::Forms::SelectionMode::None;
-			this->CheckedSaveLogin->Name = L"CheckedSaveLogin";
-			this->CheckedSaveLogin->MouseUp += gcnew System::Windows::Forms::MouseEventHandler(this, &MyForm::CheckedSaveLogin_MouseUp);
-			// 
 			// MyForm
 			// 
 			resources->ApplyResources(this, L"$this");
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(33)),
 				static_cast<System::Int32>(static_cast<System::Byte>(71)));
+			this->Controls->Add(this->Edit_post);
 			this->Controls->Add(this->Registr_group);
 			this->Controls->Add(this->Authorization);
 			this->Controls->Add(this->pictureBox2);
 			this->Controls->Add(this->Buy_Window);
 			this->Controls->Add(this->SettingsGroup);
 			this->Controls->Add(this->Btnsettings);
-			this->Controls->Add(this->Edit_post);
 			this->Controls->Add(this->Panel_New_post);
 			this->Controls->Add(this->BtnArchive);
 			this->Controls->Add(this->button_New_post);

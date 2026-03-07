@@ -6,7 +6,7 @@ using namespace System;
 //
 //	Сохранение новых постов
 //
-System::Void Project::MyForm::Save_button_Click(System::Object^ sender, System::EventArgs^ e) {
+Void MyForm::Save_button_Click(System::Object^ sender, System::EventArgs^ e) {
 	try {
 		String^ insertQuery = "INSERT INTO TablePost ([Users_ID], [Date_post], [name_post], [About_post], [Text_post], [Scencens_post], [ViewMedia_post], [Files], [Approved]) "
 			"VALUES (@Users_ID, @Date_post, @name_post, @About_post, @Text_post, @Scencens_post, @ViewMedia_post, @Files, @Approved)";
@@ -118,6 +118,7 @@ System::Void Project::MyForm::Save_editbutton_Click(System::Object^ sender, Syst
 				"[Scencens_post] = @Scencens_post, " +
 				"[ViewMedia_post] = @ViewMedia_post, " +
 				"[Files] = @Files, " +
+				"[Published]= @Published, "+
 				"[Approved] = @Approved " +
 				"WHERE [ID] = @ID";
 		}
@@ -167,7 +168,9 @@ System::Void Project::MyForm::Save_editbutton_Click(System::Object^ sender, Syst
 			? safe_cast<Object^>(selectedFileForEditPost)
 			: static_cast<Object^>(DBNull::Value);
 		cmd->Parameters->AddWithValue("@Files", filesValue);
-		bool approvedValue = checkApprovedEdit->GetItemChecked(0);
+		bool PublishedValue = checkPostSettings->GetItemChecked(1);
+		cmd->Parameters->AddWithValue("@Published", PublishedValue);
+		bool approvedValue = checkPostSettings->GetItemChecked(0);
 		cmd->Parameters->AddWithValue("@Approved", approvedValue);
 		cmd->Parameters->AddWithValue("@ID", currentEditPostID);
 
@@ -254,4 +257,20 @@ System::Void Project::MyForm::DeleteEditFiles_Click(System::Object^ sender, Syst
 	src = nullptr;
 	fileName = nullptr;
 	selectedFileForEditPost = nullptr;
+}
+
+
+Void MyForm::btnCloseEdit_Click(System::Object^ sender, System::EventArgs^ e) {
+	isEditingFromArchive = false;
+	ReturnArchive->Visible = false;
+	MyForm_Load(this, gcnew System::EventArgs());
+	Edit_post->Visible = false;
+	currentEditPostID = 0;
+	Table_post->Enabled = true;
+	Archive_Table->Enabled = true;
+	BtnArchive->Enabled = true;
+	Btnsettings->Enabled = true;
+	button_New_post->Enabled = true;
+	DeleteEditFiles->Visible = false;
+	DeleteEditFiles->Enabled = false;
 }
