@@ -132,8 +132,6 @@ System::Void Project::MyForm::Save_editbutton_Click(System::Object^ sender, Syst
 		try {
 			String^ DopName = selectedDate.ToString("yyyyMMdd");
 			String^ destServer = System::IO::Path::Combine(serverDir, DopName + "_" + fileName);
-			System::IO::File::Copy(src, destServer, true);
-			selectedFileForEditPost = DopName + "_" + fileName;
 			//	Попытка удалить старый файл
 			try {
 				String^ DeleteFileServer = System::IO::Path::Combine(serverDir, HistoryFileEditPost);
@@ -142,6 +140,8 @@ System::Void Project::MyForm::Save_editbutton_Click(System::Object^ sender, Syst
 				}
 			}
 			catch (Exception^ ex) {}
+			System::IO::File::Copy(src, destServer, true);
+			selectedFileForEditPost = DopName + "_" + fileName;
 		}
 		catch (Exception^ ex) {}
 
