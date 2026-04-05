@@ -118,7 +118,7 @@ System::Void Project::MyForm::Save_editbutton_Click(System::Object^ sender, Syst
 				"[Scencens_post] = @Scencens_post, " +
 				"[ViewMedia_post] = @ViewMedia_post, " +
 				"[Files] = @Files, " +
-				"[Published]= @Published, "+
+				"[Published]= @Published, " +
 				"[Approved] = @Approved " +
 				"WHERE [ID] = @ID";
 		}
@@ -129,21 +129,24 @@ System::Void Project::MyForm::Save_editbutton_Click(System::Object^ sender, Syst
 		DateTime selectedDate = dateTimePicker_Editpost->Value;
 		DateTime selectedTime = TimePicker_Editpost->Value;
 		//	Файловая система
-		try {
-			String^ DopName = selectedDate.ToString("yyyyMMdd");
-			String^ destServer = System::IO::Path::Combine(serverDir, DopName + "_" + fileName);
-			//	Попытка удалить старый файл
+		if (statusFile) {
 			try {
-				String^ DeleteFileServer = System::IO::Path::Combine(serverDir, HistoryFileEditPost);
-				if (System::IO::File::Exists(DeleteFileServer)) {
-					System::IO::File::Delete(DeleteFileServer);
+				String^ DopName = selectedDate.ToString("yyyyMMdd");
+				String^ destServer = System::IO::Path::Combine(serverDir, DopName + "_" + fileName);
+				//	Попытка удалить старый файл
+				try {
+					String^ DeleteFileServer = System::IO::Path::Combine(serverDir, HistoryFileEditPost);
+					if (System::IO::File::Exists(DeleteFileServer)) {
+						System::IO::File::Delete(DeleteFileServer);
+					}
 				}
+				catch (Exception^ ex) {}
+				System::IO::File::Copy(src, destServer, true);
+				selectedFileForEditPost = DopName + "_" + fileName;
 			}
 			catch (Exception^ ex) {}
-			System::IO::File::Copy(src, destServer, true);
-			selectedFileForEditPost = DopName + "_" + fileName;
+			statusFile = false;
 		}
-		catch (Exception^ ex) {}
 
 		DateTime combinedDateTime = selectedDate.Date + selectedTime.TimeOfDay;
 		cmd->Parameters->AddWithValue("@Date_post", combinedDateTime);
@@ -206,7 +209,6 @@ System::Void Project::MyForm::Save_editbutton_Click(System::Object^ sender, Syst
 //	Добавление файлов
 //
 System::Void Project::MyForm::BtnAddFiles_Click(System::Object^ sender, System::EventArgs^ e) {
-
 	if (openFileDialog->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
 		try {
 			src = openFileDialog->FileName;
@@ -216,6 +218,7 @@ System::Void Project::MyForm::BtnAddFiles_Click(System::Object^ sender, System::
 			BtnAddFiles->Text = L"Изменить файл";
 			DeleteFile->Visible = true;
 			DeleteFile->Enabled = true;
+			statusFile = true;
 		}
 		catch (Exception^ ex) {
 			MessageBox::Show("Ошибка: " + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
@@ -232,6 +235,7 @@ System::Void Project::MyForm::BtnEditFile_Click(System::Object^ sender, System::
 			BtnAddFiles->Text = L"Изменить файл";
 			DeleteFile->Visible = true;
 			DeleteFile->Enabled = true;
+			statusFile = true;
 		}
 		catch (Exception^ ex) {
 			MessageBox::Show("Ошибка добавления файла: " + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
@@ -257,6 +261,7 @@ System::Void Project::MyForm::DeleteEditFiles_Click(System::Object^ sender, Syst
 	src = nullptr;
 	fileName = nullptr;
 	selectedFileForEditPost = nullptr;
+	statusFile = true;
 }
 
 

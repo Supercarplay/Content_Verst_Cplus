@@ -35,6 +35,7 @@ namespace Project {
 		String^ fileName;
 		String^ src;
 		bool Settings = false;
+		bool statusFile = false;
 	private:
 		String^ localDir = System::IO::Path::Combine(Application::StartupPath, "FilePost");
 		String^ serverDir = "\\\\192.168.0.179\\SharedPostFiles";
